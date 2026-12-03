@@ -1,0 +1,530 @@
+{
+  "id": "e1b84c7a-6a1f-4d2e-9c53-8a2b1f4c7d90",
+  "revision": 0,
+  "last_node_id": 71,
+  "last_link_id": 90,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "ProseGGUFLoader",
+      "pos": [-1100, 110],
+      "size": [340, 260],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "gguf_config",
+          "type": "PROSE_GGUF_CONFIG",
+          "links": [83],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ProseGGUFLoader"
+      },
+      "widgets_values": [
+        "gemma-4-E4B-it-Q4_K_M.gguf",
+        -1,
+        4096,
+        "auto",
+        "None",
+        1.0,
+        "None",
+        512,
+        true
+      ]
+    },
+    {
+      "id": 2,
+      "type": "ProsePromptAssembler",
+      "pos": [-1100, 420],
+      "size": [340, 380],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "links": [84],
+          "slot_index": 0
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "links": [85],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ProsePromptAssembler"
+      },
+      "widgets_values": [
+        "You are an anime visual prompt writer. Expand the scene beat into one vivid, comma-separated image prompt describing character appearance, outfit, pose, lighting, and atmosphere.",
+        "anime RPG girl with fennec ears and fox tail playing guitar beside a campfire under a milky way night sky",
+        "Output only the prompt text. No markdown, no titles, no explanations.",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 3,
+      "type": "ProseGGUFGenerate",
+      "pos": [-700, 140],
+      "size": [360, 360],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "gguf_config",
+          "type": "PROSE_GGUF_CONFIG",
+          "link": 83
+        },
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "link": 84,
+          "widget": {
+            "name": "system_prompt"
+          }
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "link": 85,
+          "widget": {
+            "name": "user_prompt"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prose",
+          "type": "STRING",
+          "links": [86],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ProseGGUFGenerate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        42,
+        "fixed",
+        256,
+        0.7,
+        0.9,
+        40,
+        1.1,
+        true,
+        false,
+        ""
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ProseTextOutput",
+      "pos": [-700, 560],
+      "size": [360, 140],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 86
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": [87],
+          "slot_index": 0
+        }
+      ],
+      "title": "Prose Text Output (Save Test File)",
+      "properties": {
+        "Node name for S&R": "ProseTextOutput"
+      },
+      "widgets_values": [
+        true,
+        "gemma_test"
+      ]
+    },
+    {
+      "id": 62,
+      "type": "CLIPLoader",
+      "pos": [-240, 420],
+      "size": [340, 169.3125],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [79, 81]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.73"
+      },
+      "widgets_values": [
+        "qwen_3_06b_base.safetensors",
+        "lumina2",
+        "default"
+      ]
+    },
+    {
+      "id": 63,
+      "type": "VAELoader",
+      "pos": [660, 700],
+      "size": [320, 106.65625],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [74]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.73"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ]
+    },
+    {
+      "id": 66,
+      "type": "UNETLoader",
+      "pos": [-240, 110],
+      "size": [380, 134.65625],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [72]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.73"
+      },
+      "widgets_values": [
+        "anima-preview3-base.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 67,
+      "type": "CLIPTextEncode",
+      "pos": [170, 290],
+      "size": [410, 160],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 79
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 87
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [76]
+        }
+      ],
+      "title": "CLIP Text Encode (Gemma -> Qwen Positive)",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.73"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 71,
+      "type": "CLIPTextEncode",
+      "pos": [170, 520],
+      "size": [405.46875, 140],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 81
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [82]
+        }
+      ],
+      "title": "CLIP Text Encode (Negative Prompt)",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.73"
+      },
+      "widgets_values": [
+        "low quality, bad anatomy, extra digits, missing digits, extra limbs, missing limbs"
+      ]
+    },
+    {
+      "id": 68,
+      "type": "EmptySD3LatentImage",
+      "pos": [310, 700],
+      "size": [260, 168],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [78]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptySD3LatentImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.64"
+      },
+      "widgets_values": [
+        1024,
+        1024,
+        1
+      ]
+    },
+    {
+      "id": 69,
+      "type": "ModelSamplingAuraFlow",
+      "pos": [220, 110],
+      "size": [310, 104],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 72
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [75]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ModelSamplingAuraFlow",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.64"
+      },
+      "widgets_values": [
+        3
+      ]
+    },
+    {
+      "id": 70,
+      "type": "KSampler",
+      "pos": [660, 320],
+      "size": [315, 341.3125],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 75
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 76
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 82
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 78
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [73]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.64"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        8,
+        1,
+        "res_multistep",
+        "simple",
+        1
+      ]
+    },
+    {
+      "id": 65,
+      "type": "VAEDecode",
+      "pos": [1020, 320],
+      "size": [225, 96],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 73
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 74
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [80]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.64"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 9,
+      "type": "SaveImage",
+      "pos": [1280, 320],
+      "size": [300, 420],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 80
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.64"
+      },
+      "widgets_values": [
+        "Gemma_Qwen_Anima"
+      ]
+    }
+  ],
+  "links": [
+    [72, 66, 0, 69, 0, "MODEL"],
+    [73, 70, 0, 65, 0, "LATENT"],
+    [74, 63, 0, 65, 1, "VAE"],
+    [75, 69, 0, 70, 0, "MODEL"],
+    [76, 67, 0, 70, 1, "CONDITIONING"],
+    [78, 68, 0, 70, 3, "LATENT"],
+    [79, 62, 0, 67, 0, "CLIP"],
+    [80, 65, 0, 9, 0, "IMAGE"],
+    [81, 62, 0, 71, 0, "CLIP"],
+    [82, 71, 0, 70, 2, "CONDITIONING"],
+    [83, 1, 0, 3, 0, "PROSE_GGUF_CONFIG"],
+    [84, 2, 0, 3, 1, "STRING"],
+    [85, 2, 1, 3, 2, "STRING"],
+    [86, 3, 0, 4, 0, "STRING"],
+    [87, 4, 0, 67, 1, "STRING"]
+  ],
+  "groups": [
+    {
+      "title": "1. Gemma 4 GGUF (Prose / Prompt Generator + Test File Output)",
+      "bounding": [-1130, 50, 820, 780],
+      "color": "#3f789e"
+    },
+    {
+      "title": "2. Qwen CLIP + Anima Diffusion Image Pipeline",
+      "bounding": [-270, 50, 1880, 850],
+      "color": "#8A8"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.65,
+      "offset": [1180, 40]
+    },
+    "frontendVersion": "1.48.7"
+  },
+  "version": 0.4
+}

@@ -1,0 +1,172 @@
+{
+  "1": {
+    "class_type": "ProseGGUFLoader",
+    "inputs": {
+      "model_name": "gemma-4-E4B-it-Q4_K_M.gguf",
+      "n_gpu_layers": -1,
+      "n_ctx": 4096,
+      "chat_format": "auto",
+      "lora_name": "None",
+      "lora_scale": 1.0,
+      "mmproj_name": "None",
+      "n_batch": 512,
+      "flash_attn": true
+    },
+    "_meta": {
+      "title": "GGUF Model Loader"
+    }
+  },
+  "2": {
+    "class_type": "ProsePromptAssembler",
+    "inputs": {
+      "system_instructions": "You are an anime visual prompt writer. Expand the scene beat into one vivid, comma-separated image prompt describing character appearance, outfit, pose, lighting, and atmosphere.",
+      "negative_constraints": "Output only the prompt text. No markdown, no titles, no explanations.",
+      "character_state": "",
+      "pov_constraints": "",
+      "scene_beat": "anime RPG girl with fennec ears and fox tail playing guitar beside a campfire under a milky way night sky"
+    },
+    "_meta": {
+      "title": "Prompt Assembler"
+    }
+  },
+  "3": {
+    "class_type": "ProseGGUFGenerate",
+    "inputs": {
+      "gguf_config": ["1", 0],
+      "system_prompt": ["2", 0],
+      "user_prompt": ["2", 1],
+      "seed": 42,
+      "max_tokens": 256,
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "top_k": 40,
+      "repeat_penalty": 1.1,
+      "unload_llm_after_run": true,
+      "keep_model_loaded": false,
+      "stop_tokens": ""
+    },
+    "_meta": {
+      "title": "GGUF Text Generator"
+    }
+  },
+  "4": {
+    "class_type": "ProseTextOutput",
+    "inputs": {
+      "text": ["3", 0],
+      "save_to_file": true,
+      "filename_prefix": "gemma_test"
+    },
+    "_meta": {
+      "title": "Prose Text Output (Save Test File)"
+    }
+  },
+  "62": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Load CLIP (Qwen)"
+    }
+  },
+  "63": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "_meta": {
+      "title": "Load VAE (Qwen)"
+    }
+  },
+  "66": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "anima-preview3-base.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "Load Diffusion Model (Anima)"
+    }
+  },
+  "67": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["62", 0],
+      "text": ["4", 0]
+    },
+    "_meta": {
+      "title": "CLIP Text Encode (Gemma -> Qwen Positive)"
+    }
+  },
+  "71": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["62", 0],
+      "text": "low quality, bad anatomy, extra digits, missing digits, extra limbs, missing limbs"
+    },
+    "_meta": {
+      "title": "CLIP Text Encode (Negative Prompt)"
+    }
+  },
+  "68": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "69": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": ["66", 0],
+      "shift": 3
+    },
+    "_meta": {
+      "title": "ModelSamplingAuraFlow"
+    }
+  },
+  "70": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": ["69", 0],
+      "positive": ["67", 0],
+      "negative": ["71", 0],
+      "latent_image": ["68", 0],
+      "seed": 42,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "65": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["70", 0],
+      "vae": ["63", 0]
+    },
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": ["65", 0],
+      "filename_prefix": "Gemma_Qwen_Anima"
+    },
+    "_meta": {
+      "title": "Save Image"
+    }
+  }
+}

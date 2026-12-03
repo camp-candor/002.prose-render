@@ -1,0 +1,172 @@
+{
+  "last_node_id": 4,
+  "last_link_id": 4,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "ProseGGUFLoader",
+      "pos": [60, 80],
+      "size": [340, 260],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "outputs": [
+        {
+          "name": "gguf_config",
+          "type": "PROSE_GGUF_CONFIG",
+          "links": [1],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ProseGGUFLoader"
+      },
+      "widgets_values": [
+        "gemma-4-E4B-it-Q4_K_M.gguf",
+        -1,
+        4096,
+        "auto",
+        "None",
+        1.0,
+        "None",
+        512,
+        true
+      ]
+    },
+    {
+      "id": 2,
+      "type": "ProsePromptAssembler",
+      "pos": [60, 390],
+      "size": [340, 380],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "outputs": [
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "links": [2],
+          "slot_index": 0
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "links": [3],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ProsePromptAssembler"
+      },
+      "widgets_values": [
+        "You are a literary prose renderer. Write vivid, grounded narrative prose that strictly follows the provided POV, character state, and scene beat.",
+        "Enter your scene beat here.",
+        "Do not include meta-commentary, headings, markdown formatting, or out-of-character remarks.",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 3,
+      "type": "ProseGGUFGenerate",
+      "pos": [470, 140],
+      "size": [360, 340],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "gguf_config",
+          "type": "PROSE_GGUF_CONFIG",
+          "link": 1
+        },
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "link": 2,
+          "widget": {
+            "name": "system_prompt"
+          }
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "link": 3,
+          "widget": {
+            "name": "user_prompt"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prose",
+          "type": "STRING",
+          "links": [4],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ProseGGUFGenerate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        42,
+        "fixed",
+        1024,
+        0.7,
+        0.9,
+        40,
+        1.1,
+        true,
+        false,
+        ""
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ProseTextOutput",
+      "pos": [890, 180],
+      "size": [320, 160],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ProseTextOutput"
+      },
+      "widgets_values": [
+        false,
+        "prose"
+      ]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 3, 0, "PROSE_GGUF_CONFIG"],
+    [2, 2, 0, 3, 1, "STRING"],
+    [3, 2, 1, 3, 2, "STRING"],
+    [4, 3, 0, 4, 0, "STRING"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.0,
+      "offset": [0, 0]
+    }
+  },
+  "version": 0.4
+}

@@ -1,0 +1,22 @@
+{
+  "job_id": "scene_001_dockyard",
+  "model_name": "gemma-4-E4B-it-Q4_K_M.gguf",
+  "lora_name": "None",
+  "n_gpu_layers": -1,
+  "n_ctx": 4096,
+  "chat_format": "auto",
+  "seed": 42,
+  "max_tokens": 512,
+  "temperature": 0.7,
+  "system_instructions": "You are a literary prose renderer. Write grounded, sensory-rich third-person limited prose.",
+  "negative_constraints": "Do not include chapter titles, markdown, or meta-commentary.",
+  "pov_constraints": "Close third-person limited on Mara. Present-moment sensory focus only.",
+  "character_state": "Mara is exhausted after three hours watching the pier; her coat is soaked through.",
+  "scene_beat": "A rusted freighter horn cuts through the fog. Mara spots the signal lantern blinking twice from the upper catwalk and steps out from behind the timber pilings.",
+  "validation": {
+    "min_words": 40,
+    "max_words": 600,
+    "check_chat_token_leakage": true,
+    "check_encoding_artifacts": true
+  }
+}

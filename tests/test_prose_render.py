@@ -1,0 +1,229 @@
+import json
+import sys
+import tempfile
+import threading
+import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any, Dict, List
+
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
+from custom_nodes.prose_render_gguf.nodes import (
+    NODE_CLASS_MAPPINGS,
+    ProseGGUFModelSwitch,
+    ProsePromptAssembler,
+    ProseTextOutput,
+    _format_manual_prompt,
+)
+from prose_render import (
+    ComfyUIProseClient,
+    ProseRequest,
+    ProseRunner,
+    ProseValidator,
+    ValidationConfig,
+)
+
+
+class _MockComfyState:
+    def __init__(self, responses: List[str]) -> None:
+        self.responses = list(responses)
+        self.prompts_received: List[Dict[str, Any]] = []
+        self.history: Dict[str, Any] = {}
+
+
+def _start_mock_comfy_server(state: _MockComfyState):
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, format, *args):
+            pass
+
+        def _send_json(self, code: int, obj: Dict[str, Any]):
+            raw = json.dumps(obj).encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def do_GET(self):
+            if self.path == "/system_stats":
+                return self._send_json(
+                    200,
+                    {"devices": [{"name": "RTX 2060", "vram_total": 6442450944}]},
+                )
+            if self.path == "/object_info/ProseGGUFLoader":
+                return self._send_json(
+                    200,
+                    {
+                        "ProseGGUFLoader": {
+                            "input": {
+                                "required": {
+                                    "model_name": [["gemma-4-e4b-it-Q4_K_M.gguf"]]
+                                },
+                                "optional": {
+                                    "lora_name": [["None", "mara_voice.gguf"]]
+                                },
+                            }
+                        }
+                    },
+                )
+            if self.path.startswith("/object_info/"):
+                node = self.path.split("/object_info/", 1)[1]
+                return self._send_json(200, {node: {"input": {}}})
+            if self.path.startswith("/history/"):
+                pid = self.path.split("/history/", 1)[1]
+                if pid in state.history:
+                    return self._send_json(200, {pid: state.history[pid]})
+                return self._send_json(200, {})
+            return self._send_json(404, {"error": "not found"})
+
+        def do_POST(self):
+            if self.path == "/prompt":
+                length = int(self.headers.get("Content-Length", "0"))
+                body = json.loads(self.rfile.read(length).decode("utf-8"))
+                state.prompts_received.append(body["prompt"])
+                pid = f"mock-prompt-{len(state.prompts_received)}"
+                text = state.responses.pop(0) if state.responses else "Default prose output."
+                state.history[pid] = {
+                    "status": {"completed": True, "status_str": "success"},
+                    "outputs": {"4": {"text": [text]}},
+                }
+                return self._send_json(200, {"prompt_id": pid})
+            return self._send_json(404, {"error": "not found"})
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    port = server.server_address[1]
+    return server, f"http://127.0.0.1:{port}"
+
+
+class TestCustomNodes(unittest.TestCase):
+    def test_node_mappings_complete(self):
+        expected = {
+            "ProseGGUFLoader",
+            "ProseGGUFModelSwitch",
+            "ProsePromptAssembler",
+            "ProseGGUFGenerate",
+            "ProseTextOutput",
+        }
+        self.assertTrue(expected.issubset(set(NODE_CLASS_MAPPINGS.keys())))
+        self.assertTrue(ProseTextOutput.OUTPUT_NODE)
+
+    def test_prompt_assembler(self):
+        asm = ProsePromptAssembler()
+        sys_p, usr_p = asm.assemble(
+            system_instructions="Write noir prose.",
+            scene_beat="Rain hits the neon alley.",
+            negative_constraints="No markdown.",
+            character_state="Tired detective.",
+            pov_constraints="First person.",
+        )
+        self.assertIn("Write noir prose.", sys_p)
+        self.assertIn("No markdown.", sys_p)
+        self.assertIn("First person.", usr_p)
+        self.assertIn("Tired detective.", usr_p)
+        self.assertIn("Rain hits the neon alley.", usr_p)
+
+    def test_model_switch(self):
+        sw = ProseGGUFModelSwitch()
+        c1 = {"model_name": "a.gguf"}
+        c2 = {"model_name": "b.gguf"}
+        self.assertEqual(sw.switch(1, c1, c2)[0]["model_name"], "a.gguf")
+        self.assertEqual(sw.switch(2, c1, c2)[0]["model_name"], "b.gguf")
+
+    def test_gemma_manual_prompt_format(self):
+        prompt, stops = _format_manual_prompt("gemma", "Sys rule", "Beat text")
+        self.assertIn("<start_of_turn>user\n", prompt)
+        self.assertTrue(prompt.endswith("<start_of_turn>model\n"))
+        self.assertIn("<end_of_turn>", stops)
+
+    def test_text_output_node_ui_payload(self):
+        node = ProseTextOutput()
+        out = node.capture("The lantern flickered twice.", save_to_file=False)
+        self.assertEqual(out["ui"]["text"], ["The lantern flickered twice."])
+        self.assertEqual(out["result"], ("The lantern flickered twice.",))
+
+
+class TestWorkflowTemplates(unittest.TestCase):
+    def test_api_workflow_format(self):
+        root = Path(__file__).resolve().parent.parent
+        api_wf = json.loads((root / "workflow" / "prose_render_api.json").read_text(encoding="utf-8"))
+        self.assertNotIn("nodes", api_wf)
+        self.assertEqual(api_wf["1"]["class_type"], "ProseGGUFLoader")
+        self.assertEqual(api_wf["3"]["class_type"], "ProseGGUFGenerate")
+        self.assertTrue(api_wf["3"]["inputs"]["unload_llm_after_run"])
+        self.assertFalse(api_wf["3"]["inputs"]["keep_model_loaded"])
+        self.assertEqual(api_wf["4"]["class_type"], "ProseTextOutput")
+
+    def test_gui_workflow_valid_json(self):
+        root = Path(__file__).resolve().parent.parent
+        gui_wf = json.loads((root / "workflow" / "prose_render_gui.json").read_text(encoding="utf-8"))
+        self.assertIn("nodes", gui_wf)
+        self.assertEqual(len(gui_wf["nodes"]), 4)
+
+
+class TestValidator(unittest.TestCase):
+    def test_detects_leaked_chat_tokens(self):
+        v = ProseValidator()
+        ok, errs = v.validate("Hello world <end_of_turn> extra", ValidationConfig())
+        self.assertFalse(ok)
+        self.assertTrue(any("leaked chat-template token" in e for e in errs))
+
+    def test_valid_prose_passes(self):
+        v = ProseValidator()
+        ok, errs = v.validate(
+            "The fog curled around the weathered pilings as the horn sounded.",
+            ValidationConfig(min_words=5, max_words=50),
+        )
+        self.assertTrue(ok)
+        self.assertEqual(errs, [])
+
+
+class TestClientAndRunnerIntegration(unittest.TestCase):
+    def test_preflight_and_seed_retry_end_to_end(self):
+        state = _MockComfyState(
+            responses=[
+                "Bad runaway output <end_of_turn>",
+                "The rusted freighter horn cut through the harbor fog as Mara stepped forward.",
+            ]
+        )
+        server, url = _start_mock_comfy_server(state)
+        try:
+            client = ComfyUIProseClient(base_url=url, use_websocket=False)
+
+            report = client.preflight(model_name="gemma-4-e4b-it-Q4_K_M.gguf", lora_name="mara_voice.gguf")
+            self.assertTrue(report.ok, msg=f"Unexpected preflight errors: {report.errors}")
+
+            missing_report = client.preflight(model_name="nonexistent.gguf")
+            self.assertFalse(missing_report.ok)
+
+            with tempfile.TemporaryDirectory() as tmp:
+                runner = ProseRunner(client=client, output_dir=Path(tmp))
+                req = ProseRequest(
+                    job_id="scene_test",
+                    scene_beat="Mara steps out into the fog.",
+                    model_name="gemma-4-e4b-it-Q4_K_M.gguf",
+                    lora_name="mara_voice.gguf",
+                    seed=100,
+                    max_retries=2,
+                )
+                res = runner.run_one(req, save=True, run_preflight=True)
+
+                self.assertTrue(res.valid)
+                self.assertEqual(res.attempts, 2)
+                self.assertEqual(res.seed_used, 101)
+                self.assertEqual(state.prompts_received[0]["3"]["inputs"]["seed"], 100)
+                self.assertEqual(state.prompts_received[1]["3"]["inputs"]["seed"], 101)
+                self.assertEqual(state.prompts_received[0]["1"]["inputs"]["lora_name"], "mara_voice.gguf")
+                self.assertTrue(Path(res.output_path).is_file())
+                self.assertTrue((Path(tmp) / "scene_test.meta.json").is_file())
+        finally:
+            server.shutdown()
+            server.server_close()
+
+
+if __name__ == "__main__":
+    unittest.main()

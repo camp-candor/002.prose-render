@@ -1,0 +1,577 @@
+import gc
+import os
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+try:
+    import torch
+except ImportError:
+    torch = None
+
+try:
+    import folder_paths
+    import comfy.model_management as model_management
+except ImportError:
+    folder_paths = None
+    model_management = None
+
+
+# ---------------------------------------------------------------------------
+# Model directory discovery
+# ---------------------------------------------------------------------------
+
+def _get_llm_search_dirs() -> List[Path]:
+    """Return candidate directories for GGUF LLM models."""
+    dirs: List[Path] = []
+
+    # 1. Explicit environment override
+    env_dir = os.environ.get("PROSE_RENDER_LLM_DIR")
+    if env_dir:
+        dirs.append(Path(env_dir))
+
+    # 2. ComfyUI registered LLM / llm folders
+    if folder_paths is not None:
+        base_models = Path(folder_paths.models_dir)
+        dirs.append(base_models / "LLM")
+        dirs.append(base_models / "llm")
+        for key in ("LLM", "llm"):
+            try:
+                for p in folder_paths.get_folder_paths(key):
+                    dirs.append(Path(p))
+            except Exception:
+                pass
+
+    # 3. Repo-level models/LLM (walk up from custom_nodes/prose_render_gguf)
+    here = Path(__file__).resolve()
+    for parent in here.parents:
+        candidate = parent / "models" / "LLM"
+        if candidate.parent.is_dir():
+            dirs.append(candidate)
+            if (parent / "start.bat").exists() or (parent / ".git").exists():
+                break
+
+    # Deduplicate preserving order
+    seen = set()
+    unique: List[Path] = []
+    for d in dirs:
+        try:
+            resolved = d.resolve()
+        except Exception:
+            resolved = d
+        if str(resolved).lower() not in seen:
+            seen.add(str(resolved).lower())
+            unique.append(resolved)
+    return unique
+
+
+def _scan_gguf_files(subdir: Optional[str] = None, exclude_mmproj: bool = False, only_mmproj: bool = False) -> List[str]:
+    """Scan all LLM search directories for .gguf (or .bin for LoRAs) files."""
+    found: List[str] = []
+    seen = set()
+    exts = {".gguf", ".bin"} if subdir == "loras" else {".gguf"}
+
+    for base_dir in _get_llm_search_dirs():
+        root = base_dir / subdir if subdir else base_dir
+        if not root.is_dir():
+            continue
+        for path in sorted(root.rglob("*")):
+            if not path.is_file() or path.suffix.lower() not in exts:
+                continue
+            # Skip loras subdirectory when scanning base models
+            if subdir is None and "loras" in [p.lower() for p in path.relative_to(root).parts[:-1]]:
+                continue
+            name_lower = path.name.lower()
+            is_mmproj = "mmproj" in name_lower
+            if exclude_mmproj and is_mmproj:
+                continue
+            if only_mmproj and not is_mmproj:
+                continue
+            rel = path.relative_to(root).as_posix()
+            if rel.lower() not in seen:
+                seen.add(rel.lower())
+                found.append(rel)
+
+    return found
+
+
+def _resolve_gguf_path(filename: str, subdir: Optional[str] = None) -> Path:
+    """Resolve a relative or absolute GGUF filename to an existing Path."""
+    p = Path(filename)
+    if p.is_absolute() and p.is_file():
+        return p
+
+    for base_dir in _get_llm_search_dirs():
+        root = base_dir / subdir if subdir else base_dir
+        candidate = root / filename
+        if candidate.is_file():
+            return candidate.resolve()
+
+    searched = ", ".join(str(d / subdir if subdir else d) for d in _get_llm_search_dirs())
+    raise FileNotFoundError(
+        f"GGUF file '{filename}' not found. Searched: {searched}"
+    )
+
+
+def _release_vram() -> None:
+    """Explicitly reclaim GPU VRAM and yield memory back to ComfyUI."""
+    gc.collect()
+    if torch is not None and torch.cuda.is_available():
+        torch.cuda.empty_cache()
+        try:
+            torch.cuda.ipc_collect()
+        except Exception:
+            pass
+    if model_management is not None:
+        try:
+            model_management.soft_empty_cache()
+        except Exception:
+            pass
+
+
+def _yield_comfy_vram_before_llm() -> None:
+    """Ask ComfyUI to unload diffusion/CLIP models before loading a GGUF LLM."""
+    if model_management is not None:
+        try:
+            model_management.unload_all_models()
+            model_management.soft_empty_cache()
+        except Exception:
+            pass
+    _release_vram()
+
+
+# ---------------------------------------------------------------------------
+# Process-level cache (only used when keep_model_loaded=True and
+# unload_llm_after_run=False)
+# ---------------------------------------------------------------------------
+
+_LOADED_CACHE: Dict[str, Any] = {
+    "key": None,
+    "llm": None,
+}
+
+
+def _close_cached_llm() -> None:
+    llm = _LOADED_CACHE.get("llm")
+    if llm is not None:
+        try:
+            llm.close()
+        except Exception:
+            pass
+    _LOADED_CACHE["llm"] = None
+    _LOADED_CACHE["key"] = None
+    _release_vram()
+
+
+# ---------------------------------------------------------------------------
+# Chat formatting helpers
+# ---------------------------------------------------------------------------
+
+CHAT_FORMATS = [
+    "auto",
+    "gemma",
+    "chatml",
+    "llama-3",
+    "mistral-instruct",
+    "qwen",
+    "raw",
+]
+
+
+def _format_manual_prompt(
+    chat_format: str, system_prompt: str, user_prompt: str
+) -> Tuple[str, List[str]]:
+    """Build explicit turn-delimited prompt & stop tokens for manual presets."""
+    sys_text = (system_prompt or "").strip()
+    usr_text = (user_prompt or "").strip()
+
+    if chat_format == "gemma":
+        combined_user = f"{sys_text}\n\n{usr_text}" if sys_text else usr_text
+        prompt = (
+            f"<start_of_turn>user\n{combined_user}<end_of_turn>\n"
+            f"<start_of_turn>model\n"
+        )
+        return prompt, ["<end_of_turn>", "<start_of_turn>"]
+
+    if chat_format in ("chatml", "qwen"):
+        parts = []
+        if sys_text:
+            parts.append(f"<|im_start|>system\n{sys_text}<|im_end|>\n")
+        parts.append(f"<|im_start|>user\n{usr_text}<|im_end|>\n<|im_start|>assistant\n")
+        return "".join(parts), ["<|im_end|>", "<|im_start|>"]
+
+    if chat_format == "llama-3":
+        parts = ["<|begin_of_text|>"]
+        if sys_text:
+            parts.append(
+                f"<|start_header_id|>system<|end_header_id|>\n\n{sys_text}<|eot_id|>"
+            )
+        parts.append(
+            f"<|start_header_id|>user<|end_header_id|>\n\n{usr_text}<|eot_id|>"
+            f"<|start_header_id|>assistant<|end_header_id|>\n\n"
+        )
+        return "".join(parts), ["<|eot_id|>", "<|end_of_text|>"]
+
+    if chat_format == "mistral-instruct":
+        combined = f"{sys_text}\n\n{usr_text}" if sys_text else usr_text
+        return f"[INST] {combined} [/INST]", ["</s>", "[INST]"]
+
+    # raw
+    combined = f"{sys_text}\n\n{usr_text}" if sys_text else usr_text
+    return combined, []
+
+
+# ---------------------------------------------------------------------------
+# ComfyUI Nodes
+# ---------------------------------------------------------------------------
+
+class ProseGGUFLoader:
+    """
+    Lazy GGUF model configuration loader.
+    Does not allocate VRAM until ProseGGUFGenerate executes, enabling
+    multi-model workflows and deterministic VRAM reclamation.
+    """
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        models = _scan_gguf_files(subdir=None, exclude_mmproj=True)
+        if not models:
+            models = ["(place .gguf files in models/LLM)"]
+        loras = ["None"] + _scan_gguf_files(subdir="loras")
+        mmprojs = ["None"] + _scan_gguf_files(subdir=None, only_mmproj=True)
+
+        return {
+            "required": {
+                "model_name": (models,),
+                "n_gpu_layers": ("INT", {"default": -1, "min": -1, "max": 256, "step": 1}),
+                "n_ctx": ("INT", {"default": 4096, "min": 256, "max": 131072, "step": 256}),
+                "chat_format": (CHAT_FORMATS, {"default": "auto"}),
+            },
+            "optional": {
+                "lora_name": (loras, {"default": "None"}),
+                "lora_scale": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}),
+                "mmproj_name": (mmprojs, {"default": "None"}),
+                "n_batch": ("INT", {"default": 512, "min": 32, "max": 4096, "step": 32}),
+                "flash_attn": ("BOOLEAN", {"default": True}),
+            },
+        }
+
+    RETURN_TYPES = ("PROSE_GGUF_CONFIG",)
+    RETURN_NAMES = ("gguf_config",)
+    FUNCTION = "configure"
+    CATEGORY = "ProseRender/GGUF"
+
+    def configure(
+        self,
+        model_name: str,
+        n_gpu_layers: int = -1,
+        n_ctx: int = 4096,
+        chat_format: str = "auto",
+        lora_name: str = "None",
+        lora_scale: float = 1.0,
+        mmproj_name: str = "None",
+        n_batch: int = 512,
+        flash_attn: bool = True,
+    ):
+        model_path = _resolve_gguf_path(model_name, subdir=None)
+        lora_path = None
+        if lora_name and lora_name != "None":
+            lora_path = str(_resolve_gguf_path(lora_name, subdir="loras"))
+        mmproj_path = None
+        if mmproj_name and mmproj_name != "None":
+            mmproj_path = str(_resolve_gguf_path(mmproj_name, subdir=None))
+
+        config = {
+            "model_name": model_name,
+            "model_path": str(model_path),
+            "n_gpu_layers": int(n_gpu_layers),
+            "n_ctx": int(n_ctx),
+            "chat_format": chat_format,
+            "lora_name": lora_name,
+            "lora_path": lora_path,
+            "lora_scale": float(lora_scale),
+            "mmproj_name": mmproj_name,
+            "mmproj_path": mmproj_path,
+            "n_batch": int(n_batch),
+            "flash_attn": bool(flash_attn),
+        }
+        return (config,)
+
+
+class ProseGGUFModelSwitch:
+    """Switch between two GGUF model configs without rebuilding the graph."""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "select": ("INT", {"default": 1, "min": 1, "max": 2, "step": 1}),
+                "config_1": ("PROSE_GGUF_CONFIG",),
+            },
+            "optional": {
+                "config_2": ("PROSE_GGUF_CONFIG",),
+            },
+        }
+
+    RETURN_TYPES = ("PROSE_GGUF_CONFIG",)
+    RETURN_NAMES = ("gguf_config",)
+    FUNCTION = "switch"
+    CATEGORY = "ProseRender/GGUF"
+
+    def switch(self, select: int, config_1: Dict[str, Any], config_2: Optional[Dict[str, Any]] = None):
+        if select == 2 and config_2 is not None:
+            return (config_2,)
+        return (config_1,)
+
+
+class ProsePromptAssembler:
+    """
+    Assemble static system rules and dynamic storyworld inputs (scene beat,
+    character state, POV constraints) into system_prompt and user_prompt.
+    """
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "system_instructions": ("STRING", {"multiline": True, "default": ""}),
+                "scene_beat": ("STRING", {"multiline": True, "default": ""}),
+            },
+            "optional": {
+                "negative_constraints": ("STRING", {"multiline": True, "default": ""}),
+                "character_state": ("STRING", {"multiline": True, "default": ""}),
+                "pov_constraints": ("STRING", {"multiline": True, "default": ""}),
+            },
+        }
+
+    RETURN_TYPES = ("STRING", "STRING")
+    RETURN_NAMES = ("system_prompt", "user_prompt")
+    FUNCTION = "assemble"
+    CATEGORY = "ProseRender/Prompt"
+
+    def assemble(
+        self,
+        system_instructions: str,
+        scene_beat: str,
+        negative_constraints: str = "",
+        character_state: str = "",
+        pov_constraints: str = "",
+    ):
+        sys_parts = [s.strip() for s in [system_instructions] if s and s.strip()]
+        if negative_constraints and negative_constraints.strip():
+            sys_parts.append(f"Negative Constraints:\n{negative_constraints.strip()}")
+        system_prompt = "\n\n".join(sys_parts)
+
+        usr_parts: List[str] = []
+        if pov_constraints and pov_constraints.strip():
+            usr_parts.append(f"POV Constraints:\n{pov_constraints.strip()}")
+        if character_state and character_state.strip():
+            usr_parts.append(f"Character State:\n{character_state.strip()}")
+        if scene_beat and scene_beat.strip():
+            usr_parts.append(f"Scene Beat:\n{scene_beat.strip()}")
+        user_prompt = "\n\n".join(usr_parts)
+
+        return (system_prompt, user_prompt)
+
+
+class ProseGGUFGenerate:
+    """
+    Execute deterministic local GGUF inference via llama-cpp-python with
+    automatic VRAM yielding back to ComfyUI.
+    """
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "gguf_config": ("PROSE_GGUF_CONFIG",),
+                "system_prompt": ("STRING", {"multiline": True, "default": ""}),
+                "user_prompt": ("STRING", {"multiline": True, "default": ""}),
+                "seed": ("INT", {"default": 42, "min": 0, "max": 2147483647}),
+                "max_tokens": ("INT", {"default": 1024, "min": 1, "max": 32768, "step": 16}),
+                "temperature": ("FLOAT", {"default": 0.7, "min": 0.0, "max": 2.0, "step": 0.05}),
+                "top_p": ("FLOAT", {"default": 0.9, "min": 0.0, "max": 1.0, "step": 0.05}),
+                "top_k": ("INT", {"default": 40, "min": 0, "max": 200, "step": 1}),
+                "repeat_penalty": ("FLOAT", {"default": 1.1, "min": 1.0, "max": 2.0, "step": 0.05}),
+                "unload_llm_after_run": ("BOOLEAN", {"default": True}),
+                "keep_model_loaded": ("BOOLEAN", {"default": False}),
+            },
+            "optional": {
+                "stop_tokens": ("STRING", {"default": "", "multiline": False}),
+            },
+        }
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("prose",)
+    FUNCTION = "generate"
+    CATEGORY = "ProseRender/GGUF"
+
+    def generate(
+        self,
+        gguf_config: Dict[str, Any],
+        system_prompt: str,
+        user_prompt: str,
+        seed: int,
+        max_tokens: int,
+        temperature: float,
+        top_p: float,
+        top_k: int,
+        repeat_penalty: float,
+        unload_llm_after_run: bool = True,
+        keep_model_loaded: bool = False,
+        stop_tokens: str = "",
+    ):
+        try:
+            from llama_cpp import Llama
+        except ImportError as exc:
+            raise RuntimeError(
+                "llama-cpp-python is not installed in ComfyUI's Python environment. "
+                "Run start.bat or install a CUDA wheel matching your PyTorch CUDA version "
+                "(e.g. pip install llama-cpp-python --extra-index-url "
+                "https://abetlen.github.io/llama-cpp-python/whl/cu126)."
+            ) from exc
+
+        should_unload = bool(unload_llm_after_run) or not bool(keep_model_loaded)
+        cache_key = (
+            gguf_config["model_path"],
+            gguf_config["n_gpu_layers"],
+            gguf_config["n_ctx"],
+            gguf_config.get("lora_path"),
+            gguf_config.get("lora_scale"),
+            gguf_config.get("n_batch"),
+            gguf_config.get("flash_attn"),
+        )
+
+        llm = None
+        reused_cache = False
+
+        try:
+            if not should_unload and _LOADED_CACHE["key"] == cache_key and _LOADED_CACHE["llm"] is not None:
+                llm = _LOADED_CACHE["llm"]
+                reused_cache = True
+            else:
+                _close_cached_llm()
+                _yield_comfy_vram_before_llm()
+
+                llama_kwargs: Dict[str, Any] = {
+                    "model_path": gguf_config["model_path"],
+                    "n_gpu_layers": gguf_config["n_gpu_layers"],
+                    "n_ctx": gguf_config["n_ctx"],
+                    "n_batch": gguf_config.get("n_batch", 512),
+                    "seed": int(seed),
+                    "flash_attn": gguf_config.get("flash_attn", True),
+                    "verbose": False,
+                }
+                if gguf_config.get("lora_path"):
+                    llama_kwargs["lora_path"] = gguf_config["lora_path"]
+                    llama_kwargs["lora_scale"] = gguf_config.get("lora_scale", 1.0)
+
+                llm = Llama(**llama_kwargs)
+                if not should_unload:
+                    _LOADED_CACHE["key"] = cache_key
+                    _LOADED_CACHE["llm"] = llm
+
+            extra_stops = [s.strip() for s in (stop_tokens or "").split(",") if s.strip()]
+            chat_format = gguf_config.get("chat_format", "auto")
+
+            if chat_format == "auto":
+                messages: List[Dict[str, str]] = []
+                if system_prompt and system_prompt.strip():
+                    messages.append({"role": "system", "content": system_prompt.strip()})
+                messages.append({"role": "user", "content": (user_prompt or "").strip()})
+
+                result = llm.create_chat_completion(
+                    messages=messages,
+                    max_tokens=int(max_tokens),
+                    temperature=float(temperature),
+                    top_p=float(top_p),
+                    top_k=int(top_k),
+                    repeat_penalty=float(repeat_penalty),
+                    seed=int(seed),
+                    stop=extra_stops if extra_stops else None,
+                )
+                text = result["choices"][0]["message"]["content"] or ""
+            else:
+                prompt, preset_stops = _format_manual_prompt(chat_format, system_prompt, user_prompt)
+                all_stops = list(dict.fromkeys(preset_stops + extra_stops))
+                result = llm.create_completion(
+                    prompt=prompt,
+                    max_tokens=int(max_tokens),
+                    temperature=float(temperature),
+                    top_p=float(top_p),
+                    top_k=int(top_k),
+                    repeat_penalty=float(repeat_penalty),
+                    seed=int(seed),
+                    stop=all_stops if all_stops else None,
+                )
+                text = result["choices"][0]["text"] or ""
+
+            return (text.strip(),)
+
+        finally:
+            if should_unload:
+                if llm is not None and not reused_cache:
+                    try:
+                        llm.close()
+                    except Exception:
+                        pass
+                    del llm
+                _close_cached_llm()
+
+
+class ProseTextOutput:
+    """
+    OUTPUT_NODE that records generated prose into ComfyUI's /history/{prompt_id}
+    payload (under outputs[node_id]['text']) and optionally writes it to disk.
+    """
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "text": ("STRING", {"forceInput": True}),
+            },
+            "optional": {
+                "save_to_file": ("BOOLEAN", {"default": False}),
+                "filename_prefix": ("STRING", {"default": "prose"}),
+            },
+        }
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("text",)
+    FUNCTION = "capture"
+    OUTPUT_NODE = True
+    CATEGORY = "ProseRender/Output"
+
+    def capture(self, text: str, save_to_file: bool = False, filename_prefix: str = "prose"):
+        saved_path = ""
+        if save_to_file:
+            out_dir = Path(folder_paths.get_output_directory()) if folder_paths is not None else Path("output")
+            out_dir.mkdir(parents=True, exist_ok=True)
+            ts = time.strftime("%Y%m%d_%H%M%S")
+            out_file = out_dir / f"{filename_prefix}_{ts}.txt"
+            out_file.write_text(text, encoding="utf-8")
+            saved_path = str(out_file)
+
+        ui_payload: Dict[str, Any] = {"text": [text]}
+        if saved_path:
+            ui_payload["saved_path"] = [saved_path]
+
+        return {"ui": ui_payload, "result": (text,)}
+
+
+NODE_CLASS_MAPPINGS = {
+    "ProseGGUFLoader": ProseGGUFLoader,
+    "ProseGGUFModelSwitch": ProseGGUFModelSwitch,
+    "ProsePromptAssembler": ProsePromptAssembler,
+    "ProseGGUFGenerate": ProseGGUFGenerate,
+    "ProseTextOutput": ProseTextOutput,
+}
+
+NODE_DISPLAY_NAME_MAPPINGS = {
+    "ProseGGUFLoader": "Prose Render: GGUF Model Loader",
+    "ProseGGUFModelSwitch": "Prose Render: Model Config Switch",
+    "ProsePromptAssembler": "Prose Render: Prompt Assembler",
+    "ProseGGUFGenerate": "Prose Render: GGUF Text Generator",
+    "ProseTextOutput": "Prose Render: Text Output",
+}
