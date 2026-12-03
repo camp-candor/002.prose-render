@@ -1,0 +1,29 @@
+{
+  "index": "005",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-03T23:37:29Z",
+  "visual_prose": {
+    "title": "Untitled Scene",
+    "prose": "{\"title\": \"Signal in the Fog\",\n\"prose\": \"Cole's ribs seared like hot coals with each harsh inhale as he stepped out from cover, eyes locked on the flickering lantern. The freighter horn blared again, echoing off the fog-shrouded piers. He could taste the bitter salt of his sweat mixing with rain on his lips. His hand tightened around the grip hidden in his sodden coat.\n\nThe catwalk creaked as a figure emerged against the misty glow of the lantern - tall, gaunt, and unmistakably armed to the teeth. Cole squinted through the murk, trying to make out features beneath the brim of an oilcloth hat. The man's stance screamed cop or bounty hunter.\n\nCole's heart pounded a staccato beat against his bruised chest as he reached into his coat with deliberate slowness. His fingers brushed cold metal - the pistol he'd filched from some lowlife last night, before bedding down in an alleyway garbage bin for three fitful hours of sleep.\n\nThe man on the catwalk raised a gloved hand, palm out, and called something that was lost to the fog and the clanging of rigging. Cole's gut churned with tension as he waited, pistol at the ready, for whatever this signal might bring.\",\n\"scene\": {\"setting\": \"harbor\", \"time_of_day\": \"late night\", \"weather_atmosphere\": \"foggy rain\"},\n\"subjects\": [{\"name\": \"Cole\", \"appearance\": \"tall and lean\", \"wardrobe\": \"wet coat, bruised ribs\", \"action\": \"steps out from cover, hand on hidden pistol\"}],\n\"visual_direction\": {\"composition\": \"medium shot\", \"camera\": \"handheld\", \"lighting\": \"foggy misty\", \"color_palette\": [\"gray\", \"blue\"], \"textures_materials\": [\"wet coat\", \"rain-slicked piers\"]},\n\"conditioning_prompt\": {\"positive\": \"anticipation, readiness for confrontation\", \"negative\": \"fear of detection, uncertainty about the signal's meaning\"}}",
+    "scene": {
+      "setting": "",
+      "time_of_day": "",
+      "weather_atmosphere": ""
+    },
+    "subjects": [],
+    "visual_direction": {
+      "composition": "",
+      "camera": "",
+      "lighting": "",
+      "color_palette": [],
+      "textures_materials": []
+    },
+    "conditioning_prompt": {
+      "positive": "{\"title\": \"Signal in the Fog\",\n\"prose\": \"Cole's ribs seared like hot coals with each harsh inhale as he stepped out from cover, eyes locked on the flickering lantern. The freighter horn blared again, echoing off the fog-shrouded piers. He could taste the bitter salt of his sweat mixing with rain on his lips. His hand tightened around the grip hidden in his sodden coat.\n\nThe catwalk creaked as a figure emerged against the misty glow of the lantern - tall, gaunt, and unmistakably armed to the teeth. Cole squinted through the murk, trying to make out features beneath the brim of an oilcloth hat. The man's stance screamed cop or bounty hunter.\n\nCole's heart pounded a staccato beat against his bruised chest as he reached into his coat with deliberate slowness. His fingers brushed cold metal - the pistol he'd filched from some lowlife last night, before bedding down in an alleyway garbage bin for three fitful hours of sleep.\n\nThe man on the catwalk raised a gloved hand, palm out, and called something that was lost to the fog and the clanging of rigging. Cole's gut churned with tension as he waited, pistol at the ready, for whatever this signal might bring.\",\n\"scene\": {\"setting\": \"harbor\", \"time_of_day\": \"late night\", \"weather_atmosphere\": \"foggy rain\"},\n\"subjects\": [{\"name\": \"Cole\", \"appearance\": \"tall and lean\", \"wardrobe\": \"wet coat, bruised ribs\", \"action\": \"steps out from cover, hand on hidden pistol\"}],\n\"visual_direction\": {\"composition\": \"medium shot\", \"camera\": \"handheld\", \"lighting\": \"foggy misty\", \"color_palette\": [\"gray\", \"blue\"], \"textures_materials\": [\"wet coat\", \"rain-slicked piers\"]},\n\"conditioning_prompt\": {\"positive\": \"anticipation, readiness for confrontation\", \"negative\": \"fear of detection, uncertainty about the signal's meaning\"}}",
+      "negative": ""
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

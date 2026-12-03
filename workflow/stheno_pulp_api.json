@@ -1,0 +1,75 @@
+{
+  "1": {
+    "class_type": "ProseGGUFLoader",
+    "inputs": {
+      "model_name": "L3-8B-Stheno-v3.2-Q4_K_M.gguf",
+      "n_gpu_layers": -1,
+      "n_ctx": 4096,
+      "chat_format": "auto",
+      "lora_name": "None",
+      "lora_scale": 1.0,
+      "mmproj_name": "None",
+      "n_batch": 512,
+      "flash_attn": true
+    },
+    "_meta": {
+      "title": "GGUF Model Loader (L3-8B-Stheno-v3.2)"
+    }
+  },
+  "2": {
+    "class_type": "ProsePromptAssembler",
+    "inputs": {
+      "system_instructions": "Write hard-edged, high-velocity pulp thriller prose in third-person limited POV. Anchor every beat in concrete physical action, sensory particulars, and immediate cause-and-effect reactions. Keep dialogue terse, subtext-heavy, and naturalistic. Escalate tension on every paragraph; begin directly in the scene. Return ONLY a single valid JSON object (no markdown fences, no commentary) with the exact keys: {\"title\": string, \"prose\": string, \"scene\": {\"setting\": string, \"time_of_day\": string, \"weather_atmosphere\": string}, \"subjects\": [{\"name\": string, \"appearance\": string, \"wardrobe\": string, \"action\": string}], \"visual_direction\": {\"composition\": string, \"camera\": string, \"lighting\": string, \"color_palette\": [string], \"textures_materials\": [string]}, \"conditioning_prompt\": {\"positive\": string, \"negative\": string}}.",
+      "negative_constraints": "Output strictly valid JSON only. Do not wrap in markdown code fences. Avoid summary, moralizing commentary, melodramatic filler, or meta-narration.",
+      "character_state": "",
+      "pov_constraints": "",
+      "scene_beat": ""
+    },
+    "_meta": {
+      "title": "Prompt Assembler (Pulp Thriller JSON)"
+    }
+  },
+  "3": {
+    "class_type": "ProseGGUFGenerate",
+    "inputs": {
+      "gguf_config": [
+        "1",
+        0
+      ],
+      "system_prompt": [
+        "2",
+        0
+      ],
+      "user_prompt": [
+        "2",
+        1
+      ],
+      "seed": 42,
+      "max_tokens": 1024,
+      "temperature": 0.8,
+      "top_p": 0.92,
+      "top_k": 40,
+      "repeat_penalty": 1.1,
+      "unload_llm_after_run": true,
+      "keep_model_loaded": false,
+      "stop_tokens": ""
+    },
+    "_meta": {
+      "title": "GGUF Text Generator (Stheno v3.2)"
+    }
+  },
+  "4": {
+    "class_type": "ProseArtifactJsonOutput",
+    "inputs": {
+      "text": [
+        "3",
+        0
+      ],
+      "output_dir": "artifact",
+      "zero_pad": 3
+    },
+    "_meta": {
+      "title": "Artifact JSON Output (000.json)"
+    }
+  }
+}

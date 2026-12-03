@@ -1,0 +1,29 @@
+{
+  "index": "007",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-03T23:49:41Z",
+  "visual_prose": {
+    "title": "Untitled Scene",
+    "prose": "{\n\"title\": \"Gator Bait\",\n\"prose\": \"Cade squinted against the high sun, his ratty baseball cap pulled low over bloodshot eyes. A damp breeze off the swamp carried the cloying stench of rotting vegetation and something else... something big and alive beneath the murky water.\n\nHe lit a Lucky Strike with shaky hands, taking a long drag as he scanned the reeds for any sign of movement. The alligator had been seen earlier, a behemoth nearly twelve feet from snout to tail, and Cade needed it for the bounty on its head.\n\nA sudden splash from the depths made him jerk upright, heart pounding in his chest. But it was only a fish leaping clear of the water.\n\n'Gotta be patient,' he thought, exhaling a plume of smoke into the humid air.\n\nJust then, a dark shape exploded from the surface right in front of him, jaws wide and snapping shut with a sickening crunch as it bit down on Cade's leg. He screamed, thrashing wildly as the alligator dragged him under the water.\"\n\n,\n\"scene\": {\n\"setting\": \"swamp\",\n\"time_of_day\": \"late morning\",\n\"weather_atmosphere\": \"humid and hazy\"\n},\n\"subjects\": [\n{\"name\": \"Cade\", \n\"appearance\": \"scrawny, greasy hair, sun-weathered skin, bloodshot eyes\",\n\"wardrobe\": \"ragged baseball cap, frayed jeans, faded denim jacket\",\n\"action\": \"scans the reeds for alligator, starts smoking a cigarette\"}\n],\n\"visual_direction\": {\n\"composition\": \"medium shot of Cade standing at the water's edge, framing his haggard face against the swamp backdrop\",\n\"camera\": \"handheld, low-angle to emphasize Cade's vulnerability and the looming threat beneath the surface\",\n\"lighting\": \"high-contrast, bright sun overhead casting deep shadows in the reeds, with an eerie, diffused glow from below the water\",\n\"color_palette\": [\"muted greens\", \"dull browns\"],\n\"textures_materials\": [\"rough bark of cypress trees\", \"prickly Spanish moss\"]\n},\n\"conditioning_prompt\": {\n\"positive\": \"The allure of a big payday tempts Cade into the swamp, his desperation driving him to take risks.\",\n\"negative\": \"Cade's recklessness and poor decision-making put him in harm's way, leaving him vulnerable to predators like the massive alligator lurking beneath the surface.\"",
+    "scene": {
+      "setting": "",
+      "time_of_day": "",
+      "weather_atmosphere": ""
+    },
+    "subjects": [],
+    "visual_direction": {
+      "composition": "",
+      "camera": "",
+      "lighting": "",
+      "color_palette": [],
+      "textures_materials": []
+    },
+    "conditioning_prompt": {
+      "positive": "{\n\"title\": \"Gator Bait\",\n\"prose\": \"Cade squinted against the high sun, his ratty baseball cap pulled low over bloodshot eyes. A damp breeze off the swamp carried the cloying stench of rotting vegetation and something else... something big and alive beneath the murky water.\n\nHe lit a Lucky Strike with shaky hands, taking a long drag as he scanned the reeds for any sign of movement. The alligator had been seen earlier, a behemoth nearly twelve feet from snout to tail, and Cade needed it for the bounty on its head.\n\nA sudden splash from the depths made him jerk upright, heart pounding in his chest. But it was only a fish leaping clear of the water.\n\n'Gotta be patient,' he thought, exhaling a plume of smoke into the humid air.\n\nJust then, a dark shape exploded from the surface right in front of him, jaws wide and snapping shut with a sickening crunch as it bit down on Cade's leg. He screamed, thrashing wildly as the alligator dragged him under the water.\"\n\n,\n\"scene\": {\n\"setting\": \"swamp\",\n\"time_of_day\": \"late morning\",\n\"weather_atmosphere\": \"humid and hazy\"\n},\n\"subjects\": [\n{\"name\": \"Cade\", \n\"appearance\": \"scrawny, greasy hair, sun-weathered skin, bloodshot eyes\",\n\"wardrobe\": \"ragged baseball cap, frayed jeans, faded denim jacket\",\n\"action\": \"scans the reeds for alligator, starts smoking a cigarette\"}\n],\n\"visual_direction\": {\n\"composition\": \"medium shot of Cade standing at the water's edge, framing his haggard face against the swamp backdrop\",\n\"camera\": \"handheld, low-angle to emphasize Cade's vulnerability and the looming threat beneath the surface\",\n\"lighting\": \"high-contrast, bright sun overhead casting deep shadows in the reeds, with an eerie, diffused glow from below the water\",\n\"color_palette\": [\"muted greens\", \"dull browns\"],\n\"textures_materials\": [\"rough bark of cypress trees\", \"prickly Spanish moss\"]\n},\n\"conditioning_prompt\": {\n\"positive\": \"The allure of a big payday tempts Cade into the swamp, his desperation driving him to take risks.\",\n\"negative\": \"Cade's recklessness and poor decision-making put him in harm's way, leaving him vulnerable to predators like the massive alligator lurking beneath the surface.\"",
+      "negative": ""
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

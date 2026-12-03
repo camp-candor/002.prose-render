@@ -12,7 +12,9 @@ set "PATH=%~dp0ComfyUI_windows_portable\python_embeded\Lib\site-packages\torch\l
 if "%COMFYUI_PORT%"=="" set "COMFYUI_PORT=8190"
 
 set "LAUNCH_ARGS=--windows-standalone-build --force-fp16 --port %COMFYUI_PORT%"
-if /I not "%~1"=="--headless" (
+if /I "%~1"=="--headless" (
+    set "LAUNCH_ARGS=%LAUNCH_ARGS% --disable-auto-launch"
+) else (
     set "LAUNCH_ARGS=%LAUNCH_ARGS% --auto-launch"
 )
 
@@ -81,6 +83,9 @@ if exist "%~dp0workflow\prose_render_gui.json" (
 if exist "%~dp0workflow\gemma_to_qwen_gui.json" (
     copy /Y "%~dp0workflow\gemma_to_qwen_gui.json" "%TARGET_DEFAULT%\workflows\gemma_to_qwen_gui.json" >nul
 )
+if exist "%~dp0workflow\stheno_pulp_gui.json" (
+    copy /Y "%~dp0workflow\stheno_pulp_gui.json" "%TARGET_DEFAULT%\workflows\stheno_pulp_gui.json" >nul
+)
 
 :: 6. Launch ComfyUI
 echo ========================================================
@@ -91,4 +96,4 @@ cd /d "%~dp0ComfyUI_windows_portable"
 
 "%PYTHON%" -s ComfyUI\main.py %LAUNCH_ARGS%
 
-pause
+if /I not "%~1"=="--headless" pause

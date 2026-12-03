@@ -1,0 +1,29 @@
+{
+  "index": "006",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-03T23:42:35Z",
+  "visual_prose": {
+    "title": "Untitled Scene",
+    "prose": "{\n\"title\": \"Midnight Pickup\",\n\"prose\": \"Cole's breath misted the chilly air as he sprinted along the dock, ribs screaming with every labored inhale. The freighter horn's deafening blast echoed through the fog-shrouded harbour. He spotted the signal lantern blinking twice from the upper catwalk of the rusty ship, its dull red glow cutting through the murk.\",\n\"scene\": {\n  \"setting\": \"a dimly lit industrial dock at midnight\",\n  \"time_of_day\": \"midnight\",\n  \"weather_atmosphere\": \"foggy and drizzly\"\n},\n\"subjects\": [\n  {\n    \"name\": \"Cole\",\n    \"appearance\": \"tall, lean with a scruffy beard, haunted eyes\",\n    \"wardrobe\": \"wet, tattered coat, scuffed boots\",\n    \"action\": \"sprinting along the dock towards the ship\"\n  }\n],\n\"visual_direction\": {\n  \"composition\": \"low angle on Cole's determined sprint from the shadows to the freighter\",\n  \"camera\": \"handheld with slight blur and shaky focus\",\n  \"lighting\": \"dim sodium lamps cast long, eerie shadows across the wet pavement\",\n  \"color_palette\": [\"muted grays, blues, and dark greens\"],\n  \"textures_materials\": [\"weathered wood, rusted metal, slick stone\"]\n},\n\"conditioning_prompt\": {\n  \"positive\": \"Cole's adrenaline surge eclipses his exhaustion as he races towards his mysterious contact.\",\n  \"negative\": \"The freighter horn's ominous blast sends a chilling dread through Cole's bones, hinting at the dangerous situation that awaits him aboard.\"\n}",
+    "scene": {
+      "setting": "",
+      "time_of_day": "",
+      "weather_atmosphere": ""
+    },
+    "subjects": [],
+    "visual_direction": {
+      "composition": "",
+      "camera": "",
+      "lighting": "",
+      "color_palette": [],
+      "textures_materials": []
+    },
+    "conditioning_prompt": {
+      "positive": "{\n\"title\": \"Midnight Pickup\",\n\"prose\": \"Cole's breath misted the chilly air as he sprinted along the dock, ribs screaming with every labored inhale. The freighter horn's deafening blast echoed through the fog-shrouded harbour. He spotted the signal lantern blinking twice from the upper catwalk of the rusty ship, its dull red glow cutting through the murk.\",\n\"scene\": {\n  \"setting\": \"a dimly lit industrial dock at midnight\",\n  \"time_of_day\": \"midnight\",\n  \"weather_atmosphere\": \"foggy and drizzly\"\n},\n\"subjects\": [\n  {\n    \"name\": \"Cole\",\n    \"appearance\": \"tall, lean with a scruffy beard, haunted eyes\",\n    \"wardrobe\": \"wet, tattered coat, scuffed boots\",\n    \"action\": \"sprinting along the dock towards the ship\"\n  }\n],\n\"visual_direction\": {\n  \"composition\": \"low angle on Cole's determined sprint from the shadows to the freighter\",\n  \"camera\": \"handheld with slight blur and shaky focus\",\n  \"lighting\": \"dim sodium lamps cast long, eerie shadows across the wet pavement\",\n  \"color_palette\": [\"muted grays, blues, and dark greens\"],\n  \"textures_materials\": [\"weathered wood, rusted metal, slick stone\"]\n},\n\"conditioning_prompt\": {\n  \"positive\": \"Cole's adrenaline surge eclipses his exhaustion as he races towards his mysterious contact.\",\n  \"negative\": \"The freighter horn's ominous blast sends a chilling dread through Cole's bones, hinting at the dangerous situation that awaits him aboard.\"\n}",
+      "negative": ""
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

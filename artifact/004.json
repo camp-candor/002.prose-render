@@ -1,0 +1,29 @@
+{
+  "index": "004",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-03T23:31:50Z",
+  "visual_prose": {
+    "title": "Untitled Scene",
+    "prose": "{\n\"title\": \"Cole's Freight\",\n\"prose\": \"Cole lunged into a sprint, his heavy boots splashing through the slick, oil-slicked harbour floor. The raw ache of sleep deprivation seared across his forehead as he pushed himself to an all-out sprint. A burst of pain ripped through his bruised ribs with every breathless inhale.\n\nThe rusted freighter horn blasted again, its mournful wail echoing off the fog-shrouded piers. Cole's blood pounded in time with the engine's rhythmic chug-chug as he hurtled forward. The signal lantern winked twice more from high atop the upper catwalk and he veered sharply left, his hand instinctively reaching for the grip of the pistol holstered beneath his soaked coat.\n\n\"Damn it to hell,\" Cole cursed under his breath, his voice raw from disuse. He skidded around the corner of the pilings, emerging into a narrow alley between two massive warehouses. The freighter loomed ahead, its masts and rigging silhouetted against the grey mist. Cole's breath fogged in the cold air as he slowed to a crouch, his eyes locked on the ship's dark hull.\"\n\n\"scene\": {\n\"setting\": \"Rain-soaked harbourfront at dawn\",\n\"time_of_day\": \"Early morning\",\n\"weather_atmosphere\": \"Foggy and chilly\"\n},\n\"subjects\": [\n{\n\"name\": \"Cole\",\n\"appearance\": \"Bruised, dishevelled, weary\",\n\"wardrobe\": \"Wet coat, rumpled trousers\",\n\"action\": \"Sprinting through the harbour, crouching for cover in an alleyway\"\n}\n],\n\"visual_direction\": {\n\"composition\": \"Wide establishing shot of the harbourfront and freighter, followed by a close-up on Cole's determined face as he moves into frame.\",\n\"camera\": \"Handheld, fast-paced cuts to match the action\",\n\"lighting\": \"Soft grey mist filtering through the fog, with harsh shadows cast by the harbour lights\",\n\"color_palette\": [\"Grey\", \"Blue\", \"Dark Navy\"],\n\"textures_materials\": [\"Wet stone\", \"Oily harbour floor\", \"Coarse rope rigging\"]\n},\n\"conditioning_prompt\": {\n\"positive\": \"The freighter's horn and signal lantern draw Cole out of hiding, his training and instincts taking over as he readies for action.\",\n\"negative\": \"Cole's exhaustion and lingering pain threaten to compromise his focus and reflexes as the stakes escalate in this high-risk confrontation.\"",
+    "scene": {
+      "setting": "",
+      "time_of_day": "",
+      "weather_atmosphere": ""
+    },
+    "subjects": [],
+    "visual_direction": {
+      "composition": "",
+      "camera": "",
+      "lighting": "",
+      "color_palette": [],
+      "textures_materials": []
+    },
+    "conditioning_prompt": {
+      "positive": "{\n\"title\": \"Cole's Freight\",\n\"prose\": \"Cole lunged into a sprint, his heavy boots splashing through the slick, oil-slicked harbour floor. The raw ache of sleep deprivation seared across his forehead as he pushed himself to an all-out sprint. A burst of pain ripped through his bruised ribs with every breathless inhale.\n\nThe rusted freighter horn blasted again, its mournful wail echoing off the fog-shrouded piers. Cole's blood pounded in time with the engine's rhythmic chug-chug as he hurtled forward. The signal lantern winked twice more from high atop the upper catwalk and he veered sharply left, his hand instinctively reaching for the grip of the pistol holstered beneath his soaked coat.\n\n\"Damn it to hell,\" Cole cursed under his breath, his voice raw from disuse. He skidded around the corner of the pilings, emerging into a narrow alley between two massive warehouses. The freighter loomed ahead, its masts and rigging silhouetted against the grey mist. Cole's breath fogged in the cold air as he slowed to a crouch, his eyes locked on the ship's dark hull.\"\n\n\"scene\": {\n\"setting\": \"Rain-soaked harbourfront at dawn\",\n\"time_of_day\": \"Early morning\",\n\"weather_atmosphere\": \"Foggy and chilly\"\n},\n\"subjects\": [\n{\n\"name\": \"Cole\",\n\"appearance\": \"Bruised, dishevelled, weary\",\n\"wardrobe\": \"Wet coat, rumpled trousers\",\n\"action\": \"Sprinting through the harbour, crouching for cover in an alleyway\"\n}\n],\n\"visual_direction\": {\n\"composition\": \"Wide establishing shot of the harbourfront and freighter, followed by a close-up on Cole's determined face as he moves into frame.\",\n\"camera\": \"Handheld, fast-paced cuts to match the action\",\n\"lighting\": \"Soft grey mist filtering through the fog, with harsh shadows cast by the harbour lights\",\n\"color_palette\": [\"Grey\", \"Blue\", \"Dark Navy\"],\n\"textures_materials\": [\"Wet stone\", \"Oily harbour floor\", \"Coarse rope rigging\"]\n},\n\"conditioning_prompt\": {\n\"positive\": \"The freighter's horn and signal lantern draw Cole out of hiding, his training and instincts taking over as he readies for action.\",\n\"negative\": \"Cole's exhaustion and lingering pain threaten to compromise his focus and reflexes as the stakes escalate in this high-risk confrontation.\"",
+      "negative": ""
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

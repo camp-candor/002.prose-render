@@ -1,0 +1,194 @@
+{
+  "id": "7f3e19a2-8c44-4b61-a5d0-2c91e4f8b312",
+  "revision": 0,
+  "last_node_id": 4,
+  "last_link_id": 4,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "ProseGGUFLoader",
+      "pos": [60, 80],
+      "size": [360, 260],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "gguf_config",
+          "type": "PROSE_GGUF_CONFIG",
+          "links": [1],
+          "slot_index": 0
+        }
+      ],
+      "title": "GGUF Model Loader (L3-8B-Stheno-v3.2)",
+      "properties": {
+        "Node name for S&R": "ProseGGUFLoader"
+      },
+      "widgets_values": [
+        "L3-8B-Stheno-v3.2-Q4_K_M.gguf",
+        -1,
+        4096,
+        "auto",
+        "None",
+        1.0,
+        "None",
+        512,
+        true
+      ]
+    },
+    {
+      "id": 2,
+      "type": "ProsePromptAssembler",
+      "pos": [60, 390],
+      "size": [360, 410],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "links": [2],
+          "slot_index": 0
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "links": [3],
+          "slot_index": 1
+        }
+      ],
+      "title": "Prompt Assembler (Pulp Thriller JSON)",
+      "properties": {
+        "Node name for S&R": "ProsePromptAssembler"
+      },
+      "widgets_values": [
+        "Write hard-edged, high-velocity pulp thriller prose in third-person limited POV. Anchor every beat in concrete physical action, sensory particulars, and immediate cause-and-effect reactions. Keep dialogue terse, subtext-heavy, and naturalistic. Escalate tension on every paragraph; begin directly in the scene. Return ONLY a single valid JSON object (no markdown fences, no commentary) with the exact keys: {\"title\": string, \"prose\": string, \"scene\": {\"setting\": string, \"time_of_day\": string, \"weather_atmosphere\": string}, \"subjects\": [{\"name\": string, \"appearance\": string, \"wardrobe\": string, \"action\": string}], \"visual_direction\": {\"composition\": string, \"camera\": string, \"lighting\": string, \"color_palette\": [string], \"textures_materials\": [string]}, \"conditioning_prompt\": {\"positive\": string, \"negative\": string}}.",
+        "Rain hammers the alley corrugated awning as Cole spots the sedan's headlights kill on the far corner. Two doors click open without a dome light.",
+        "Output strictly valid JSON only. Do not wrap in markdown code fences. Avoid summary, moralizing commentary, melodramatic filler, or meta-narration.",
+        "Cole's ribs are bruised from the dockyard scrap; his coat pocket holds a single unfired .38 and a damp ledger.",
+        "Close third-person limited on Cole. Present-moment sensory and tactical focus only."
+      ]
+    },
+    {
+      "id": 3,
+      "type": "ProseGGUFGenerate",
+      "pos": [490, 140],
+      "size": [360, 360],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "gguf_config",
+          "type": "PROSE_GGUF_CONFIG",
+          "link": 1
+        },
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "link": 2,
+          "widget": {
+            "name": "system_prompt"
+          }
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "link": 3,
+          "widget": {
+            "name": "user_prompt"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prose",
+          "type": "STRING",
+          "links": [4],
+          "slot_index": 0
+        }
+      ],
+      "title": "GGUF Text Generator (Stheno v3.2)",
+      "properties": {
+        "Node name for S&R": "ProseGGUFGenerate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        42,
+        "increment",
+        1024,
+        0.8,
+        0.92,
+        40,
+        1.1,
+        true,
+        false,
+        ""
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ProseArtifactJsonOutput",
+      "pos": [920, 180],
+      "size": [340, 170],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "json_text",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "saved_path",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "title": "Artifact JSON Output (000.json)",
+      "properties": {
+        "Node name for S&R": "ProseArtifactJsonOutput"
+      },
+      "widgets_values": [
+        "artifact",
+        3
+      ]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 3, 0, "PROSE_GGUF_CONFIG"],
+    [2, 2, 0, 3, 1, "STRING"],
+    [3, 2, 1, 3, 2, "STRING"],
+    [4, 3, 0, 4, 0, "STRING"]
+  ],
+  "groups": [
+    {
+      "title": "L3-8B-Stheno-v3.2 Pulp Thriller Visual Prose -> Artifact JSON",
+      "bounding": [30, 20, 1260, 810],
+      "color": "#a1309b"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.85,
+      "offset": [20, 20]
+    },
+    "frontendVersion": "1.48.7"
+  },
+  "version": 0.4
+}

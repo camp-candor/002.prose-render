@@ -192,6 +192,18 @@ class TestCustomNodes(unittest.TestCase):
         gui_types = {node["type"] for node in gui_wf["nodes"]}
         self.assertEqual(gui_types, class_types)
 
+    def test_stheno_pulp_api_and_gui_workflows(self):
+        root = Path(__file__).resolve().parent.parent
+        api_wf = json.loads((root / "workflow" / "stheno_pulp_api.json").read_text(encoding="utf-8"))
+        gui_wf = json.loads((root / "workflow" / "stheno_pulp_gui.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(api_wf["1"]["inputs"]["model_name"], "L3-8B-Stheno-v3.2-Q4_K_M.gguf")
+        api_types = {node["class_type"] for node in api_wf.values()}
+        gui_types = {node["type"] for node in gui_wf["nodes"]}
+        self.assertEqual(api_types, gui_types)
+        for forbidden in ("CLIPLoader", "CLIPTextEncode", "UNETLoader", "KSampler", "VAEDecode", "SaveImage"):
+            self.assertNotIn(forbidden, api_types)
+
 
 class TestWorkflowTemplates(unittest.TestCase):
     def test_api_workflow_format(self):

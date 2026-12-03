@@ -1,0 +1,40 @@
+{
+  "index": "003",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-03T23:08:35Z",
+  "visual_prose": {
+    "title": "Rainy Night Run",
+    "prose": "Cole squinted through the rain-lashed awning, eyes watering. He gripped his revolver tight in the damp coat pocket as the sedan's headlights blinked out on the far corner. Two doors swung open with a pneumatic hiss, no interior light spilling out to illuminate the figures emerging.",
+    "scene": {
+      "setting": "Alley",
+      "time_of_day": "Late night",
+      "weather_atmosphere": "Rainy"
+    },
+    "subjects": [
+      {
+        "name": "Cole",
+        "appearance": "Bruised face and ribs",
+        "wardrobe": "Damp coat, rain-soaked hat",
+        "action": "Squints through rain-lashed awning"
+      }
+    ],
+    "visual_direction": {
+      "composition": "Mid-shot",
+      "camera": "Handheld, shaky",
+      "lighting": "Rain-washed alley",
+      "color_palette": [
+        "grayscale"
+      ],
+      "textures_materials": [
+        "corrugated metal"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Quick reflexes to draw the revolver",
+      "negative": "Pain from bruised ribs flaring up"
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}
