@@ -1,0 +1,43 @@
+# Portable ComfyUI distribution & installer archive
+ComfyUI_windows_portable/
+*.7z
+*.zip
+
+# Local installation state flags
+.installed
+.installed_flag
+
+# Model weights & large binaries
+models/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+*.gguf
+
+# ComfyUI runtime / generated directories (if created at root)
+output/
+input/
+temp/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Logs
+*.log
+
+# OS & Editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
