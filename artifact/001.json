@@ -1,0 +1,50 @@
+{
+  "index": "001",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-03T22:40:26Z",
+  "visual_prose": {
+    "title": "Fogbound Arrival",
+    "prose": "The gangplank groaned beneath Mara's weight, a rusted sigh echoing the deeper moan of the freighter horn. A thick, woolen blanket of fog clung to the water and pier alike, swallowing the edges of the world into an impenetrable grey. The brine-laced air tasted of rust and distant, unseen depths as she stepped out onto the slick, salt-encrusted wood.",
+    "scene": {
+      "setting": "A desolate, fog-shrouded wooden pier jutting into dark water",
+      "time_of_day": "Late twilight/Night",
+      "weather_atmosphere": "Dense, oppressive sea fog with a damp chill"
+    },
+    "subjects": [
+      {
+        "name": "Mara",
+        "appearance": "Lean, resolute features, eyes holding a mixture of apprehension and grim determination",
+        "wardrobe": "Heavy, dark wool coat, worn leather boots, scarf tightly wrapped around her neck",
+        "action": "Stepping deliberately off the gangplank onto the wet pier surface"
+      }
+    ],
+    "visual_direction": {
+      "composition": "Low angle, emphasizing the imposing darkness of the water and the height of the fog bank surrounding the structure",
+      "camera": "Medium-long shot, slightly tracking Mara's movement as she steps forward",
+      "lighting": "Muted, diffused light filtering weakly through the fog; occasional harsh glint off wet metal or wood",
+      "color_palette": [
+        "Deep slate grey",
+        "Ochre rust",
+        "Muted navy blue"
+      ],
+      "textures_materials": [
+        "Rusted iron",
+        "Slick, salt-soaked aged wood",
+        "Thick, damp mist"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Cinematic photorealism, hyperdetailed, volumetric fog, neo-noir aesthetic, dramatic atmosphere, weathered textures",
+      "negative": "Bright sunlight, clear skies, cheerful mood, modern elements, plastic"
+    }
+  },
+  "qwen_encoding": {
+    "encoded": true,
+    "tensor_shape": [
+      1,
+      402,
+      1024
+    ],
+    "dtype": "torch.float32"
+  }
+}

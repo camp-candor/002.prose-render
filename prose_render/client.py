@@ -170,11 +170,15 @@ class ComfyUIProseClient:
         loader_id = self._find_node_id(workflow, "ProseGGUFLoader")
         assembler_id = self._find_node_id(workflow, "ProsePromptAssembler")
         gen_id = self._find_node_id(workflow, "ProseGGUFGenerate")
-        out_id = self._find_node_id(workflow, "ProseTextOutput")
+        out_id = (
+            self._find_node_id(workflow, "ProseArtifactJsonOutput")
+            or self._find_node_id(workflow, "ProseTextOutput")
+        )
 
         if not loader_id or not gen_id or not out_id:
             raise ComfyUIClientError(
-                "API workflow template must contain ProseGGUFLoader, ProseGGUFGenerate, and ProseTextOutput nodes."
+                "API workflow template must contain ProseGGUFLoader, ProseGGUFGenerate, and "
+                "either ProseTextOutput or ProseArtifactJsonOutput."
             )
 
         loader_inputs = workflow[loader_id]["inputs"]

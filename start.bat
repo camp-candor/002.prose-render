@@ -7,6 +7,7 @@ set "PYTHON=%~dp0ComfyUI_windows_portable\python_embeded\python.exe"
 set "COMFY_DIR=%~dp0ComfyUI_windows_portable\ComfyUI"
 set "FLAG_FILE=%~dp0.installed_flag"
 set "PROSE_RENDER_LLM_DIR=%~dp0models\LLM"
+set "PROSE_RENDER_ARTIFACT_DIR=%~dp0artifact"
 set "PATH=%~dp0ComfyUI_windows_portable\python_embeded\Lib\site-packages\torch\lib;%PATH%"
 if "%COMFYUI_PORT%"=="" set "COMFYUI_PORT=8190"
 
@@ -76,6 +77,9 @@ if exist "%~dp0workflow\gemma_qwen_anima_gui.json" (
 )
 if exist "%~dp0workflow\prose_render_gui.json" (
     copy /Y "%~dp0workflow\prose_render_gui.json" "%TARGET_DEFAULT%\workflows\prose_render_gui.json" >nul
+)
+if exist "%~dp0workflow\gemma_to_qwen_gui.json" (
+    copy /Y "%~dp0workflow\gemma_to_qwen_gui.json" "%TARGET_DEFAULT%\workflows\gemma_to_qwen_gui.json" >nul
 )
 
 :: 6. Launch ComfyUI

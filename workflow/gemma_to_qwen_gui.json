@@ -1,0 +1,277 @@
+{
+  "id": "b4c92d8e-3f10-4a7b-9d21-6e5f8a1c3b74",
+  "revision": 0,
+  "last_node_id": 6,
+  "last_link_id": 7,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "ProseGGUFLoader",
+      "pos": [60, 80],
+      "size": [340, 260],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "gguf_config",
+          "type": "PROSE_GGUF_CONFIG",
+          "links": [1],
+          "slot_index": 0
+        }
+      ],
+      "title": "GGUF Model Loader (Gemma 4)",
+      "properties": {
+        "Node name for S&R": "ProseGGUFLoader"
+      },
+      "widgets_values": [
+        "gemma-4-E4B-it-Q4_K_M.gguf",
+        -1,
+        4096,
+        "auto",
+        "None",
+        1.0,
+        "None",
+        512,
+        true
+      ]
+    },
+    {
+      "id": 2,
+      "type": "ProsePromptAssembler",
+      "pos": [60, 390],
+      "size": [340, 390],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "links": [2],
+          "slot_index": 0
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "links": [3],
+          "slot_index": 1
+        }
+      ],
+      "title": "Prompt Assembler (Visual Prose JSON)",
+      "properties": {
+        "Node name for S&R": "ProsePromptAssembler"
+      },
+      "widgets_values": [
+        "You are a visually descriptive prose writer. Return ONLY a single valid JSON object (no markdown fences, no commentary) with the exact keys: {\"title\": string, \"prose\": string, \"scene\": {\"setting\": string, \"time_of_day\": string, \"weather_atmosphere\": string}, \"subjects\": [{\"name\": string, \"appearance\": string, \"wardrobe\": string, \"action\": string}], \"visual_direction\": {\"composition\": string, \"camera\": string, \"lighting\": string, \"color_palette\": [string], \"textures_materials\": [string]}, \"conditioning_prompt\": {\"positive\": string, \"negative\": string}}.",
+        "Mara steps onto the fog-bound pier as a rusted freighter horn echoes across the dark water.",
+        "Output strictly valid JSON only. Do not wrap in markdown code fences. Do not include prose outside the JSON object.",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 3,
+      "type": "ProseGGUFGenerate",
+      "pos": [470, 140],
+      "size": [360, 360],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "gguf_config",
+          "type": "PROSE_GGUF_CONFIG",
+          "link": 1
+        },
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "link": 2,
+          "widget": {
+            "name": "system_prompt"
+          }
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "link": 3,
+          "widget": {
+            "name": "user_prompt"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prose",
+          "type": "STRING",
+          "links": [4, 6],
+          "slot_index": 0
+        }
+      ],
+      "title": "GGUF Text Generator (Gemma 4)",
+      "properties": {
+        "Node name for S&R": "ProseGGUFGenerate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        42,
+        "fixed",
+        1024,
+        0.7,
+        0.9,
+        40,
+        1.1,
+        true,
+        false,
+        ""
+      ]
+    },
+    {
+      "id": 4,
+      "type": "CLIPLoader",
+      "pos": [470, 560],
+      "size": [360, 150],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [5],
+          "slot_index": 0
+        }
+      ],
+      "title": "Load CLIP (Qwen)",
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.73"
+      },
+      "widgets_values": [
+        "qwen_3_06b_base.safetensors",
+        "lumina2",
+        "default"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [910, 420],
+      "size": [360, 150],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 5
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 4,
+          "widget": {
+            "name": "text"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [7],
+          "slot_index": 0
+        }
+      ],
+      "title": "CLIP Text Encode (Gemma -> Qwen)",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.73"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 6,
+      "type": "ProseArtifactJsonOutput",
+      "pos": [910, 140],
+      "size": [360, 180],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 6
+        },
+        {
+          "name": "qwen_conditioning",
+          "type": "CONDITIONING",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "json_text",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "saved_path",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "title": "Artifact JSON Output (000.json)",
+      "properties": {
+        "Node name for S&R": "ProseArtifactJsonOutput"
+      },
+      "widgets_values": [
+        "artifact",
+        3
+      ]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 3, 0, "PROSE_GGUF_CONFIG"],
+    [2, 2, 0, 3, 1, "STRING"],
+    [3, 2, 1, 3, 2, "STRING"],
+    [4, 3, 0, 5, 1, "STRING"],
+    [5, 4, 0, 5, 0, "CLIP"],
+    [6, 3, 0, 6, 0, "STRING"],
+    [7, 5, 0, 6, 1, "CONDITIONING"]
+  ],
+  "groups": [
+    {
+      "title": "1. Gemma 4 GGUF (Visual Prose JSON Generator)",
+      "bounding": [30, 20, 830, 790],
+      "color": "#3f789e"
+    },
+    {
+      "title": "2. Qwen CLIP Encoding & Artifact JSON Output (No Image Stage)",
+      "bounding": [880, 20, 420, 710],
+      "color": "#8A8"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.85,
+      "offset": [20, 20]
+    },
+    "frontendVersion": "1.48.7"
+  },
+  "version": 0.4
+}

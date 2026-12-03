@@ -1,6 +1,9 @@
 import gc
+import json
 import os
+import re
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -560,12 +563,162 @@ class ProseTextOutput:
         return {"ui": ui_payload, "result": (text,)}
 
 
+def _resolve_artifact_dir(output_dir: str) -> Path:
+    """Resolve artifact directory relative to repo root when not absolute."""
+    p = Path(output_dir)
+    if p.is_absolute():
+        return p
+
+    env_dir = os.environ.get("PROSE_RENDER_ARTIFACT_DIR")
+    if env_dir and output_dir.strip().rstrip("/\\").lower() == "artifact":
+        return Path(env_dir)
+
+    here = Path(__file__).resolve()
+    for parent in here.parents:
+        if (parent / "start.bat").exists() or (parent / ".git").exists():
+            return parent / p
+
+    return p.resolve()
+
+
+def _next_padded_json_path(directory: Path, zero_pad: int = 3) -> Tuple[Path, str]:
+    """Find the next sequential zero-padded NNN.json filename in directory."""
+    directory.mkdir(parents=True, exist_ok=True)
+    pattern = re.compile(r"^(\d+)\.json$")
+    max_idx = -1
+    for entry in directory.iterdir():
+        if entry.is_file():
+            m = pattern.match(entry.name)
+            if m:
+                idx = int(m.group(1))
+                if idx > max_idx:
+                    max_idx = idx
+    next_idx = max_idx + 1
+    index_str = str(next_idx).zfill(max(1, int(zero_pad)))
+    return directory / f"{index_str}.json", index_str
+
+
+def _parse_visual_prose_json(raw_text: str) -> Dict[str, Any]:
+    """Parse LLM JSON output (stripping markdown fences) or wrap raw prose."""
+    cleaned = (raw_text or "").strip()
+    fence_match = re.search(r"```(?:json)?\s*(\{.*\})\s*```", cleaned, flags=re.DOTALL)
+    candidate = fence_match.group(1) if fence_match else cleaned
+
+    if not candidate.startswith("{"):
+        start = candidate.find("{")
+        end = candidate.rfind("}")
+        if start != -1 and end > start:
+            candidate = candidate[start : end + 1]
+
+    try:
+        parsed = json.loads(candidate)
+        if isinstance(parsed, dict):
+            return parsed
+    except json.JSONDecodeError:
+        pass
+
+    return {
+        "title": "Untitled Scene",
+        "prose": cleaned,
+        "scene": {
+            "setting": "",
+            "time_of_day": "",
+            "weather_atmosphere": "",
+        },
+        "subjects": [],
+        "visual_direction": {
+            "composition": "",
+            "camera": "",
+            "lighting": "",
+            "color_palette": [],
+            "textures_materials": [],
+        },
+        "conditioning_prompt": {
+            "positive": cleaned,
+            "negative": "",
+        },
+    }
+
+
+def _inspect_conditioning(conditioning: Any) -> Dict[str, Any]:
+    """Extract lightweight metadata from a ComfyUI CONDITIONING object."""
+    if not conditioning:
+        return {"encoded": False}
+    try:
+        first = conditioning[0]
+        tensor = first[0] if isinstance(first, (list, tuple)) and first else first
+        shape = list(tensor.shape) if hasattr(tensor, "shape") else None
+        dtype = str(tensor.dtype) if hasattr(tensor, "dtype") else None
+        return {
+            "encoded": True,
+            "tensor_shape": shape,
+            "dtype": dtype,
+        }
+    except Exception:
+        return {"encoded": True}
+
+
+class ProseArtifactJsonOutput:
+    """
+    OUTPUT_NODE that formats Gemma visually descriptive prose (and optional Qwen
+    conditioning metadata) as a structured JSON object and writes it to a
+    zero-padded sequential index file (e.g. artifact/000.json, 001.json, ...).
+    """
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "text": ("STRING", {"forceInput": True}),
+                "output_dir": ("STRING", {"default": "artifact"}),
+                "zero_pad": ("INT", {"default": 3, "min": 1, "max": 8, "step": 1}),
+            },
+            "optional": {
+                "qwen_conditioning": ("CONDITIONING",),
+            },
+        }
+
+    RETURN_TYPES = ("STRING", "STRING")
+    RETURN_NAMES = ("json_text", "saved_path")
+    FUNCTION = "save_artifact"
+    OUTPUT_NODE = True
+    CATEGORY = "ProseRender/Output"
+
+    def save_artifact(
+        self,
+        text: str,
+        output_dir: str = "artifact",
+        zero_pad: int = 3,
+        qwen_conditioning: Any = None,
+    ):
+        target_dir = _resolve_artifact_dir(output_dir)
+        out_path, index_str = _next_padded_json_path(target_dir, zero_pad=zero_pad)
+
+        visual_prose = _parse_visual_prose_json(text)
+        document = {
+            "index": index_str,
+            "schema": "visual-prose/v1",
+            "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "visual_prose": visual_prose,
+            "qwen_encoding": _inspect_conditioning(qwen_conditioning),
+        }
+
+        json_str = json.dumps(document, indent=2, ensure_ascii=False)
+        out_path.write_text(json_str + "\n", encoding="utf-8")
+
+        return {
+            "ui": {"text": [json_str], "saved_path": [str(out_path)]},
+            "result": (json_str, str(out_path)),
+        }
+
+
 NODE_CLASS_MAPPINGS = {
     "ProseGGUFLoader": ProseGGUFLoader,
     "ProseGGUFModelSwitch": ProseGGUFModelSwitch,
     "ProsePromptAssembler": ProsePromptAssembler,
     "ProseGGUFGenerate": ProseGGUFGenerate,
     "ProseTextOutput": ProseTextOutput,
+    "ProseArtifactJsonOutput": ProseArtifactJsonOutput,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
@@ -574,4 +727,5 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "ProsePromptAssembler": "Prose Render: Prompt Assembler",
     "ProseGGUFGenerate": "Prose Render: GGUF Text Generator",
     "ProseTextOutput": "Prose Render: Text Output",
+    "ProseArtifactJsonOutput": "Prose Render: Artifact JSON Output",
 }

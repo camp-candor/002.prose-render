@@ -13,6 +13,7 @@ if _REPO_ROOT not in sys.path:
 
 from custom_nodes.prose_render_gguf.nodes import (
     NODE_CLASS_MAPPINGS,
+    ProseArtifactJsonOutput,
     ProseGGUFModelSwitch,
     ProsePromptAssembler,
     ProseTextOutput,
@@ -145,6 +146,51 @@ class TestCustomNodes(unittest.TestCase):
         out = node.capture("The lantern flickered twice.", save_to_file=False)
         self.assertEqual(out["ui"]["text"], ["The lantern flickered twice."])
         self.assertEqual(out["result"], ("The lantern flickered twice.",))
+
+    def test_artifact_json_output_zero_padded_indexing(self):
+        node = ProseArtifactJsonOutput()
+        sample_json = (
+            "```json\n"
+            '{"title": "Fog Pier", "prose": "Lantern light trembled on wet timber.", '
+            '"scene": {"setting": "Dock", "time_of_day": "Night", "weather_atmosphere": "Fog"}, '
+            '"subjects": [], "visual_direction": {"composition": "Wide", "camera": "35mm", '
+            '"lighting": "Warm key", "color_palette": ["amber", "slate"], "textures_materials": ["wet wood"]}, '
+            '"conditioning_prompt": {"positive": "foggy dock lantern", "negative": "blurry"}}\n'
+            "```"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            out0 = node.save_artifact(sample_json, output_dir=tmp, zero_pad=3, qwen_conditioning=None)
+            out1 = node.save_artifact("Plain prose fallback.", output_dir=tmp, zero_pad=3, qwen_conditioning=None)
+
+            p0 = Path(out0["result"][1])
+            p1 = Path(out1["result"][1])
+            self.assertEqual(p0.name, "000.json")
+            self.assertEqual(p1.name, "001.json")
+
+            doc0 = json.loads(p0.read_text(encoding="utf-8"))
+            self.assertEqual(doc0["index"], "000")
+            self.assertEqual(doc0["schema"], "visual-prose/v1")
+            self.assertEqual(doc0["visual_prose"]["title"], "Fog Pier")
+
+            doc1 = json.loads(p1.read_text(encoding="utf-8"))
+            self.assertEqual(doc1["index"], "001")
+            self.assertEqual(doc1["visual_prose"]["prose"], "Plain prose fallback.")
+
+    def test_gemma_to_qwen_api_workflow_has_no_image_nodes(self):
+        root = Path(__file__).resolve().parent.parent
+        wf = json.loads((root / "workflow" / "gemma_to_qwen_api.json").read_text(encoding="utf-8"))
+        class_types = {node["class_type"] for node in wf.values()}
+        self.assertIn("ProseGGUFLoader", class_types)
+        self.assertIn("ProseGGUFGenerate", class_types)
+        self.assertIn("CLIPLoader", class_types)
+        self.assertIn("CLIPTextEncode", class_types)
+        self.assertIn("ProseArtifactJsonOutput", class_types)
+        for forbidden in ("UNETLoader", "KSampler", "VAELoader", "VAEDecode", "SaveImage", "EmptySD3LatentImage"):
+            self.assertNotIn(forbidden, class_types)
+
+        gui_wf = json.loads((root / "workflow" / "gemma_to_qwen_gui.json").read_text(encoding="utf-8"))
+        gui_types = {node["type"] for node in gui_wf["nodes"]}
+        self.assertEqual(gui_types, class_types)
 
 
 class TestWorkflowTemplates(unittest.TestCase):
