@@ -14,7 +14,9 @@ if _REPO_ROOT not in sys.path:
 from custom_nodes.prose_render_gguf.nodes import (
     NODE_CLASS_MAPPINGS,
     ProseArtifactJsonOutput,
+    ProseGGUFGenerate,
     ProseGGUFModelSwitch,
+    ProseLoadImagePath,
     ProsePromptAssembler,
     ProseTextOutput,
     _format_manual_prompt,
@@ -216,6 +218,29 @@ class TestCustomNodes(unittest.TestCase):
         self.assertEqual(api_types, gui_types)
         for forbidden in ("UNETLoader", "KSampler", "VAELoader", "VAEDecode", "SaveImage", "EmptySD3LatentImage"):
             self.assertNotIn(forbidden, api_types)
+
+    def test_gemma3_vision_node_and_workflows(self):
+        root = Path(__file__).resolve().parent.parent
+        api_wf = json.loads((root / "workflow" / "gemma3_vision_api.json").read_text(encoding="utf-8"))
+        gui_wf = json.loads((root / "workflow" / "gemma3_vision_gui.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(api_wf["1"]["inputs"]["model_name"], "mlabonne_gemma-3-4b-it-abliterated-Q6_K.gguf")
+        self.assertEqual(api_wf["1"]["inputs"]["mmproj_name"], "mmproj-mlabonne_gemma-3-4b-it-abliterated-f16.gguf")
+        self.assertEqual(api_wf["2"]["inputs"]["image_path"], "data/image/000.png")
+
+        api_types = {node["class_type"] for node in api_wf.values()}
+        gui_types = {node["type"] for node in gui_wf["nodes"]}
+        self.assertEqual(api_types, gui_types)
+
+        loader = ProseLoadImagePath()
+        img_tensor, resolved = loader.load_image("data/image/000.png")
+        self.assertEqual(len(img_tensor.shape), 4)
+        self.assertEqual(img_tensor.shape[0], 1)
+        self.assertEqual(img_tensor.shape[3], 3)
+        self.assertTrue(Path(resolved).is_file())
+
+        uri = ProseGGUFGenerate._image_to_data_uri(image=img_tensor)
+        self.assertTrue(uri.startswith("data:image/png;base64,"))
 
 
 class TestWorkflowTemplates(unittest.TestCase):

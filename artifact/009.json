@@ -1,0 +1,29 @@
+{
+  "index": "009",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-04T13:08:37Z",
+  "visual_prose": {
+    "title": "Untitled Scene",
+    "prose": "{\n  \"title\": \"Exposure\",\n  \"prose\": \"Sheila's slender fingers curled around the phone as Jack's palm slipped out, a fleeting brush against her inner thigh. His thumb grazed the screen, unlocking it with a soft click. In the dim gallery light, Sheila's emerald eyes flashed in the glow of the display.\n\nJack's gaze drifted down her body, taking in the plunging neckline of her black dress that hugged her curves like a second skin. He leaned in close, his breath hot against her ear as he typed out a text to his editor. 'Got it. She's stunning.'\n\nSheila shifted slightly, her bare shoulder brushing his arm. The air between them crackled with tension. Jack's fingers danced over the keyboard, each word charged with unspoken desire.\n\nIn the next room, an opening crowd milled about, sipping on cheap wine and pretending to appreciate avant-garde art. But here, in this intimate space, it was just Sheila and Jack, two bodies poised on the cusp of a forbidden encounter.\"\n\n\"scene\": {\n  \"setting\": \"A small, dimly lit gallery in Bushwick, Brooklyn\",\n  \"time_of_day\": \"Evening\",\n  \"weather_atmosphere\": \"Indoor\"\n},\n\n\"subjects\": [\n  {\"name\": \"Sheila\", \n   \"appearance\": \"Slender, emerald eyes, raven hair pulled back in a sleek bun\", \n   \"wardrobe\": \"Black dress with plunging neckline and thigh-high slit\", \n   \"action\": \"Standing close to Jack, fingers curled around her iPhone\"}\n],\n\n\"visual_direction\": {\n  \"composition\": \"Medium shot focusing on Sheila's face and the tension between her and Jack\",\n  \"camera\": \"Handheld, slightly shaky to convey the charged atmosphere\",\n  \"lighting\": \"Soft, muted gallery lighting with a warm undertone\",\n  \"color_palette\": [\"Deep blues and purples\", \"Emerald green of Sheila's eyes\"],\n  \"textures_materials\": [\"Sleek fabric of Sheila's dress\", \"Leather-bound walls\"]\n},\n\n\"conditioning_prompt\": {\n  \"positive\": \"Forbidden desire, the thrill of a secret encounter\",\n  \"negative\": \"The risk of getting caught, the danger of ruining reputations\"\n}",
+    "scene": {
+      "setting": "",
+      "time_of_day": "",
+      "weather_atmosphere": ""
+    },
+    "subjects": [],
+    "visual_direction": {
+      "composition": "",
+      "camera": "",
+      "lighting": "",
+      "color_palette": [],
+      "textures_materials": []
+    },
+    "conditioning_prompt": {
+      "positive": "{\n  \"title\": \"Exposure\",\n  \"prose\": \"Sheila's slender fingers curled around the phone as Jack's palm slipped out, a fleeting brush against her inner thigh. His thumb grazed the screen, unlocking it with a soft click. In the dim gallery light, Sheila's emerald eyes flashed in the glow of the display.\n\nJack's gaze drifted down her body, taking in the plunging neckline of her black dress that hugged her curves like a second skin. He leaned in close, his breath hot against her ear as he typed out a text to his editor. 'Got it. She's stunning.'\n\nSheila shifted slightly, her bare shoulder brushing his arm. The air between them crackled with tension. Jack's fingers danced over the keyboard, each word charged with unspoken desire.\n\nIn the next room, an opening crowd milled about, sipping on cheap wine and pretending to appreciate avant-garde art. But here, in this intimate space, it was just Sheila and Jack, two bodies poised on the cusp of a forbidden encounter.\"\n\n\"scene\": {\n  \"setting\": \"A small, dimly lit gallery in Bushwick, Brooklyn\",\n  \"time_of_day\": \"Evening\",\n  \"weather_atmosphere\": \"Indoor\"\n},\n\n\"subjects\": [\n  {\"name\": \"Sheila\", \n   \"appearance\": \"Slender, emerald eyes, raven hair pulled back in a sleek bun\", \n   \"wardrobe\": \"Black dress with plunging neckline and thigh-high slit\", \n   \"action\": \"Standing close to Jack, fingers curled around her iPhone\"}\n],\n\n\"visual_direction\": {\n  \"composition\": \"Medium shot focusing on Sheila's face and the tension between her and Jack\",\n  \"camera\": \"Handheld, slightly shaky to convey the charged atmosphere\",\n  \"lighting\": \"Soft, muted gallery lighting with a warm undertone\",\n  \"color_palette\": [\"Deep blues and purples\", \"Emerald green of Sheila's eyes\"],\n  \"textures_materials\": [\"Sleek fabric of Sheila's dress\", \"Leather-bound walls\"]\n},\n\n\"conditioning_prompt\": {\n  \"positive\": \"Forbidden desire, the thrill of a secret encounter\",\n  \"negative\": \"The risk of getting caught, the danger of ruining reputations\"\n}",
+      "negative": ""
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

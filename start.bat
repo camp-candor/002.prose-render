@@ -6,6 +6,7 @@ cd /d "%~dp0"
 set "PYTHON=%~dp0ComfyUI_windows_portable\python_embeded\python.exe"
 set "COMFY_DIR=%~dp0ComfyUI_windows_portable\ComfyUI"
 set "FLAG_FILE=%~dp0.installed_flag"
+set "PROSE_RENDER_ROOT=%~dp0"
 set "PROSE_RENDER_LLM_DIR=%~dp0models\LLM"
 set "PROSE_RENDER_ARTIFACT_DIR=%~dp0artifact"
 set "PATH=%~dp0ComfyUI_windows_portable\python_embeded\Lib\site-packages\torch\lib;%PATH%"
@@ -88,6 +89,9 @@ if exist "%~dp0workflow\stheno_pulp_gui.json" (
 )
 if exist "%~dp0workflow\gemma3_horror_to_qwen_gui.json" (
     copy /Y "%~dp0workflow\gemma3_horror_to_qwen_gui.json" "%TARGET_DEFAULT%\workflows\gemma3_horror_to_qwen_gui.json" >nul
+)
+if exist "%~dp0workflow\gemma3_vision_gui.json" (
+    copy /Y "%~dp0workflow\gemma3_vision_gui.json" "%TARGET_DEFAULT%\workflows\gemma3_vision_gui.json" >nul
 )
 
 :: 6. Launch ComfyUI

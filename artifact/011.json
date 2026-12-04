@@ -1,0 +1,63 @@
+{
+  "index": "011",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-04T15:03:26Z",
+  "visual_prose": {
+    "title": "Book Cover Analysis",
+    "prose": "A rectangular book cover dominates the frame, displaying information about a study on screwball comedy. The title 'Screwball Comedy: A Genre of Madcap Romance' is printed in bold, dark blue lettering against a pale beige background. Below it, ‘by Wes D. Gehring’ is presented in a slightly smaller font. Beneath that are bullet points detailing key ideas from the book, listing directors and performers such as Frank Capra, Howard Hawks, Cary Grant, and Irene Dunne. The text is primarily black, with occasional blue highlights for emphasis. At the bottom of the cover are details about the book: ‘234 pages, ISBN-13 9780313246500,’ ‘first published February 21, 1986,’ and ‘typical price around $75.66-$96 for new copies.’ There’s a small Amazon logo in the lower right corner. The cover is printed on a smooth, matte paper stock. A white box with 'AI can make mistakes, so double-check responses' is positioned at the bottom left.",
+    "scene": {
+      "setting": "Office or Study",
+      "time_of_day": "Daylight",
+      "weather_atmosphere": "Neutral"
+    },
+    "subjects": [
+      {
+        "name": "Book Cover",
+        "appearance": "Rectangular, glossy paper",
+        "wardrobe": null,
+        "action": "Displaying textual information"
+      },
+      {
+        "name": "Wes D. Gehring",
+        "appearance": "Name in smaller font",
+        "wardrobe": null,
+        "action": "Author of the book"
+      },
+      {
+        "name": "Frank Capra",
+        "appearance": "Name listed among featured directors",
+        "wardrobe": null,
+        "action": "Director covered in the book"
+      },
+      {
+        "name": "Cary Grant",
+        "appearance": "Name listed among featured performers",
+        "wardrobe": null,
+        "action": "Performer covered in the book"
+      }
+    ],
+    "visual_direction": {
+      "composition": "Centered, with information arranged horizontally across the cover",
+      "camera": "Straight-on shot",
+      "lighting": "Even and diffused lighting",
+      "color_palette": [
+        "beige",
+        "dark blue",
+        "black",
+        "white"
+      ],
+      "textures_materials": [
+        "paper",
+        "ink",
+        "glossy"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Clear, readable typography; organized layout; neutral color palette.",
+      "negative": "None"
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

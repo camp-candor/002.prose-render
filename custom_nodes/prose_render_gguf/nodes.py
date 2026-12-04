@@ -1,4 +1,6 @@
+import base64
 import gc
+import io
 import json
 import os
 import re
@@ -6,6 +8,16 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+try:
+    import numpy as np
+except ImportError:
+    np = None
+
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
 
 try:
     import torch
@@ -401,6 +413,8 @@ class ProseGGUFGenerate:
             },
             "optional": {
                 "stop_tokens": ("STRING", {"default": "", "multiline": False}),
+                "image": ("IMAGE",),
+                "image_path": ("STRING", {"default": "", "multiline": False}),
             },
         }
 
@@ -408,6 +422,69 @@ class ProseGGUFGenerate:
     RETURN_NAMES = ("prose",)
     FUNCTION = "generate"
     CATEGORY = "ProseRender/GGUF"
+
+    @staticmethod
+    def _image_to_data_uri(image: Any = None, image_path: str = "") -> Optional[str]:
+        if image is None and not (image_path and image_path.strip()):
+            return None
+        if Image is None:
+            raise RuntimeError("Pillow (PIL) is required for vision image encoding.")
+
+        buf = io.BytesIO()
+        if image is not None:
+            tensor = image
+            if hasattr(tensor, "detach"):
+                tensor = tensor.detach().cpu().numpy()
+            if np is not None:
+                arr = np.asarray(tensor)
+                if arr.ndim == 4:
+                    arr = arr[0]
+                arr = np.clip(arr * 255.0, 0, 255).astype(np.uint8)
+                pil_img = Image.fromarray(arr).convert("RGB")
+                pil_img.save(buf, format="PNG")
+            else:
+                raise RuntimeError("NumPy is required to convert ComfyUI IMAGE tensors.")
+        else:
+            resolved = _resolve_repo_path(image_path.strip())
+            if not resolved.is_file():
+                raise FileNotFoundError(f"Vision image not found: {resolved}")
+            with Image.open(resolved) as pil_img:
+                pil_img.convert("RGB").save(buf, format="PNG")
+
+        b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+        return f"data:image/png;base64,{b64}"
+
+    @staticmethod
+    def _build_vision_chat_handler(gguf_config: Dict[str, Any]):
+        mmproj_path = gguf_config.get("mmproj_path")
+        if not mmproj_path:
+            return None
+
+        import llama_cpp.llama_chat_format as cf
+
+        name_hint = f"{gguf_config.get('model_name', '')} {gguf_config.get('mmproj_name', '')}".lower()
+        use_gpu = int(gguf_config.get("n_gpu_layers", -1)) != 0
+
+        if "gemma-4" in name_hint or "gemma4" in name_hint:
+            handler_cls = getattr(cf, "Gemma4ChatHandler", None) or getattr(cf, "Gemma3ChatHandler", None)
+        elif "gemma" in name_hint:
+            handler_cls = getattr(cf, "Gemma3ChatHandler", None)
+        elif "qwen3" in name_hint:
+            handler_cls = getattr(cf, "Qwen3VLChatHandler", None)
+        elif "qwen2" in name_hint:
+            handler_cls = getattr(cf, "Qwen25VLChatHandler", None)
+        else:
+            handler_cls = getattr(cf, "MTMDChatHandler", None)
+
+        if handler_cls is None:
+            handler_cls = getattr(cf, "MTMDChatHandler", None) or getattr(cf, "Llava15ChatHandler", None)
+        if handler_cls is None:
+            raise RuntimeError("No multimodal chat handler found in installed llama-cpp-python.")
+
+        try:
+            return handler_cls(mmproj_path=mmproj_path, verbose=False, use_gpu=use_gpu)
+        except TypeError:
+            return handler_cls(clip_model_path=mmproj_path, verbose=False)
 
     def generate(
         self,
@@ -423,16 +500,23 @@ class ProseGGUFGenerate:
         unload_llm_after_run: bool = True,
         keep_model_loaded: bool = False,
         stop_tokens: str = "",
+        image: Any = None,
+        image_path: str = "",
     ):
         try:
             from llama_cpp import Llama
         except ImportError as exc:
             raise RuntimeError(
                 "llama-cpp-python is not installed in ComfyUI's Python environment. "
-                "Run start.bat or install a CUDA wheel matching your PyTorch CUDA version "
-                "(e.g. pip install llama-cpp-python --extra-index-url "
-                "https://abetlen.github.io/llama-cpp-python/whl/cu126)."
+                "Run start.bat or install a CUDA wheel matching your PyTorch CUDA version."
             ) from exc
+
+        data_uri = self._image_to_data_uri(image=image, image_path=image_path)
+        has_vision = data_uri is not None
+        if has_vision and not gguf_config.get("mmproj_path"):
+            raise RuntimeError(
+                "An image was provided to ProseGGUFGenerate, but mmproj_name is set to 'None' on ProseGGUFLoader."
+            )
 
         should_unload = bool(unload_llm_after_run) or not bool(keep_model_loaded)
         cache_key = (
@@ -441,11 +525,13 @@ class ProseGGUFGenerate:
             gguf_config["n_ctx"],
             gguf_config.get("lora_path"),
             gguf_config.get("lora_scale"),
+            gguf_config.get("mmproj_path") if has_vision else None,
             gguf_config.get("n_batch"),
             gguf_config.get("flash_attn"),
         )
 
         llm = None
+        chat_handler = None
         reused_cache = False
 
         try:
@@ -468,6 +554,9 @@ class ProseGGUFGenerate:
                 if gguf_config.get("lora_path"):
                     llama_kwargs["lora_path"] = gguf_config["lora_path"]
                     llama_kwargs["lora_scale"] = gguf_config.get("lora_scale", 1.0)
+                if has_vision:
+                    chat_handler = self._build_vision_chat_handler(gguf_config)
+                    llama_kwargs["chat_handler"] = chat_handler
 
                 llm = Llama(**llama_kwargs)
                 if not should_unload:
@@ -477,8 +566,33 @@ class ProseGGUFGenerate:
             extra_stops = [s.strip() for s in (stop_tokens or "").split(",") if s.strip()]
             chat_format = gguf_config.get("chat_format", "auto")
 
-            if chat_format == "auto":
-                messages: List[Dict[str, str]] = []
+            if has_vision:
+                messages: List[Dict[str, Any]] = []
+                if system_prompt and system_prompt.strip():
+                    messages.append({"role": "system", "content": system_prompt.strip()})
+                prompt_text = (user_prompt or "Describe this image in vivid visual detail.").strip()
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": [
+                            {"type": "image_url", "image_url": {"url": data_uri}},
+                            {"type": "text", "text": prompt_text},
+                        ],
+                    }
+                )
+                result = llm.create_chat_completion(
+                    messages=messages,
+                    max_tokens=int(max_tokens),
+                    temperature=float(temperature),
+                    top_p=float(top_p),
+                    top_k=int(top_k),
+                    repeat_penalty=float(repeat_penalty),
+                    seed=int(seed),
+                    stop=extra_stops if extra_stops else None,
+                )
+                text = result["choices"][0]["message"]["content"] or ""
+            elif chat_format == "auto":
+                messages = []
                 if system_prompt and system_prompt.strip():
                     messages.append({"role": "system", "content": system_prompt.strip()})
                 messages.append({"role": "user", "content": (user_prompt or "").strip()})
@@ -519,6 +633,13 @@ class ProseGGUFGenerate:
                     except Exception:
                         pass
                     del llm
+                if chat_handler is not None:
+                    try:
+                        if hasattr(chat_handler, "close"):
+                            chat_handler.close()
+                    except Exception:
+                        pass
+                    del chat_handler
                 _close_cached_llm()
 
 
@@ -563,6 +684,38 @@ class ProseTextOutput:
         return {"ui": ui_payload, "result": (text,)}
 
 
+def _resolve_repo_path(rel_or_abs: str) -> Path:
+    """Resolve a path relative to the repository root when not absolute."""
+    p = Path(rel_or_abs)
+    if p.is_absolute():
+        return p
+
+    env_root = os.environ.get("PROSE_RENDER_ROOT")
+    if env_root:
+        candidate = (Path(env_root) / p).resolve()
+        if candidate.exists():
+            return candidate
+
+    here = Path(__file__).resolve()
+    # 1. Prefer any ancestor where the target path actually exists
+    for parent in here.parents:
+        candidate = parent / p
+        if candidate.exists():
+            return candidate.resolve()
+
+    # 2. Otherwise prefer the repo root containing start.bat (skipping nested ComfyUI/.git)
+    for parent in here.parents:
+        if (parent / "start.bat").exists():
+            return (parent / p).resolve()
+
+    # 3. Fallback to outermost .git or cwd
+    for parent in here.parents:
+        if (parent / ".git").exists():
+            return (parent / p).resolve()
+
+    return p.resolve()
+
+
 def _resolve_artifact_dir(output_dir: str) -> Path:
     """Resolve artifact directory relative to repo root when not absolute."""
     p = Path(output_dir)
@@ -573,12 +726,39 @@ def _resolve_artifact_dir(output_dir: str) -> Path:
     if env_dir and output_dir.strip().rstrip("/\\").lower() == "artifact":
         return Path(env_dir)
 
-    here = Path(__file__).resolve()
-    for parent in here.parents:
-        if (parent / "start.bat").exists() or (parent / ".git").exists():
-            return parent / p
+    return _resolve_repo_path(output_dir)
 
-    return p.resolve()
+
+class ProseLoadImagePath:
+    """
+    Load an image from any repo-relative or absolute file path (e.g. data/image/000.png)
+    as a standard ComfyUI IMAGE tensor [1, H, W, 3] float32 in [0, 1].
+    """
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "image_path": ("STRING", {"default": "data/image/000.png", "multiline": False}),
+            }
+        }
+
+    RETURN_TYPES = ("IMAGE", "STRING")
+    RETURN_NAMES = ("image", "resolved_path")
+    FUNCTION = "load_image"
+    CATEGORY = "ProseRender/Vision"
+
+    def load_image(self, image_path: str):
+        if Image is None or np is None or torch is None:
+            raise RuntimeError("Pillow, NumPy, and PyTorch are required to load images.")
+        resolved = _resolve_repo_path(image_path)
+        if not resolved.is_file():
+            raise FileNotFoundError(f"Image file not found: {resolved}")
+        with Image.open(resolved) as img:
+            rgb = img.convert("RGB")
+            arr = np.asarray(rgb, dtype=np.float32) / 255.0
+            tensor = torch.from_numpy(arr)[None, ...]
+        return (tensor, str(resolved))
 
 
 def _next_padded_json_path(directory: Path, zero_pad: int = 3) -> Tuple[Path, str]:
@@ -717,6 +897,7 @@ NODE_CLASS_MAPPINGS = {
     "ProseGGUFModelSwitch": ProseGGUFModelSwitch,
     "ProsePromptAssembler": ProsePromptAssembler,
     "ProseGGUFGenerate": ProseGGUFGenerate,
+    "ProseLoadImagePath": ProseLoadImagePath,
     "ProseTextOutput": ProseTextOutput,
     "ProseArtifactJsonOutput": ProseArtifactJsonOutput,
 }
@@ -726,6 +907,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "ProseGGUFModelSwitch": "Prose Render: Model Config Switch",
     "ProsePromptAssembler": "Prose Render: Prompt Assembler",
     "ProseGGUFGenerate": "Prose Render: GGUF Text Generator",
+    "ProseLoadImagePath": "Prose Render: Load Image From Path",
     "ProseTextOutput": "Prose Render: Text Output",
     "ProseArtifactJsonOutput": "Prose Render: Artifact JSON Output",
 }

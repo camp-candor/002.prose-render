@@ -1,0 +1,42 @@
+{
+  "index": "010",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-04T13:14:46Z",
+  "visual_prose": {
+    "title": "Starburst",
+    "prose": "Vince slammed the door, the cheap wood paneling rattling in its frame. He stumbled into the dingy apartment, his stomach growling like a beast as he fumbled for the light switch. The flickering fluorescent overhead cast harsh shadows across cracked plaster walls and stained carpet. Hunger gnawed at him, relentless and demanding. Vince ripped open the fridge - empty except for a half-empty bottle of rotgut whiskey. He snatched it up, uncapped it with his teeth, and took a swig that seared his throat. The acrid taste didn't fill the void in his gut.",
+    "scene": {
+      "setting": "Vince's dilapidated apartment",
+      "time_of_day": "late evening",
+      "weather_atmosphere": "stifling heat"
+    },
+    "subjects": [
+      {
+        "name": "Vince",
+        "appearance": "gaunt, weathered face; sunken eyes; scruffy beard",
+        "wardrobe": "tattered denim jacket over a black tank top",
+        "action": "rattles the door, fumbles for light switch, rips open fridge"
+      }
+    ],
+    "visual_direction": {
+      "composition": "high and tight frame on Vince, then pull back to reveal the squalid apartment",
+      "camera": "handheld, shaky",
+      "lighting": "fluorescent overheads, casting harsh shadows",
+      "color_palette": [
+        "bleached white",
+        "dull gray"
+      ],
+      "textures_materials": [
+        "faded carpet",
+        "peeling wallpaper"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "a desperate man's hunger, a bottle of whiskey against the emptiness",
+      "negative": "stomach pains, searing throat, acrid taste"
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}
