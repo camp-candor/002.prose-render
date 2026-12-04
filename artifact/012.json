@@ -1,0 +1,62 @@
+{
+  "index": "012",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-04T15:08:05Z",
+  "visual_prose": {
+    "title": "Website Branding Elements",
+    "prose": "A dark gray background dominates the image, supporting four rectangular elements arranged horizontally. The top element, ‘trellis.ink,’ is white with a subtle gray outline and a small white star icon to the right. Below it is ‘trellis.it.com’ in white, also with a gray outline and a new badge indicated by a small yellow circle. Beneath that, ‘trellis.xyz’ is white, outlined in gray, and features a small white star. The bottom element reads ‘trellis.online,’ colored a muted teal, with a gray outline and a small information icon. Each element has rounded corners. To the right of ‘trellis.it.com’ is a white shopping cart icon labeled ‘Add to cart.’ To the right of ‘trellis.xyz’ is a gold ‘Make offer’ button. To the right of ‘trellis.online’ is a gold ‘Buy it now’ button.",
+    "scene": {
+      "setting": "Website interface",
+      "time_of_day": "Daylight (assumed)",
+      "weather_atmosphere": "Neutral"
+    },
+    "subjects": [
+      {
+        "name": "Website Branding Element 1",
+        "appearance": "Rectangular, with rounded corners",
+        "wardrobe": "None",
+        "action": "Displayed on screen"
+      },
+      {
+        "name": "Website Branding Element 2",
+        "appearance": "Rectangular, with rounded corners",
+        "wardrobe": "None",
+        "action": "Displayed on screen"
+      },
+      {
+        "name": "Website Branding Element 3",
+        "appearance": "Rectangular, with rounded corners",
+        "wardrobe": "None",
+        "action": "Displayed on screen"
+      },
+      {
+        "name": "Website Branding Element 4",
+        "appearance": "Rectangular, with rounded corners",
+        "wardrobe": "None",
+        "action": "Displayed on screen"
+      }
+    ],
+    "visual_direction": {
+      "composition": "Horizontal arrangement of elements",
+      "camera": "Eye-level shot",
+      "lighting": "Diffuse, even lighting",
+      "color_palette": [
+        "gray",
+        "white",
+        "teal",
+        "gold"
+      ],
+      "textures_materials": [
+        "smooth (digital)",
+        "rounded corners"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Clean, minimalist design; clear typography",
+      "negative": "Busy, cluttered"
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "index": "014",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-04T15:30:25Z",
+  "visual_prose": {
+    "title": "Bar Scene",
+    "prose": "A man in a dark suit, with slicked-back brown hair and a neatly trimmed mustache, faces another man. The first is speaking, his face turned slightly towards the second. The second man, dressed in a white tuxedo jacket and bow tie, holds a glass to his lips, taking a sip. Behind them, a bartender wearing a white shirt and apron stands with one hand resting on the bar. A stack of white napkins sits beside him. The bar itself is polished wood, reflecting light. A silver tray filled with glasses rests on the counter in front of the bartender. In the background, more bottles are visible behind the bar. The first man's lapel bears a small, dark pin. His tie is patterned with subtle grey lines. The second man’s glass is ruby red.",
+    "scene": {
+      "setting": "Bar",
+      "time_of_day": "Evening",
+      "weather_atmosphere": "Indoors, dimly lit"
+    },
+    "subjects": [
+      {
+        "name": "Man in Dark Suit",
+        "appearance": "Dark hair slicked back, neatly trimmed mustache, angular face",
+        "wardrobe": "Dark suit, grey patterned tie, small dark pin on lapel",
+        "action": "Speaking"
+      },
+      {
+        "name": "Man in White Tuxedo",
+        "appearance": "Fair skin, slightly furrowed brow, prominent nose",
+        "wardrobe": "White tuxedo jacket, bow tie, dark shirt",
+        "action": "Drinking from glass"
+      }
+    ],
+    "visual_direction": {
+      "composition": "Medium shot, focused on the interaction between the two men",
+      "camera": "Slightly angled, suggesting a conversation",
+      "lighting": "Dramatic lighting, with highlights on the faces and bar surface",
+      "color_palette": [
+        "Grey",
+        "Black",
+        "White",
+        "Ruby Red"
+      ],
+      "textures_materials": [
+        "Wood",
+        "Silk",
+        "Metal (silver)",
+        "Fabric (suits)"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Intimate, sophisticated, classic",
+      "negative": "Bright, cluttered"
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

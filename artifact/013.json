@@ -1,0 +1,53 @@
+{
+  "index": "013",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-04T15:30:04Z",
+  "visual_prose": {
+    "title": "Bar Scene",
+    "prose": "A man in a dark suit and tie, with slicked-back brown hair and a neatly trimmed mustache, is positioned on the left. He's speaking intently to another man who wears a white tuxedo jacket with a black bow tie and has short, dark hair. The second man is holding a cocktail glass aloft, halfway through taking a sip. A silver tray with several glasses sits between them on the bar. Behind them, a bartender in a white tuxedo stands observing. The background shows a polished mahogany bar filled with various bottles and glassware. To the right of the scene, a waiter in a white jacket is blurred, holding a stack of napkins. The bar itself has a curved edge and is illuminated by spotlights. A small puddle reflects light on the silver tray.",
+    "scene": {
+      "setting": "Bar",
+      "time_of_day": "Evening",
+      "weather_atmosphere": "Indoors"
+    },
+    "subjects": [
+      {
+        "name": "Man in Dark Suit",
+        "appearance": "Brown hair, neatly trimmed mustache, pale complexion",
+        "wardrobe": "Dark suit, tie",
+        "action": "Speaking intently"
+      },
+      {
+        "name": "Man in White Tuxedo",
+        "appearance": "Short dark hair, pale complexion",
+        "wardrobe": "White tuxedo jacket, black bow tie, patterned shirt, tie",
+        "action": "Taking a sip of cocktail"
+      }
+    ],
+    "visual_direction": {
+      "composition": "Medium shot, focused on the two men at the bar",
+      "camera": "Slightly angled, looking down at the subjects",
+      "lighting": "Spotlights, creating highlights and shadows",
+      "color_palette": [
+        "Black",
+        "White",
+        "Silver",
+        "Brown"
+      ],
+      "textures_materials": [
+        "Mahogany",
+        "Silk",
+        "Fabric",
+        "Glass",
+        "Metal"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Noir",
+      "negative": "Bright"
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}
