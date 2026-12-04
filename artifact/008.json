@@ -1,0 +1,52 @@
+{
+  "index": "008",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-04T02:39:10Z",
+  "visual_prose": {
+    "title": "The Stone's Grip",
+    "prose": "The air in the basement tasted of mildew and something older, something metallic like dried blood. Elena’s flashlight beam, a frantic yellow lance, stuttered across the rough-hewn stone walls, revealing slick patches where water clung stubbornly. Each flicker brought with it a surge of cold that seeped into her bones, tightening the muscles in her hands until they felt like frozen lead. The scent intensified – not just dampness, but decay. A low hum vibrated through the floorboards beneath her boots, a subtle tremor that matched the frantic thudding of her own heart. Her fingers were numb, uselessly curled around the flashlight casing; the cold had already begun to claim them, stealing their warmth with chilling efficiency. The last thing she heard before another flicker was a wet scrape – something dragging across stone behind her. And then, just as abruptly, silence.",
+    "scene": {
+      "setting": "A damp, unfinished basement of an old Victorian house",
+      "time_of_day": "Night",
+      "weather_atmosphere": "Overcast, oppressive humidity; a perpetual twilight clinging to the stone walls."
+    },
+    "subjects": [
+      {
+        "name": "Elena Petrova",
+        "appearance": "Mid-twenties, gaunt face etched with worry lines, dark circles under her eyes. Her hair is tangled and plastered to her forehead with sweat.",
+        "wardrobe": "Muddy jeans, a threadbare wool sweater clinging damply to her form, worn leather boots.",
+        "action": "Holding a dying flashlight, cautiously scanning the basement floor."
+      }
+    ],
+    "visual_direction": {
+      "composition": "Low angle shot; emphasizing Elena's vulnerability and the immense scale of the basement. The storm cellar door is positioned slightly off-center, shrouded in deeper shadows.",
+      "camera": "Handheld, shaky to convey Elena’s anxiety and unstable footing.",
+      "lighting": "Predominantly dark with intermittent bursts from the failing flashlight. Strong contrast between light and shadow.",
+      "color_palette": [
+        "Deep grey",
+        "Muddy brown",
+        "Flickering yellow (flashlight)",
+        "Dark teal"
+      ],
+      "textures_materials": [
+        "Rough stone",
+        "Wet concrete",
+        "Damp wool",
+        "Cold metal (flashlight casing)"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Claustrophobia, dread, suspense, vulnerability, isolation.",
+      "negative": "Hope, comfort, warmth, resolution."
+    }
+  },
+  "qwen_encoding": {
+    "encoded": true,
+    "tensor_shape": [
+      1,
+      544,
+      1024
+    ],
+    "dtype": "torch.float32"
+  }
+}

@@ -204,6 +204,19 @@ class TestCustomNodes(unittest.TestCase):
         for forbidden in ("CLIPLoader", "CLIPTextEncode", "UNETLoader", "KSampler", "VAEDecode", "SaveImage"):
             self.assertNotIn(forbidden, api_types)
 
+    def test_gemma3_horror_to_qwen_api_and_gui_workflows(self):
+        root = Path(__file__).resolve().parent.parent
+        api_wf = json.loads((root / "workflow" / "gemma3_horror_to_qwen_api.json").read_text(encoding="utf-8"))
+        gui_wf = json.loads((root / "workflow" / "gemma3_horror_to_qwen_gui.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(api_wf["1"]["inputs"]["model_name"], "Gemma-3-4b-it-MAX-HORROR-D_AU-Q6_K-imat.gguf")
+        self.assertEqual(api_wf["1"]["inputs"]["n_ctx"], 24576)
+        api_types = {node["class_type"] for node in api_wf.values()}
+        gui_types = {node["type"] for node in gui_wf["nodes"]}
+        self.assertEqual(api_types, gui_types)
+        for forbidden in ("UNETLoader", "KSampler", "VAELoader", "VAEDecode", "SaveImage", "EmptySD3LatentImage"):
+            self.assertNotIn(forbidden, api_types)
+
 
 class TestWorkflowTemplates(unittest.TestCase):
     def test_api_workflow_format(self):

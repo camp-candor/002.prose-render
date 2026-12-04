@@ -86,6 +86,9 @@ if exist "%~dp0workflow\gemma_to_qwen_gui.json" (
 if exist "%~dp0workflow\stheno_pulp_gui.json" (
     copy /Y "%~dp0workflow\stheno_pulp_gui.json" "%TARGET_DEFAULT%\workflows\stheno_pulp_gui.json" >nul
 )
+if exist "%~dp0workflow\gemma3_horror_to_qwen_gui.json" (
+    copy /Y "%~dp0workflow\gemma3_horror_to_qwen_gui.json" "%TARGET_DEFAULT%\workflows\gemma3_horror_to_qwen_gui.json" >nul
+)
 
 :: 6. Launch ComfyUI
 echo ========================================================
