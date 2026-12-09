@@ -1,0 +1,42 @@
+{
+  "index": "017",
+  "schema": "chapter-prose/v1",
+  "genre": "Pulp Thriller",
+  "created_at": "2026-12-09T03:57:34Z",
+  "title": "Untitled Chapter",
+  "word_count": 910,
+  "target_word_range": [
+    2200,
+    3300
+  ],
+  "within_target_range": false,
+  "line_count": 12,
+  "source_files": [
+    "008.json",
+    "014.json",
+    "034.json"
+  ],
+  "prose_lines": [
+    "The air in the basement tasted of mildew and something older, something metallic like dried blood. Elena’s flashlight beam, a frantic yellow lance, stuttered across the rough-hewn stone walls, revealing slick patches where water clung stubbornly. Each flicker brought with it a surge of cold that seeped into her bones, tightening the muscles in her hands until they felt like frozen lead. The scent intensified – not just dampness, but decay. A low hum vibrated through the floorboards beneath her boots, a subtle tremor that matched the frantic thudding of her own heart. Her fingers were numb, uselessly curled around the flashlight casing; the cold had already begun to claim them, stealing their warmth with chilling efficiency. The last thing she heard before another flicker was a wet scrape – something dragging across stone behind her. And then, just as abruptly, silence.",
+    "The silence wasn’t peaceful. It pressed in on her, thick and suffocating, amplifying the drip, drip, drip of water from the low ceiling.  She swung the flashlight again, the beam catching on a patch of what looked like dried mud – dark brown and clinging to the stone like a morbid stain. The wool sweater she wore offered little protection against the pervasive cold, its damp fibers sticking to her skin with an uncomfortable insistence.  Her boots, caked in mud from the drive out here, squelched softly with each hesitant step. She pulled her threadbare jacket tighter around herself, a futile attempt to ward off the creeping chill that seemed to emanate from the very stone itself.",
+    "Elena moved slowly, deliberately, her eyes scanning every shadow, every irregularity in the stonework. The flashlight beam danced nervously, painting fleeting images of grotesque shapes and unsettling textures.  The basement was vast, an irregular labyrinth of rough-cut blocks, the air heavy with the weight of forgotten things. She’d been told this place had been sealed for decades, a storm cellar built by the original owner – a man named Silas Blackwood, rumored to have dabbled in…unpleasant pursuits.  Her contact, a nervous informant named Miller, had hinted at something hidden here, something worth risking her neck for.",
+    "Another flicker. This time, longer. The beam wavered, threatening to die completely. She adjusted the battery compartment, wincing as a faint whine signaled its failing power.  A prickle of unease crawled up her spine. It wasn’t just the cold, or the darkness, or the unsettling silence. It was something else – a feeling of being watched.",
+    "Then she heard it again. A distinct scraping sound, closer this time, accompanied by a subtle shift in the air pressure.  It wasn't the wind; there were no windows down here. Elena froze, her breath catching in her throat. She swung the flashlight towards the source of the noise, the beam cutting through the gloom to reveal…nothing. Just more stone, damp and slick with moisture.",
+    "But the scraping continued, a slow, deliberate drag across the floor ahead. It was rhythmic, almost methodical, like something heavy being pulled along.  Her heart hammered against her ribs, a frantic drumbeat in the oppressive silence. She took a step forward, then another, her boots crunching on loose gravel. The air grew colder, heavier.",
+    "She risked another glance over her shoulder. Still nothing visible, just the shifting shadows cast by the dying flashlight.  But the scraping persisted, growing louder with each step she took. It was coming from a narrow passage to her left, a dark recess carved into the stone wall. The passage seemed impossibly low, barely wide enough for a person to squeeze through.",
+    "Elena hesitated. Miller had been vague about what lay beyond that passage, only saying it was “important.”  He hadn’t mentioned anything about…this.  The metallic scent intensified, now overlaid with a faint, sickly sweet odor – like rotting flowers.  She gripped the flashlight tighter, her knuckles white.",
+    "As she approached the passage, a small, glinting object caught her eye. Partially buried in the mud near the entrance was a tarnished silver locket. She knelt down, carefully brushing away the dirt to reveal its intricate design – a coiled serpent biting its own tail.  She opened it cautiously. Inside, nestled against faded velvet, was a miniature portrait of a young woman with hauntingly familiar eyes. The same dark eyes she saw reflected in her own mirror every morning.",
+    "The scraping stopped abruptly. A cold gust of air swept through the passage, carrying with it the distinct smell of iron and something else…something undeniably human.  Elena slowly turned back towards the sound, raising the flashlight beam to illuminate the darkness. And there, partially obscured by shadow, she saw it: a hand – pale, skeletal, and covered in dried blood – reaching out from the passage, its fingers curled around a length of rusted chain.  The chain dragged across the stone floor with agonizing slowness, pulling something unseen deeper into the darkness.",
+    "Elena didn’t scream. She couldn't. Her throat was constricted by fear. She raised the flashlight higher, focusing on the hand, on the chain, on the dark abyss that swallowed everything beyond.  Then, she saw a flicker of movement in the shadows – not a human movement, but something…else. Something impossibly large and vaguely reptilian, shifting just at the edge of her vision.",
+    "The flashlight sputtered one last time, casting a final, desperate beam across the basement floor before plunging them into absolute darkness.  And then, she heard it again - a wet scrape, closer than ever before, directly behind her."
+  ],
+  "qwen_encoding": {
+    "encoded": true,
+    "tensor_shape": [
+      1,
+      1187,
+      1024
+    ],
+    "dtype": "torch.float32"
+  }
+}

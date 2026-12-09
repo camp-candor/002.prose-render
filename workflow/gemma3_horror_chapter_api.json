@@ -1,0 +1,125 @@
+{
+  "1": {
+    "class_type": "ProseGGUFLoader",
+    "inputs": {
+      "model_name": "Gemma-3-4b-it-MAX-HORROR-D_AU-Q6_K-imat.gguf",
+      "n_gpu_layers": -1,
+      "n_ctx": 24576,
+      "chat_format": "auto",
+      "lora_name": "None",
+      "lora_scale": 1.0,
+      "mmproj_name": "None",
+      "n_batch": 512,
+      "flash_attn": true
+    },
+    "_meta": {
+      "title": "GGUF Model Loader (Gemma 3 4B Horror)"
+    }
+  },
+  "2": {
+    "class_type": "ProseLoadSourceJsonDir",
+    "inputs": {
+      "source_dir": "source"
+    },
+    "_meta": {
+      "title": "Load Source JSON Directory (source/)"
+    }
+  },
+  "3": {
+    "class_type": "ProsePromptAssembler",
+    "inputs": {
+      "system_instructions": "You are a hard-edged Pulp Thriller novelist. Synthesize ALL of the provided source JSON data objects into ONE complete, continuous, high-velocity Pulp Thriller novel chapter between 2200 and 3300 words long. Weave every character, setting, prop, atmosphere, lighting cue, and plot beat from the source JSON objects into a cohesive narrative arc. Anchor every beat in concrete physical action, visceral sensory detail, and terse, subtext-heavy dialogue. Escalate tension relentlessly from paragraph to paragraph and begin directly in the scene. Put each paragraph or dialogue beat on its own line.",
+      "negative_constraints": "Do not summarize or cut the chapter short (must be between 2200 and 3300 words). Do not output JSON, markdown code fences, outlines, bullet lists, or meta-commentary. Output pure narrative prose only.",
+      "character_state": "",
+      "pov_constraints": "Third-person limited POV. Write one complete Pulp Thriller chapter (2200 to 3300 words) incorporating every JSON object from the source dossier.",
+      "scene_beat": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Prompt Assembler (Pulp Thriller Chapter)"
+    }
+  },
+  "4": {
+    "class_type": "ProseGGUFGenerate",
+    "inputs": {
+      "gguf_config": [
+        "1",
+        0
+      ],
+      "system_prompt": [
+        "3",
+        0
+      ],
+      "user_prompt": [
+        "3",
+        1
+      ],
+      "seed": 42,
+      "max_tokens": 6144,
+      "temperature": 0.8,
+      "top_p": 0.92,
+      "top_k": 40,
+      "repeat_penalty": 1.1,
+      "unload_llm_after_run": true,
+      "keep_model_loaded": false,
+      "stop_tokens": "",
+      "image_path": ""
+    },
+    "_meta": {
+      "title": "GGUF Text Generator (Gemma 3 Horror)"
+    }
+  },
+  "5": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Load CLIP (Qwen)"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "5",
+        0
+      ],
+      "text": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "CLIP Text Encode (Chapter -> Qwen)"
+    }
+  },
+  "7": {
+    "class_type": "ProseChapterArtifactJsonOutput",
+    "inputs": {
+      "text": [
+        "4",
+        0
+      ],
+      "output_dir": "artifact",
+      "zero_pad": 3,
+      "min_words": 2200,
+      "max_words": 3300,
+      "qwen_conditioning": [
+        "6",
+        0
+      ],
+      "source_files_json": [
+        "2",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Chapter Artifact JSON Output (000.json)"
+    }
+  }
+}

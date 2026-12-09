@@ -14,9 +14,11 @@ if _REPO_ROOT not in sys.path:
 from custom_nodes.prose_render_gguf.nodes import (
     NODE_CLASS_MAPPINGS,
     ProseArtifactJsonOutput,
+    ProseChapterArtifactJsonOutput,
     ProseGGUFGenerate,
     ProseGGUFModelSwitch,
     ProseLoadImagePath,
+    ProseLoadSourceJsonDir,
     ProsePromptAssembler,
     ProseTextOutput,
     _format_manual_prompt,
@@ -233,14 +235,82 @@ class TestCustomNodes(unittest.TestCase):
         self.assertEqual(api_types, gui_types)
 
         loader = ProseLoadImagePath()
-        img_tensor, resolved = loader.load_image("data/image/000.png")
-        self.assertEqual(len(img_tensor.shape), 4)
-        self.assertEqual(img_tensor.shape[0], 1)
-        self.assertEqual(img_tensor.shape[3], 3)
-        self.assertTrue(Path(resolved).is_file())
+        from PIL import Image
 
-        uri = ProseGGUFGenerate._image_to_data_uri(image=img_tensor)
-        self.assertTrue(uri.startswith("data:image/png;base64,"))
+        with tempfile.TemporaryDirectory() as tmp:
+            img_file = Path(tmp) / "test.png"
+            Image.new("RGB", (64, 64), color=(12, 34, 56)).save(img_file)
+            img_tensor, resolved = loader.load_image(str(img_file))
+            self.assertEqual(len(img_tensor.shape), 4)
+            self.assertEqual(img_tensor.shape[0], 1)
+            self.assertEqual(img_tensor.shape[3], 3)
+            self.assertTrue(Path(resolved).is_file())
+
+            uri = ProseGGUFGenerate._image_to_data_uri(image=img_tensor)
+            self.assertTrue(uri.startswith("data:image/png;base64,"))
+
+    def test_chapter_source_loader_output_and_workflows(self):
+        root = Path(__file__).resolve().parent.parent
+        api_wf = json.loads((root / "workflow" / "gemma3_horror_chapter_api.json").read_text(encoding="utf-8"))
+        gui_wf = json.loads((root / "workflow" / "gemma3_horror_chapter_gui.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(api_wf["1"]["inputs"]["model_name"], "Gemma-3-4b-it-MAX-HORROR-D_AU-Q6_K-imat.gguf")
+        self.assertEqual(api_wf["1"]["inputs"]["n_ctx"], 24576)
+        self.assertEqual(api_wf["4"]["inputs"]["max_tokens"], 6144)
+        self.assertEqual(api_wf["7"]["inputs"]["min_words"], 2200)
+        self.assertEqual(api_wf["7"]["inputs"]["max_words"], 3300)
+
+        api_types = {node["class_type"] for node in api_wf.values()}
+        gui_types = {node["type"] for node in gui_wf["nodes"]}
+        self.assertEqual(api_types, gui_types)
+
+        # Verify source loader loads all JSON objects in sequential order
+        loader = ProseLoadSourceJsonDir()
+        with tempfile.TemporaryDirectory() as src_tmp:
+            for name, beat in [("001.json", "Beat one"), ("002.json", "Beat two")]:
+                (Path(src_tmp) / name).write_text(json.dumps({"beat": beat}), encoding="utf-8")
+            combined, count, files_json = loader.load_sources(src_tmp)
+            self.assertEqual(count, 2)
+            files = json.loads(files_json)
+            self.assertEqual(files, ["001.json", "002.json"])
+            self.assertIn("=== CHRONOLOGICAL BEAT 1 OF 2 (SOURCE FILE: 001.json) ===", combined)
+            self.assertIn("=== CHRONOLOGICAL BEAT 2 OF 2 (SOURCE FILE: 002.json) ===", combined)
+
+        # Verify chapter output produces prose_lines list and 3-zero-padded file
+        out_node = ProseChapterArtifactJsonOutput()
+        sample_chapter = "# Chapter One: Fog on the Pier\n\nRain hammered the iron pilings.\n\nCole gripped the pistol."
+        with tempfile.TemporaryDirectory() as tmp:
+            res = out_node.save_chapter_artifact(
+                sample_chapter,
+                output_dir=tmp,
+                zero_pad=3,
+                min_words=2200,
+                max_words=3300,
+                source_files_json=files_json,
+            )
+            saved = Path(res["result"][1])
+            self.assertEqual(saved.name, "000.json")
+            doc = json.loads(saved.read_text(encoding="utf-8"))
+            self.assertEqual(doc["schema"], "chapter-prose/v1")
+            self.assertEqual(doc["title"], "Chapter One: Fog on the Pier")
+            self.assertEqual(len(doc["prose_lines"]), 3)
+            self.assertEqual(doc["source_files"], files)
+
+        # Verify ComfyUIProseClient preserves the source_dir link in scene_beat
+        client = ComfyUIProseClient(workflow_path=root / "workflow" / "gemma3_horror_chapter_api.json")
+        wf, out_id = client.build_workflow(ProseRequest(scene_beat=""))
+        self.assertEqual(out_id, "7")
+        self.assertEqual(wf["3"]["inputs"]["scene_beat"], ["2", 0])
+
+        # Verify strict sequential-canon chapter API & GUI pair
+        strict_api = json.loads((root / "workflow" / "gemma3_horror_chapter_strict_api.json").read_text(encoding="utf-8"))
+        strict_gui = json.loads((root / "workflow" / "gemma3_horror_chapter_strict_gui.json").read_text(encoding="utf-8"))
+        self.assertEqual(
+            {node["class_type"] for node in strict_api.values()},
+            {node["type"] for node in strict_gui["nodes"]},
+        )
+        self.assertIn("REFUSE TO INTRODUCE ANYTHING", strict_api["3"]["inputs"]["system_instructions"])
+        self.assertIn("CHRONOLOGICAL ORDER", strict_api["3"]["inputs"]["system_instructions"])
 
 
 class TestWorkflowTemplates(unittest.TestCase):

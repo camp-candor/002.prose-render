@@ -93,6 +93,12 @@ if exist "%~dp0workflow\gemma3_horror_to_qwen_gui.json" (
 if exist "%~dp0workflow\gemma3_vision_gui.json" (
     copy /Y "%~dp0workflow\gemma3_vision_gui.json" "%TARGET_DEFAULT%\workflows\gemma3_vision_gui.json" >nul
 )
+if exist "%~dp0workflow\gemma3_horror_chapter_gui.json" (
+    copy /Y "%~dp0workflow\gemma3_horror_chapter_gui.json" "%TARGET_DEFAULT%\workflows\gemma3_horror_chapter_gui.json" >nul
+)
+if exist "%~dp0workflow\gemma3_horror_chapter_strict_gui.json" (
+    copy /Y "%~dp0workflow\gemma3_horror_chapter_strict_gui.json" "%TARGET_DEFAULT%\workflows\gemma3_horror_chapter_strict_gui.json" >nul
+)
 
 :: 6. Launch ComfyUI
 echo ========================================================

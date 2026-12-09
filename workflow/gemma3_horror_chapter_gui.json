@@ -1,0 +1,337 @@
+{
+  "id": "a7e49c12-6d31-4f8b-9b22-4c8a1e7d5f90",
+  "revision": 0,
+  "last_node_id": 7,
+  "last_link_id": 9,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "ProseGGUFLoader",
+      "pos": [60, 60],
+      "size": [360, 260],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "gguf_config",
+          "type": "PROSE_GGUF_CONFIG",
+          "links": [1],
+          "slot_index": 0
+        }
+      ],
+      "title": "GGUF Model Loader (Gemma 3 4B Horror)",
+      "properties": {
+        "Node name for S&R": "ProseGGUFLoader"
+      },
+      "widgets_values": [
+        "Gemma-3-4b-it-MAX-HORROR-D_AU-Q6_K-imat.gguf",
+        -1,
+        24576,
+        "auto",
+        "None",
+        1.0,
+        "None",
+        512,
+        true
+      ]
+    },
+    {
+      "id": 2,
+      "type": "ProseLoadSourceJsonDir",
+      "pos": [60, 360],
+      "size": [360, 120],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "source_context",
+          "type": "STRING",
+          "links": [2],
+          "slot_index": 0
+        },
+        {
+          "name": "file_count",
+          "type": "INT",
+          "links": null,
+          "slot_index": 1
+        },
+        {
+          "name": "source_files_json",
+          "type": "STRING",
+          "links": [9],
+          "slot_index": 2
+        }
+      ],
+      "title": "Load Source JSON Directory (source/)",
+      "properties": {
+        "Node name for S&R": "ProseLoadSourceJsonDir"
+      },
+      "widgets_values": [
+        "source"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "ProsePromptAssembler",
+      "pos": [60, 520],
+      "size": [360, 410],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "scene_beat",
+          "type": "STRING",
+          "link": 2,
+          "widget": {
+            "name": "scene_beat"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "links": [3],
+          "slot_index": 0
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "links": [4],
+          "slot_index": 1
+        }
+      ],
+      "title": "Prompt Assembler (Pulp Thriller Chapter)",
+      "properties": {
+        "Node name for S&R": "ProsePromptAssembler"
+      },
+      "widgets_values": [
+        "You are a hard-edged Pulp Thriller novelist. Synthesize ALL of the provided source JSON data objects into ONE complete, continuous, high-velocity Pulp Thriller novel chapter between 2200 and 3300 words long. Weave every character, setting, prop, atmosphere, lighting cue, and plot beat from the source JSON objects into a cohesive narrative arc. Anchor every beat in concrete physical action, visceral sensory detail, and terse, subtext-heavy dialogue. Escalate tension relentlessly from paragraph to paragraph and begin directly in the scene. Put each paragraph or dialogue beat on its own line.",
+        "",
+        "Do not summarize or cut the chapter short (must be between 2200 and 3300 words). Do not output JSON, markdown code fences, outlines, bullet lists, or meta-commentary. Output pure narrative prose only.",
+        "",
+        "Third-person limited POV. Write one complete Pulp Thriller chapter (2200 to 3300 words) incorporating every JSON object from the source dossier."
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ProseGGUFGenerate",
+      "pos": [490, 140],
+      "size": [380, 400],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "gguf_config",
+          "type": "PROSE_GGUF_CONFIG",
+          "link": 1
+        },
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "link": 3,
+          "widget": {
+            "name": "system_prompt"
+          }
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "link": 4,
+          "widget": {
+            "name": "user_prompt"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prose",
+          "type": "STRING",
+          "links": [5, 7],
+          "slot_index": 0
+        }
+      ],
+      "title": "GGUF Text Generator (Gemma 3 Horror)",
+      "properties": {
+        "Node name for S&R": "ProseGGUFGenerate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        42,
+        "increment",
+        6144,
+        0.8,
+        0.92,
+        40,
+        1.1,
+        true,
+        false,
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 5,
+      "type": "CLIPLoader",
+      "pos": [490, 590],
+      "size": [380, 150],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [6],
+          "slot_index": 0
+        }
+      ],
+      "title": "Load CLIP (Qwen)",
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.73"
+      },
+      "widgets_values": [
+        "qwen_3_06b_base.safetensors",
+        "lumina2",
+        "default"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [940, 480],
+      "size": [380, 150],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 6
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 5,
+          "widget": {
+            "name": "text"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [8],
+          "slot_index": 0
+        }
+      ],
+      "title": "CLIP Text Encode (Chapter -> Qwen)",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.73"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 7,
+      "type": "ProseChapterArtifactJsonOutput",
+      "pos": [940, 140],
+      "size": [380, 260],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 7
+        },
+        {
+          "name": "qwen_conditioning",
+          "type": "CONDITIONING",
+          "link": 8
+        },
+        {
+          "name": "source_files_json",
+          "type": "STRING",
+          "link": 9,
+          "widget": {
+            "name": "source_files_json"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "json_text",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "saved_path",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "title": "Chapter Artifact JSON Output (000.json)",
+      "properties": {
+        "Node name for S&R": "ProseChapterArtifactJsonOutput"
+      },
+      "widgets_values": [
+        "artifact",
+        3,
+        2200,
+        3300,
+        "[]"
+      ]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 4, 0, "PROSE_GGUF_CONFIG"],
+    [2, 2, 0, 3, 0, "STRING"],
+    [3, 3, 0, 4, 1, "STRING"],
+    [4, 3, 1, 4, 2, "STRING"],
+    [5, 4, 0, 6, 1, "STRING"],
+    [6, 5, 0, 6, 0, "CLIP"],
+    [7, 4, 0, 7, 0, "STRING"],
+    [8, 6, 0, 7, 1, "CONDITIONING"],
+    [9, 2, 2, 7, 2, "STRING"]
+  ],
+  "groups": [
+    {
+      "title": "1. Gemma 3 4B Horror + All source/*.json -> Pulp Thriller Chapter (2200-3300 words)",
+      "bounding": [30, 10, 870, 950],
+      "color": "#8b1e24"
+    },
+    {
+      "title": "2. Qwen CLIP Encoding & Chapter Artifact JSON Output (prose_lines)",
+      "bounding": [910, 10, 440, 660],
+      "color": "#8A8"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.75,
+      "offset": [20, 20]
+    },
+    "frontendVersion": "1.48.7"
+  },
+  "version": 0.4
+}

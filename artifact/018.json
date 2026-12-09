@@ -1,0 +1,48 @@
+{
+  "index": "018",
+  "schema": "chapter-prose/v1",
+  "genre": "Pulp Thriller",
+  "created_at": "2026-12-09T04:07:14Z",
+  "title": "Untitled Chapter",
+  "word_count": 1177,
+  "target_word_range": [
+    2200,
+    3300
+  ],
+  "within_target_range": false,
+  "line_count": 15,
+  "source_files": [
+    "000.json",
+    "001.json",
+    "002.json",
+    "003.json",
+    "004.json",
+    "005.json"
+  ],
+  "prose_lines": [
+    "Dark. The rain hammered against the corrugated iron roof of the alligator house, a relentless, insistent drumming that seemed to vibrate through the very foundations. Silence. A thick, suffocating silence pressed down, broken only by the sporadic, unsettling drip of water from the eaves and the distant, mournful howl of something – possibly a dog, possibly something else entirely – carried on the wind. Alligator house. The name was a joke, a grim one, considering the decaying structure slumped precariously at the edge of Blackwater Bayou. It smelled of mildew, stagnant water, and something vaguely metallic, like old blood.",
+    "The dance began with a flicker. A single, hesitant spark in the gloom of the main room, stubbornly refusing to be extinguished by the damp air. It was a kerosene lamp, perched on a rickety table fashioned from salvaged lumber, casting a sickly yellow pool of light that barely penetrated the shadows clinging to the walls. Dust motes swam in the beam, illuminated like tiny ghosts. He moved slowly, deliberately, each step measured and cautious as he navigated the cluttered space. Detective Ray Maxwell wore a worn leather jacket over a grey wool shirt, the collar turned up against the chill. His jeans were dark and stained, his boots scuffed and muddy. A .38 snub-nosed revolver was holstered at his hip, cold and familiar against his leg.",
+    "Sleep. It wasn’t an option. Not here. Not now. He hadn't slept properly in forty-eight hours, not since the call came – a frantic, whispered plea from Sheriff Brody about a body found floating in the bayou, a young woman, barely twenty, and a whole lot of unanswered questions. The rain seemed to amplify the sense of dread, pressing down on him like a physical weight. He ran a hand over his stubbled jaw, trying to clear the fog that had settled over his mind. This place… it felt wrong. Like a bad dream clinging to reality.",
+    "Dark. Again. The lamp sputtered and threatened to die, plunging the room into deeper shadow. Maxwell adjusted it, feeding it a fresh rag soaked in kerosene. He scanned the room again, his eyes adjusting to the gloom. It was sparsely furnished – a cot covered with a threadbare blanket, a rusted metal bucket, a few shelves crammed with jars containing unidentifiable pickled things. A single, cracked mirror hung on one wall, reflecting a distorted image of himself: a man etched with weariness and regret. He’d seen too much in his twenty years on the force, enough to know that this wasn't just another drowning. This was deliberate.",
+    "The dance continued, a subtle shift in the air, a prickling sensation at the back of his neck. He moved towards a doorway leading into what appeared to be a small kitchen area. The smell of decay was stronger here, mingled with the faint aroma of stale coffee. A chipped porcelain sink stood beneath a grimy window overlooking the bayou. On the counter lay a half-empty bottle of whiskey and a single, tarnished silver spoon. He picked up the spoon, turning it over in his fingers. It felt cold to the touch.",
+    "He noticed something then – a small, almost imperceptible smear of mud on the floor near the sink. The mud was darker than the surrounding dirt, a reddish-brown hue that suggested clay. He knelt down, examining it closely with a flashlight he pulled from his jacket pocket. The beam illuminated tiny fragments of what looked like… scales? Small, iridescent scales clinging to the mud. Alligator scales. But not from an alligator.",
+    "The silence returned, heavier this time, punctuated by the insistent drumming of the rain. He rose slowly, a knot tightening in his stomach. This wasn’t just about a drowning. It was about something far more sinister, something connected to the bayou and its secrets. Sheriff Brody had been vague on the details, claiming the victim was a drifter, someone who'd taken up residence at the alligator house seeking solitude. But Maxwell didn’t believe it. He could smell the lies, thick and cloying in the air.",
+    "He moved towards the back of the house, navigating a narrow hallway lined with peeling wallpaper. The floorboards groaned under his weight, each step echoing unnaturally in the confined space. He reached a door at the end of the hall, its paint chipped and blistered. He pushed it open cautiously, revealing a small, windowless room. It served as a makeshift workshop, filled with tools – saws, hammers, files, and various pieces of metal. A workbench dominated the center of the room, covered in a chaotic jumble of parts and scraps.",
+    "On the workbench lay a partially assembled wooden mask. It was crudely crafted, resembling the face of an alligator, with sharp teeth and glowing red eyes fashioned from glass beads. Maxwell picked up the mask, examining it closely. The craftsmanship was amateurish, but there was something unsettling about it – a disturbing sense of intent. He turned it over in his hands, feeling the rough texture of the wood beneath his fingers.",
+    "He noticed a small, leather-bound notebook lying open on the workbench. It contained a series of cryptic drawings and handwritten notes. The handwriting was erratic and uneven, as if written in haste. He began to read aloud, his voice low and deliberate: “The scales whisper secrets… the water remembers… the dance must continue…” Below the writing was a crude sketch of a figure submerged in the bayou, wearing a mask identical to the one on the workbench.",
+    "Suddenly, a noise from behind him shattered the silence. A scraping sound, like metal against wood. He spun around, drawing his revolver and aiming it towards the doorway. Standing in the hallway was a figure – tall and gaunt, shrouded in shadow. He couldn't make out any details, only a vague outline of a man wearing a dark coat and a wide-brimmed hat.",
+    "“You shouldn’t be here,” the figure said, his voice raspy and low. “This place is cursed.”",
+    "Maxwell didn’t respond, simply holding his ground, his finger tightening on the trigger. \"Who are you?\" he demanded, his voice hard.",
+    "The figure stepped forward slightly, revealing a glimpse of his face – a pale, gaunt visage framed by dark hair. He wore a mask, identical to the one on the workbench, with glowing red eyes that seemed to pierce the darkness. “I am the keeper,” he said, his voice chillingly calm. \"And this dance… it must continue.\"",
+    "The rain intensified, drumming against the roof with renewed fury. The lamp flickered violently, threatening to extinguish itself completely. Maxwell knew, with a sickening certainty, that he was caught in something far more dangerous than a simple murder investigation. He was trapped in a ritual, a dark and ancient tradition tied to the bayou and its secrets. And he had a feeling that this dance wasn't going to end well. The metallic scent intensified, stronger now, overlaid with the unmistakable tang of blood. He raised his revolver, preparing for a confrontation he knew he might not survive. The alligator house held its breath."
+  ],
+  "qwen_encoding": {
+    "encoded": true,
+    "tensor_shape": [
+      1,
+      1517,
+      1024
+    ],
+    "dtype": "torch.float32"
+  }
+}

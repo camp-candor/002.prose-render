@@ -1,0 +1,125 @@
+{
+  "1": {
+    "class_type": "ProseGGUFLoader",
+    "inputs": {
+      "model_name": "Gemma-3-4b-it-MAX-HORROR-D_AU-Q6_K-imat.gguf",
+      "n_gpu_layers": -1,
+      "n_ctx": 24576,
+      "chat_format": "auto",
+      "lora_name": "None",
+      "lora_scale": 1.0,
+      "mmproj_name": "None",
+      "n_batch": 512,
+      "flash_attn": true
+    },
+    "_meta": {
+      "title": "GGUF Model Loader (Gemma 3 4B Horror)"
+    }
+  },
+  "2": {
+    "class_type": "ProseLoadSourceJsonDir",
+    "inputs": {
+      "source_dir": "source"
+    },
+    "_meta": {
+      "title": "Load Sequential Source JSONs (source/)"
+    }
+  },
+  "3": {
+    "class_type": "ProsePromptAssembler",
+    "inputs": {
+      "system_instructions": "You are a hard-edged Pulp Thriller novelist writing ONE complete, continuous chapter between 2200 and 3300 words long from a strictly ordered sequence of source JSON data objects. CRITICAL RULES: (1) CHRONOLOGICAL ORDER: Every source JSON object is sequential in time (Beat 1, Beat 2, Beat 3, ... in exact order). You MUST render every single beat in exact sequential order, one immediately after the other, without reordering, merging out of order, or skipping any beat. (2) STRICT CANON FIDELITY: REFUSE TO INTRODUCE ANYTHING WHICH IS NOT IN ONE OF THESE JSON DATA OBJECTS. Do NOT invent any new characters, new names, new locations, new objects, new weapons, new backstory, or new plot events not explicitly present in the provided JSON data objects. Expand the prose strictly by deepening the concrete physical actions, sensory details, lighting, textures, wardrobe, atmosphere, and dialogue already grounded in each JSON beat. Put each paragraph or dialogue line on its own line.",
+      "negative_constraints": "STRICTLY FORBIDDEN: Introducing ANY character, location, prop, weapon, flashback, subplot, or event that does not appear in the provided source JSON data objects. Do not reorder the sequential beats. Do not summarize or cut the chapter short (must be between 2200 and 3300 words). Do not output JSON, markdown code fences, outlines, beat headers, or meta-commentary. Output pure narrative prose only.",
+      "character_state": "",
+      "pov_constraints": "Third-person limited POV. Follow Beats 1 through N in strict chronological order (one after the other) using ONLY elements present in the source JSON data objects. Target length: 2200 to 3300 words.",
+      "scene_beat": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Prompt Assembler (Strict Sequential Canon Chapter)"
+    }
+  },
+  "4": {
+    "class_type": "ProseGGUFGenerate",
+    "inputs": {
+      "gguf_config": [
+        "1",
+        0
+      ],
+      "system_prompt": [
+        "3",
+        0
+      ],
+      "user_prompt": [
+        "3",
+        1
+      ],
+      "seed": 42,
+      "max_tokens": 6144,
+      "temperature": 0.55,
+      "top_p": 0.85,
+      "top_k": 40,
+      "repeat_penalty": 1.08,
+      "unload_llm_after_run": true,
+      "keep_model_loaded": false,
+      "stop_tokens": "",
+      "image_path": ""
+    },
+    "_meta": {
+      "title": "GGUF Text Generator (Gemma 3 Horror Strict)"
+    }
+  },
+  "5": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Load CLIP (Qwen)"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "5",
+        0
+      ],
+      "text": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "CLIP Text Encode (Chapter -> Qwen)"
+    }
+  },
+  "7": {
+    "class_type": "ProseChapterArtifactJsonOutput",
+    "inputs": {
+      "text": [
+        "4",
+        0
+      ],
+      "output_dir": "artifact",
+      "zero_pad": 3,
+      "min_words": 2200,
+      "max_words": 3300,
+      "qwen_conditioning": [
+        "6",
+        0
+      ],
+      "source_files_json": [
+        "2",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Chapter Artifact JSON Output (000.json)"
+    }
+  }
+}

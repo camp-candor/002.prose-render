@@ -892,22 +892,159 @@ class ProseArtifactJsonOutput:
         }
 
 
+class ProseLoadSourceJsonDir:
+    """
+    Load all *.json files from a repo-relative or absolute directory (e.g. source/)
+    and serialize them into a single prompt-ready context string so the LLM has
+    complete visibility into every source JSON data object.
+    """
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "source_dir": ("STRING", {"default": "source", "multiline": False}),
+            }
+        }
+
+    RETURN_TYPES = ("STRING", "INT", "STRING")
+    RETURN_NAMES = ("source_context", "file_count", "source_files_json")
+    FUNCTION = "load_sources"
+    CATEGORY = "ProseRender/Prompt"
+
+    def load_sources(self, source_dir: str = "source"):
+        resolved_dir = _resolve_repo_path(source_dir)
+        if not resolved_dir.is_dir():
+            raise FileNotFoundError(f"Source directory not found: {resolved_dir}")
+
+        json_files = sorted(p for p in resolved_dir.iterdir() if p.is_file() and p.suffix.lower() == ".json")
+        if not json_files:
+            raise FileNotFoundError(f"No .json files found in source directory: {resolved_dir}")
+
+        sections: List[str] = []
+        filenames: List[str] = []
+        total = len(json_files)
+        for idx, path in enumerate(json_files, start=1):
+            filenames.append(path.name)
+            raw = path.read_text(encoding="utf-8", errors="replace").strip()
+            try:
+                parsed = json.loads(raw)
+                body = json.dumps(parsed, indent=2, ensure_ascii=False)
+            except json.JSONDecodeError:
+                body = raw
+            sections.append(f"=== CHRONOLOGICAL BEAT {idx} OF {total} (SOURCE FILE: {path.name}) ===\n{body}")
+
+        combined = "\n\n".join(sections)
+        return (combined, len(filenames), json.dumps(filenames))
+
+
+class ProseChapterArtifactJsonOutput:
+    """
+    OUTPUT_NODE that packages a generated Pulp Thriller chapter into a structured
+    JSON object containing a list of all lines of prose generated (prose_lines),
+    word/line counts, source file manifest, and Qwen conditioning metadata,
+    saving it to a 3-zero-padded sequential index file in artifact/ (000.json, ...).
+    """
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "text": ("STRING", {"forceInput": True}),
+                "output_dir": ("STRING", {"default": "artifact"}),
+                "zero_pad": ("INT", {"default": 3, "min": 1, "max": 8, "step": 1}),
+                "min_words": ("INT", {"default": 2200, "min": 1, "max": 50000, "step": 100}),
+                "max_words": ("INT", {"default": 3300, "min": 1, "max": 50000, "step": 100}),
+            },
+            "optional": {
+                "qwen_conditioning": ("CONDITIONING",),
+                "source_files_json": ("STRING", {"default": "[]", "forceInput": False}),
+            },
+        }
+
+    RETURN_TYPES = ("STRING", "STRING")
+    RETURN_NAMES = ("json_text", "saved_path")
+    FUNCTION = "save_chapter_artifact"
+    OUTPUT_NODE = True
+    CATEGORY = "ProseRender/Output"
+
+    def save_chapter_artifact(
+        self,
+        text: str,
+        output_dir: str = "artifact",
+        zero_pad: int = 3,
+        min_words: int = 2200,
+        max_words: int = 3300,
+        qwen_conditioning: Any = None,
+        source_files_json: str = "[]",
+    ):
+        target_dir = _resolve_artifact_dir(output_dir)
+        out_path, index_str = _next_padded_json_path(target_dir, zero_pad=zero_pad)
+
+        cleaned = (text or "").strip()
+        prose_lines = [line.strip() for line in cleaned.splitlines() if line.strip()]
+        word_count = len(cleaned.split())
+
+        title = "Untitled Chapter"
+        if prose_lines:
+            first_line = prose_lines[0].lstrip("#").strip()
+            if len(first_line) <= 120 and (
+                prose_lines[0].startswith("#")
+                or first_line.lower().startswith("chapter ")
+            ):
+                title = first_line
+
+        try:
+            source_files = json.loads(source_files_json) if source_files_json else []
+            if not isinstance(source_files, list):
+                source_files = []
+        except json.JSONDecodeError:
+            source_files = []
+
+        document = {
+            "index": index_str,
+            "schema": "chapter-prose/v1",
+            "genre": "Pulp Thriller",
+            "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "title": title,
+            "word_count": word_count,
+            "target_word_range": [int(min_words), int(max_words)],
+            "within_target_range": int(min_words) <= word_count <= int(max_words),
+            "line_count": len(prose_lines),
+            "source_files": source_files,
+            "prose_lines": prose_lines,
+            "qwen_encoding": _inspect_conditioning(qwen_conditioning),
+        }
+
+        json_str = json.dumps(document, indent=2, ensure_ascii=False)
+        out_path.write_text(json_str + "\n", encoding="utf-8")
+
+        return {
+            "ui": {"text": [json_str], "saved_path": [str(out_path)]},
+            "result": (json_str, str(out_path)),
+        }
+
+
 NODE_CLASS_MAPPINGS = {
     "ProseGGUFLoader": ProseGGUFLoader,
     "ProseGGUFModelSwitch": ProseGGUFModelSwitch,
     "ProsePromptAssembler": ProsePromptAssembler,
+    "ProseLoadSourceJsonDir": ProseLoadSourceJsonDir,
     "ProseGGUFGenerate": ProseGGUFGenerate,
     "ProseLoadImagePath": ProseLoadImagePath,
     "ProseTextOutput": ProseTextOutput,
     "ProseArtifactJsonOutput": ProseArtifactJsonOutput,
+    "ProseChapterArtifactJsonOutput": ProseChapterArtifactJsonOutput,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
     "ProseGGUFLoader": "Prose Render: GGUF Model Loader",
     "ProseGGUFModelSwitch": "Prose Render: Model Config Switch",
     "ProsePromptAssembler": "Prose Render: Prompt Assembler",
+    "ProseLoadSourceJsonDir": "Prose Render: Load Source JSON Directory",
     "ProseGGUFGenerate": "Prose Render: GGUF Text Generator",
     "ProseLoadImagePath": "Prose Render: Load Image From Path",
     "ProseTextOutput": "Prose Render: Text Output",
     "ProseArtifactJsonOutput": "Prose Render: Artifact JSON Output",
+    "ProseChapterArtifactJsonOutput": "Prose Render: Chapter Artifact JSON Output",
 }

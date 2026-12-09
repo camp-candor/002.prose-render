@@ -171,14 +171,15 @@ class ComfyUIProseClient:
         assembler_id = self._find_node_id(workflow, "ProsePromptAssembler")
         gen_id = self._find_node_id(workflow, "ProseGGUFGenerate")
         out_id = (
-            self._find_node_id(workflow, "ProseArtifactJsonOutput")
+            self._find_node_id(workflow, "ProseChapterArtifactJsonOutput")
+            or self._find_node_id(workflow, "ProseArtifactJsonOutput")
             or self._find_node_id(workflow, "ProseTextOutput")
         )
 
         if not loader_id or not gen_id or not out_id:
             raise ComfyUIClientError(
                 "API workflow template must contain ProseGGUFLoader, ProseGGUFGenerate, and "
-                "either ProseTextOutput or ProseArtifactJsonOutput."
+                "a Prose*Output node."
             )
 
         loader_inputs = workflow[loader_id]["inputs"]
@@ -191,11 +192,16 @@ class ComfyUIProseClient:
 
         if assembler_id:
             asm_inputs = workflow[assembler_id]["inputs"]
-            asm_inputs["system_instructions"] = req.system_instructions
-            asm_inputs["negative_constraints"] = req.negative_constraints
-            asm_inputs["character_state"] = req.character_state
-            asm_inputs["pov_constraints"] = req.pov_constraints
-            asm_inputs["scene_beat"] = req.scene_beat
+            if not isinstance(asm_inputs.get("system_instructions"), list) and req.system_instructions:
+                asm_inputs["system_instructions"] = req.system_instructions
+            if not isinstance(asm_inputs.get("negative_constraints"), list) and req.negative_constraints:
+                asm_inputs["negative_constraints"] = req.negative_constraints
+            if not isinstance(asm_inputs.get("character_state"), list) and req.character_state:
+                asm_inputs["character_state"] = req.character_state
+            if not isinstance(asm_inputs.get("pov_constraints"), list) and req.pov_constraints:
+                asm_inputs["pov_constraints"] = req.pov_constraints
+            if not isinstance(asm_inputs.get("scene_beat"), list):
+                asm_inputs["scene_beat"] = req.scene_beat
         else:
             gen_inputs = workflow[gen_id]["inputs"]
             gen_inputs["system_prompt"] = req.system_instructions
