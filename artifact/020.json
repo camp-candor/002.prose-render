@@ -1,0 +1,29 @@
+{
+  "index": "020",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-09T16:40:22Z",
+  "visual_prose": {
+    "title": "Untitled Scene",
+    "prose": "{\"title\": \"Blood and Brimstone\", \n\"prose\": \"Vinnie 'The Bull' Calabrese stood over the lifeless body of his rival, Sal 'Scarpelli' LaRosa. The stench of cheap cigars and stale whiskey clung to him like a dirty coat as he reached for the chrome.45 on his hip.\n\nSal's glassy eyes stared up at Vinnie, pupils dilated from the shot to the back of his skull. A crimson halo surrounded his blond pompadour, staining the cracked leather of the diner booth. The air reeked of cordite and splattered brains.\n\nVinnie aimed the pistol at Sal's face, squeezing off a round that obliterated the man's nose in a bloody mist. 'Scarpelli was finished - and so was this shithole town if Vinnie couldn't bring some order to its lawless streets.',\n\n\"scene\": {\n  \"setting\": \"A rundown diner on the outskirts of Pittsburgh\",\n  \"time_of_day\": \"Late night/early morning\",\n  \"weather_atmosphere\": \"Dark, rain-soaked streets\"\n},\n\"subjects\": [\n  {\"name\": \"Vinnie 'The Bull' Calabrese\", \n   \"appearance\": \"Heavyset, salt-and-pepper hair, thick mustache\",\n   \"wardrobe\": \"Black leather jacket, crisp white shirt, black slacks\",\n   \"action\": \"Kills Sal 'Scarpelli' and aims to dominate the town's underworld\"}\n],\n\"visual_direction\": {\n  \"composition\": \"Tight shot on Vinnie, with Sal's body in the background\",\n  \"camera\": \"Handheld, low angle from behind Vinnie\",\n  \"lighting\": \"Dramatic shadows, harsh neon of the diner signs\",\n  \"color_palette\": [\"Deep blues and reds\", \"Splashes of crimson\"],\n  \"textures_materials\": [\"Leather, cracked vinyl, metal\"]\n},\n\"conditioning_prompt\": {\n  \"positive\": \"Ruthless determination in Vinnie's eyes\",\n  \"negative\": \"The cold-blooded murder leaves a sickening residue\"}",
+    "scene": {
+      "setting": "",
+      "time_of_day": "",
+      "weather_atmosphere": ""
+    },
+    "subjects": [],
+    "visual_direction": {
+      "composition": "",
+      "camera": "",
+      "lighting": "",
+      "color_palette": [],
+      "textures_materials": []
+    },
+    "conditioning_prompt": {
+      "positive": "{\"title\": \"Blood and Brimstone\", \n\"prose\": \"Vinnie 'The Bull' Calabrese stood over the lifeless body of his rival, Sal 'Scarpelli' LaRosa. The stench of cheap cigars and stale whiskey clung to him like a dirty coat as he reached for the chrome.45 on his hip.\n\nSal's glassy eyes stared up at Vinnie, pupils dilated from the shot to the back of his skull. A crimson halo surrounded his blond pompadour, staining the cracked leather of the diner booth. The air reeked of cordite and splattered brains.\n\nVinnie aimed the pistol at Sal's face, squeezing off a round that obliterated the man's nose in a bloody mist. 'Scarpelli was finished - and so was this shithole town if Vinnie couldn't bring some order to its lawless streets.',\n\n\"scene\": {\n  \"setting\": \"A rundown diner on the outskirts of Pittsburgh\",\n  \"time_of_day\": \"Late night/early morning\",\n  \"weather_atmosphere\": \"Dark, rain-soaked streets\"\n},\n\"subjects\": [\n  {\"name\": \"Vinnie 'The Bull' Calabrese\", \n   \"appearance\": \"Heavyset, salt-and-pepper hair, thick mustache\",\n   \"wardrobe\": \"Black leather jacket, crisp white shirt, black slacks\",\n   \"action\": \"Kills Sal 'Scarpelli' and aims to dominate the town's underworld\"}\n],\n\"visual_direction\": {\n  \"composition\": \"Tight shot on Vinnie, with Sal's body in the background\",\n  \"camera\": \"Handheld, low angle from behind Vinnie\",\n  \"lighting\": \"Dramatic shadows, harsh neon of the diner signs\",\n  \"color_palette\": [\"Deep blues and reds\", \"Splashes of crimson\"],\n  \"textures_materials\": [\"Leather, cracked vinyl, metal\"]\n},\n\"conditioning_prompt\": {\n  \"positive\": \"Ruthless determination in Vinnie's eyes\",\n  \"negative\": \"The cold-blooded murder leaves a sickening residue\"}",
+      "negative": ""
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

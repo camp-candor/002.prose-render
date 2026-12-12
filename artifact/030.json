@@ -1,0 +1,162 @@
+{
+  "index": "030",
+  "schema": "chapter-prose/v1",
+  "genre": "Pulp Thriller",
+  "created_at": "2026-12-10T12:14:15Z",
+  "title": "Untitled Chapter",
+  "word_count": 476,
+  "target_word_range": [
+    800,
+    3300
+  ],
+  "within_target_range": false,
+  "line_count": 35,
+  "source_files": [
+    "024.beast.json",
+    "025.json",
+    "026.json"
+  ],
+  "prose_lines": [
+    "---",
+    "**THE SILENT SCREAM - Issue #1**",
+    "**THEME:** The psychological descent into an urban nightmare where the physical world dissolves into a visceral, haunting landscape of memory and madness.",
+    "**LOGLINE:** A man's psychic journey through a fragmented reality leads him from a distorted void to a woman's painted agony and finally to a desolate mountain valley that holds the truth of his isolation.",
+    "---",
+    "**PAGE 1 (Splash Page)**",
+    "**PANEL 1 (Full Page Splash)**",
+    "**Setting:** An interior space, potentially a room or corridor, at night.",
+    "**Visuals:** A pale, almost white head dominates the frame, face obscured by swirling grey and black tones suggesting a blurred or distorted form. A wide mouth is open in a silent scream, revealing numerous small, sharp teeth. Below the head, visible skin shows mottled patches of grey and shadow, highlighting muscle definition. The chest area displays a textured surface resembling slightly damp flesh. Dark shadows engulf the lower portion of the body, leaving the legs partially obscured. A single hand, pale and muscular, is raised, fingers spread as if reaching or gesturing toward the viewer.",
+    "**CAPTION (Narrative):** He woke in the center of the void. Not a room, but a memory of one. The air tasted of damp concrete and old blood.",
+    "---",
+    "**PAGE 2**",
+    "**PANEL 1**",
+    "**Setting:** Interior space, night.",
+    "**Visuals:** Close-up on the figure's hand, fingers splayed wide against the darkness. The skin is pale, muscles defined under a layer of grey shadow.",
+    "**CAPTION (Narrative):** The reach was automatic. A reflex toward something that wasn't there.",
+    "**PANEL 2**",
+    "**Setting:** Interior space, night.",
+    "**Visuals:** Mid-shot focusing on the chest and torso. Mottled patches of grey skin contrast with deeper shadows in the hollows of the ribs. No clothing is visible.",
+    "**CAPTION (Narrative):** The body felt heavy, alien. Every breath a struggle against the weight of the silence.",
+    "**PANEL 3**",
+    "**Setting:** Interior space, night.",
+    "**Visuals:** Low angle looking up at the head and shoulders. The distorted face remains obscured by swirling grey tones, but the open mouth is more prominent now, teeth glistening in the dim light.",
+    "**CAPTION (Narrative):** He tried to scream. No sound came. Only a vibration in the marrow of his bones.",
+    "**PANEL 4**",
+    "**Setting:** Interior space, night.",
+    "**Visuals:** The figure's feet are barely visible in the deep shadows at the bottom of the frame. The background is an oppressive, featureless dark.",
+    "**CAPTION (Narrative):** He stood on the edge of a thought he couldn't remember having.",
+    "---",
+    "**PAGE 3**",
+    "**PANEL 1**",
+    "**Setting:** A chamber or room, dusk/evening.",
+    "**Visuals:** A woman’s face dominates the image, rendered in a stylized, almost painted style. Her skin is a muted blue-grey, marked by a stark white line bisecting her left eye and extending down toward her cheekbone. Thick, dark brown hair surrounds her face, appearing voluminous and slightly chaotic.",
+    "**CAPTION (Narrative):** Then the void shifted. It became a face. Not his. Hers.",
+    "**PAN"
+  ],
+  "panel_count": 6,
+  "panels": [
+    {
+      "page": 1,
+      "panel": 1,
+      "header": "**PANEL 1 (Full Page Splash)**",
+      "lines": [
+        "**Setting:** An interior space, potentially a room or corridor, at night.",
+        "**Visuals:** A pale, almost white head dominates the frame, face obscured by swirling grey and black tones suggesting a blurred or distorted form. A wide mouth is open in a silent scream, revealing numerous small, sharp teeth. Below the head, visible skin shows mottled patches of grey and shadow, highlighting muscle definition. The chest area displays a textured surface resembling slightly damp flesh. Dark shadows engulf the lower portion of the body, leaving the legs partially obscured. A single hand, pale and muscular, is raised, fingers spread as if reaching or gesturing toward the viewer.",
+        "**CAPTION (Narrative):** He woke in the center of the void. Not a room, but a memory of one. The air tasted of damp concrete and old blood.",
+        "---"
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Interior space, night.",
+        "**Visuals:** Close-up on the figure's hand, fingers splayed wide against the darkness. The skin is pale, muscles defined under a layer of grey shadow.",
+        "**CAPTION (Narrative):** The reach was automatic. A reflex toward something that wasn't there."
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Interior space, night.",
+        "**Visuals:** Mid-shot focusing on the chest and torso. Mottled patches of grey skin contrast with deeper shadows in the hollows of the ribs. No clothing is visible.",
+        "**CAPTION (Narrative):** The body felt heavy, alien. Every breath a struggle against the weight of the silence."
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Interior space, night.",
+        "**Visuals:** Low angle looking up at the head and shoulders. The distorted face remains obscured by swirling grey tones, but the open mouth is more prominent now, teeth glistening in the dim light.",
+        "**CAPTION (Narrative):** He tried to scream. No sound came. Only a vibration in the marrow of his bones."
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** Interior space, night.",
+        "**Visuals:** The figure's feet are barely visible in the deep shadows at the bottom of the frame. The background is an oppressive, featureless dark.",
+        "**CAPTION (Narrative):** He stood on the edge of a thought he couldn't remember having.",
+        "---"
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** A chamber or room, dusk/evening.",
+        "**Visuals:** A woman’s face dominates the image, rendered in a stylized, almost painted style. Her skin is a muted blue-grey, marked by a stark white line bisecting her left eye and extending down toward her cheekbone. Thick, dark brown hair surrounds her face, appearing voluminous and slightly chaotic.",
+        "**CAPTION (Narrative):** Then the void shifted. It became a face. Not his. Hers.",
+        "**PAN"
+      ]
+    }
+  ],
+  "critique": {
+    "source_value_score": 0.6514,
+    "summary": "The generated panels successfully depict the first three beats from the source material. Panel 1 accurately represents Beat 1, focusing on the distorted figure and its reaching gesture. Panels 1 & 2 capture elements of Beat 2 with the woman's face and coloring. Panel 3 aligns with Beat 3 by illustrating the snowy mountain vista.",
+    "strengths": [
+      "Faithful adaptation of Beat 1 (Pale Figure)",
+      "Accurate depiction of Beat 2 (Painted Woman)",
+      "Correct representation of Beat 3 (Mountain Landscape)"
+    ],
+    "suggestions": [
+      "Panel 1 could benefit from a more dynamic composition to emphasize the figure’s gesture.",
+      "Panel 2's caption could be strengthened to better convey the woman’s emotional state.",
+      "Consider adding subtle details to Panel 3, such as windblown snow or distant rock formations, to enhance the sense of scale and atmosphere."
+    ],
+    "panel_notes": [
+      "Panel 1: Excellent capture of the core visual elements from Beat 1. The caption is effective in establishing a sense of unease.",
+      "Panel 2: The color palette aligns well with the source material, but the caption could be more evocative to fully convey the woman’s pain.",
+      "Panel 3: A solid representation of the mountain vista. Adding subtle details would elevate the panel's visual impact."
+    ],
+    "llm_critic_score": 0.65,
+    "deterministic_source_score": 0.652,
+    "term_coverage": 0.6373,
+    "beat_recall": 0.6667,
+    "chronological_order_score": 0.6667,
+    "matched_source_beats": [
+      "BEAT 1 (024.beast.json): A pale, almost white head dominates the frame. The face is obscured by swirling grey and black tones, suggesting a blurred or distorted form. A wide mouth is open in a silent scream, revealing numerous small, sharp teeth. Below the head, visible skin shows mottled patches of grey and shadow, highlighting muscle definition. The chest area displays a textured surface resembling slightly damp flesh. Dark shadows engulf the lower portion of the body, leaving the legs partially obscured. A single hand, pale and muscular, is raised, fingers spread, as if reaching or gesturing.",
+      "BEAT 2 (025.json): A woman’s face dominates the image, rendered in a stylized, almost painted style. Her skin is a muted blue-grey, marked by a stark white line bisecting her left eye and extending down toward her cheekbone. The hair is thick and dark brown, appearing voluminous and slightly chaotic. Her lips are parted slightly, revealing teeth that appear sharp. Behind her face, the background swirls with intense reds and blacks, suggesting heat or flame. There’s a suggestion of texture – rough patches like peeling paint overlaying smoother areas. A darker shadow frames the bottom portion of her face, adding depth. A single bright red smear is visible on her right cheek."
+    ],
+    "missing_source_beats": [
+      "BEAT 3 (026.json): A wide expanse of snow covers the foreground, textured with small drifts and patches of darker rock. A few thin branches are visible protruding from the snow. In the middle ground, a dense band of dark green coniferous trees stretches across the width of the frame, leading towards two jagged gray mountains on either side. White snow caps the mountain peaks. A narrow river appears as a pale streak winding through the valley below. The sky is overcast and a uniform gray."
+    ]
+  },
+  "qwen_encoding": {
+    "encoded": true,
+    "tensor_shape": [
+      1,
+      686,
+      1024
+    ],
+    "dtype": "torch.float32"
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "index": "038",
+  "schema": "chapter-prose/v1",
+  "genre": "Pulp Thriller",
+  "created_at": "2026-12-10T15:45:32Z",
+  "title": "Untitled Chapter",
+  "word_count": 1136,
+  "target_word_range": [
+    800,
+    3300
+  ],
+  "within_target_range": true,
+  "line_count": 99,
+  "source_files": [
+    "031.json",
+    "033.json",
+    "036.json"
+  ],
+  "prose_lines": [
+    "---",
+    "**THE REFRIGERATOR RAGE - Issue #1**",
+    "**THEME:** Domestic Chaos & Supernatural Hunger",
+    "**LOGLINE:** A green-skinned goblin raids a kitchen, confronts a bathroom mystery, and erupts in bedtime fury.",
+    "---",
+    "**PAGE 1 (Splash Page)**",
+    "**PANEL 1 (Full Page Splash)**",
+    "**Setting:** Interior - Kitchen, Evening",
+    "**Visuals:** A green-skinned goblin stands with one arm outstretched, pointing directly at an open refrigerator. His face is contorted in a wide, manic grin revealing sharp teeth and prominent wrinkles around his eyes and nose. He has large, pointed ears that curve upwards and a small, brown mustache above his mouth. The refrigerator door is slightly ajar, exposing white shelves filled with various food items. Above the fridge hangs a dark wooden cabinet with pale beige doors and handles. The countertop in front of him is speckled with light brown stains. To the left, a portion of a tiled backsplash is visible, bearing traces of spilled liquid. A black background dominates the scene.",
+    "**CAPTION (Narrative):** He pointed at the cold box like it had insulted his ancestors. The hunger was a physical thing now, clawing at his gut.",
+    "---",
+    "**PAGE 2**",
+    "**PANEL 1**",
+    "**Setting:** Interior - Kitchen, Evening",
+    "**Visuals:** Close-up on the goblin's face. His wide eyes are locked on the refrigerator, pupils dilated. The manic grin stretches his wrinkled skin tight over the bone structure of his cheeks.",
+    "**CAPTION (Narrative):** Every calorie in that fridge was a target.",
+    "**PANEL 2**",
+    "**Setting:** Interior - Kitchen, Evening",
+    "**Visuals:** The goblin's hand reaches for the refrigerator handle. His fingers are long and claw-like, gripping the metal with intensity.",
+    "**CAPTION (Narrative):** He didn't want a snack. He wanted an apocalypse in a crisper drawer.",
+    "**PANEL 3**",
+    "**Setting:** Interior - Kitchen, Evening",
+    "**Visuals:** The refrigerator door swings open further, casting a bright white light onto the goblin's face and the speckled countertop. He leans in, sniffing the air with his prominent nose twitching.",
+    "**CAPTION (Narrative):** The scent of processed cheese and old leftovers hit him like a religious experience.",
+    "**PANEL 4**",
+    "**Setting:** Interior - Kitchen, Evening",
+    "**Visuals:** The goblin pulls a plastic container from the shelf. His expression shifts from manic glee to intense focus as he examines the label.",
+    "**CAPTION (Narrative):** He began to rummage, tossing items aside with violent efficiency.",
+    "---",
+    "**PAGE 3**",
+    "**PANEL 1**",
+    "**Setting:** Interior - Bathroom, Day",
+    "**Visuals:** A close-up shot focuses on a white ceramic toilet seat. The seat is slightly raised, revealing the circular interior of the toilet bowl below. A small amount of clear liquid gathers in the center of the bowl.",
+    "**CAPTION (Narrative):** Then he found the throne room.",
+    "**PANEL 2**",
+    "**Setting:** Interior - Bathroom, Day",
+    "**Visuals:** The goblin's reflection appears in the polished ceramic surface of the toilet seat. His distorted face looms over the water, eyes wide with curiosity and suspicion.",
+    "**CAPTION (Narrative):** A portal to a different kind of hunger.",
+    "**PANEL 3**",
+    "**Setting:** Interior - Bathroom, Day",
+    "**Visuals:** The goblin reaches out a finger toward the silver-colored lever on the white toilet tank. His finger hovers an inch from the metal.",
+    "**CAPTION (Narrative):** He wondered if the water tasted like victory or defeat.",
+    "---",
+    "**PAGE 4**",
+    "**PANEL 1**",
+    "**Setting:** Interior - Bedroom, Night",
+    "**Visuals:** The goblin is sprawled across a blue bedsheet on the floor. A small, active volcano erupts from his open mouth, sending flames and ash upwards in a concentrated plume. His eyes are wide and angry, reflecting the fire.",
+    "**CAPTION (Narrative):** The feast had sparked something internal. A chemical reaction to the processed sugars.",
+    "**PANEL 2**",
+    "**Setting:** Interior - Bedroom, Night",
+    "**Visuals:** He rolls onto his side, clutching a white pillowcase. The bedsheet is rumpled and slightly stained with orange-red residue from the erupting volcano.",
+    "**CAPTION (Narrative):** He tried to swallow the fire, but it only grew hotter in his throat.",
+    "**PANEL 3**",
+    "**Setting:** Interior - Bedroom, Night",
+    "**Visuals:** The goblin sits up abruptly, staring at the ceiling. Smoke drifts from his mouth in a thin wisp. His expression is one of pure, unadulterated rage.",
+    "**CAPTION (Narrative):** He realized the refrigerator had been a trap. A culinary ambush.",
+    "**PANEL 4**",
+    "**Setting:** Interior - Bedroom, Night",
+    "**Visuals:** The goblin leaps to his feet and begins pacing the room. His movements are erratic, jerky. In the background, a patterned wall in shades of blue and grey features a repeating floral design.",
+    "**SFX:** KRACK-BOOM!",
+    "**SFX:** HISS!",
+    "**CAPTION (Narrative):** He needed to vent. The pressure was building behind his teeth.",
+    "---",
+    "**PAGE 5**",
+    "**PANEL 1**",
+    "**Setting:** Interior - Bedroom, Night",
+    "**Visuals:** The goblin stands by the window, looking out at a night sky with faint stars. His reflection is visible in the glass, face twisted in anger.",
+    "**CAPTION (Narrative):** He contemplated the void outside and felt it mirrored his own emptiness.",
+    "**PANEL 2**",
+    "**Setting:** Interior - Bedroom, Night",
+    "**Visuals:** He turns away from the window and kicks the bedsheet violently. Dust motes dance in the dim light cast by the erupting volcano.",
+    "**CAPTION (Narrative):** The rage was a physical weight now, pressing against his ribs.",
+    "**PANEL 3**",
+    "**Setting:** Interior - Bedroom, Night",
+    "**Visuals:** He grabs the pillowcase and throws it across the room. It hits the wall with a soft thud. His breathing is heavy, visible as steam in the cool air.",
+    "**CAPTION (Narrative):** Every object in this room was an enemy of his appetite.",
+    "**PANEL 4**",
+    "**Setting:** Interior - Bedroom, Night",
+    "**Visuals:** The goblin settles back onto the floor, curling into a ball. He stares at the ceiling, the volcano's glow illuminating the underside of his chin.",
+    "**CAPTION (Narrative):** He waited for the fire to consume him or the world.",
+    "---",
+    "**PAGE 6**",
+    "**PANEL 1**",
+    "**Setting:** Interior - Bedroom, Night",
+    "**Visuals:** The goblin slowly uncurls himself. He looks toward the door, then back at the erupting volcano in his hand. A smirk forms on his face, devoid of its previous manic energy.",
+    "**CAPTION (Narrative):** He realized the fire was a tool. A weapon for the next raid.",
+    "**PANEL 2**",
+    "**Setting:** Interior - Bedroom, Night",
+    "**Visuals:** He stands up and walks toward the door with a determined stride. The volcano erupts one final time as he reaches the handle, casting long shadows across the floral wallpaper.",
+    "**CAPTION (Narrative):** The kitchen was just the beginning.",
+    "**PANEL 3**",
+    "**Setting:** Interior - Bedroom, Night",
+    "**Visuals:** He opens the door and steps into the hallway. The light from the bedroom fades behind him as he enters the darkness of the hall.",
+    "**CAPTION (Narrative):** He had a new appetite now. And it wasn't for food.",
+    "**PANEL 4 (Final Panel)**",
+    "**Setting:** Interior - Hallway, Night",
+    "**Visuals:** The goblin disappears into the shadows of the hallway, his silhouette framed by the closing bedroom door. Only the glow of the volcano remains visible for a second before fading completely.",
+    "**CAPTION (Narrative):** He stepped into the dark, a living furnace of hunger and hate.",
+    "**FINAL CAPTION:** **The refrigerator was empty. The world was not.**"
+  ],
+  "panel_count": 20,
+  "panels": [
+    {
+      "page": 1,
+      "panel": 1,
+      "header": "**PANEL 1 (Full Page Splash)**",
+      "lines": [
+        "**Setting:** Interior - Kitchen, Evening",
+        "**Visuals:** A green-skinned goblin stands with one arm outstretched, pointing directly at an open refrigerator. His face is contorted in a wide, manic grin revealing sharp teeth and prominent wrinkles around his eyes and nose. He has large, pointed ears that curve upwards and a small, brown mustache above his mouth. The refrigerator door is slightly ajar, exposing white shelves filled with various food items. Above the fridge hangs a dark wooden cabinet with pale beige doors and handles. The countertop in front of him is speckled with light brown stains. To the left, a portion of a tiled backsplash is visible, bearing traces of spilled liquid. A black background dominates the scene.",
+        "**CAPTION (Narrative):** He pointed at the cold box like it had insulted his ancestors. The hunger was a physical thing now, clawing at his gut.",
+        "---"
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Interior - Kitchen, Evening",
+        "**Visuals:** Close-up on the goblin's face. His wide eyes are locked on the refrigerator, pupils dilated. The manic grin stretches his wrinkled skin tight over the bone structure of his cheeks.",
+        "**CAPTION (Narrative):** Every calorie in that fridge was a target."
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Interior - Kitchen, Evening",
+        "**Visuals:** The goblin's hand reaches for the refrigerator handle. His fingers are long and claw-like, gripping the metal with intensity.",
+        "**CAPTION (Narrative):** He didn't want a snack. He wanted an apocalypse in a crisper drawer."
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Interior - Kitchen, Evening",
+        "**Visuals:** The refrigerator door swings open further, casting a bright white light onto the goblin's face and the speckled countertop. He leans in, sniffing the air with his prominent nose twitching.",
+        "**CAPTION (Narrative):** The scent of processed cheese and old leftovers hit him like a religious experience."
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** Interior - Kitchen, Evening",
+        "**Visuals:** The goblin pulls a plastic container from the shelf. His expression shifts from manic glee to intense focus as he examines the label.",
+        "**CAPTION (Narrative):** He began to rummage, tossing items aside with violent efficiency.",
+        "---"
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Interior - Bathroom, Day",
+        "**Visuals:** A close-up shot focuses on a white ceramic toilet seat. The seat is slightly raised, revealing the circular interior of the toilet bowl below. A small amount of clear liquid gathers in the center of the bowl.",
+        "**CAPTION (Narrative):** Then he found the throne room."
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Interior - Bathroom, Day",
+        "**Visuals:** The goblin's reflection appears in the polished ceramic surface of the toilet seat. His distorted face looms over the water, eyes wide with curiosity and suspicion.",
+        "**CAPTION (Narrative):** A portal to a different kind of hunger."
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Interior - Bathroom, Day",
+        "**Visuals:** The goblin reaches out a finger toward the silver-colored lever on the white toilet tank. His finger hovers an inch from the metal.",
+        "**CAPTION (Narrative):** He wondered if the water tasted like victory or defeat.",
+        "---"
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Interior - Bedroom, Night",
+        "**Visuals:** The goblin is sprawled across a blue bedsheet on the floor. A small, active volcano erupts from his open mouth, sending flames and ash upwards in a concentrated plume. His eyes are wide and angry, reflecting the fire.",
+        "**CAPTION (Narrative):** The feast had sparked something internal. A chemical reaction to the processed sugars."
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Interior - Bedroom, Night",
+        "**Visuals:** He rolls onto his side, clutching a white pillowcase. The bedsheet is rumpled and slightly stained with orange-red residue from the erupting volcano.",
+        "**CAPTION (Narrative):** He tried to swallow the fire, but it only grew hotter in his throat."
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Interior - Bedroom, Night",
+        "**Visuals:** The goblin sits up abruptly, staring at the ceiling. Smoke drifts from his mouth in a thin wisp. His expression is one of pure, unadulterated rage.",
+        "**CAPTION (Narrative):** He realized the refrigerator had been a trap. A culinary ambush."
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** Interior - Bedroom, Night",
+        "**Visuals:** The goblin leaps to his feet and begins pacing the room. His movements are erratic, jerky. In the background, a patterned wall in shades of blue and grey features a repeating floral design.",
+        "**SFX:** KRACK-BOOM!",
+        "**SFX:** HISS!",
+        "**CAPTION (Narrative):** He needed to vent. The pressure was building behind his teeth.",
+        "---"
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Interior - Bedroom, Night",
+        "**Visuals:** The goblin stands by the window, looking out at a night sky with faint stars. His reflection is visible in the glass, face twisted in anger.",
+        "**CAPTION (Narrative):** He contemplated the void outside and felt it mirrored his own emptiness."
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Interior - Bedroom, Night",
+        "**Visuals:** He turns away from the window and kicks the bedsheet violently. Dust motes dance in the dim light cast by the erupting volcano.",
+        "**CAPTION (Narrative):** The rage was a physical weight now, pressing against his ribs."
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Interior - Bedroom, Night",
+        "**Visuals:** He grabs the pillowcase and throws it across the room. It hits the wall with a soft thud. His breathing is heavy, visible as steam in the cool air.",
+        "**CAPTION (Narrative):** Every object in this room was an enemy of his appetite."
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** Interior - Bedroom, Night",
+        "**Visuals:** The goblin settles back onto the floor, curling into a ball. He stares at the ceiling, the volcano's glow illuminating the underside of his chin.",
+        "**CAPTION (Narrative):** He waited for the fire to consume him or the world.",
+        "---"
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Interior - Bedroom, Night",
+        "**Visuals:** The goblin slowly uncurls himself. He looks toward the door, then back at the erupting volcano in his hand. A smirk forms on his face, devoid of its previous manic energy.",
+        "**CAPTION (Narrative):** He realized the fire was a tool. A weapon for the next raid."
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Interior - Bedroom, Night",
+        "**Visuals:** He stands up and walks toward the door with a determined stride. The volcano erupts one final time as he reaches the handle, casting long shadows across the floral wallpaper.",
+        "**CAPTION (Narrative):** The kitchen was just the beginning."
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Interior - Bedroom, Night",
+        "**Visuals:** He opens the door and steps into the hallway. The light from the bedroom fades behind him as he enters the darkness of the hall.",
+        "**CAPTION (Narrative):** He had a new appetite now. And it wasn't for food."
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 4,
+      "header": "**PANEL 4 (Final Panel)**",
+      "lines": [
+        "**Setting:** Interior - Hallway, Night",
+        "**Visuals:** The goblin disappears into the shadows of the hallway, his silhouette framed by the closing bedroom door. Only the glow of the volcano remains visible for a second before fading completely.",
+        "**CAPTION (Narrative):** He stepped into the dark, a living furnace of hunger and hate.",
+        "**FINAL CAPTION:** **The refrigerator was empty. The world was not.**"
+      ]
+    }
+  ],
+  "critique": {
+    "source_value_score": 0.955,
+    "summary": "The comic accurately adapts all three source beats (refrigerator, toilet seat, volcano) in the specified chronological order. While some descriptive prose is slightly repetitive and could benefit from more concise phrasing, the core narrative elements and visual descriptions align perfectly with the original JSON data. Minor stylistic choices (e.g., adding captions) enhance the storytelling but do not deviate from the source material.",
+    "strengths": [
+      "Faithful adaptation of all three source beats in correct chronological order.",
+      "Accurate representation of visual prose and character descriptions from the source JSON.",
+      "Consistent adherence to the specified setting, time-of-day, and weather atmosphere for each panel."
+    ],
+    "suggestions": [
+      "Consider streamlining some of the descriptive prose within the panel descriptions to improve pacing. For example, reducing repetition of 'green-skinned goblin'.",
+      "Explore opportunities to vary camera angles and shot compositions slightly to add visual interest beyond the specified directions.",
+      "The use of SFX could be more integrated into the panels themselves rather than just as captions."
+    ],
+    "panel_notes": [
+      "Panel 1 (Splash Page) effectively establishes the goblin's initial motivation and sets the stage for the story.",
+      "Panel 2’s focus on the goblin’s face is well-executed, highlighting his manic state.",
+      "Panel 3’s close-up of the toilet seat introduces a mysterious element that aligns with the source material.",
+      "Panel 4 successfully portrays the volcanic eruption and the goblin's escalating rage.",
+      "Panel 5 effectively conveys the goblin's disillusionment and frustration.",
+      "Panel 6 provides a satisfying conclusion, hinting at a darker future for the character."
+    ],
+    "llm_critic_score": 0.85,
+    "deterministic_source_score": 1.0,
+    "term_coverage": 1.0,
+    "beat_recall": 1.0,
+    "chronological_order_score": 1.0,
+    "matched_source_beats": [
+      "BEAT 1 (031.json): A green-skinned goblin stands with one arm outstretched, pointing directly at an open refrigerator. His face is contorted in a wide, manic grin revealing sharp teeth and prominent wrinkles around h...",
+      "BEAT 2 (033.json): A close-up shot focuses on a white ceramic toilet seat. The seat is slightly raised, revealing the circular interior of the toilet bowl below. A small amount of clear liquid gathers in the center o...",
+      "BEAT 3 (036.json): A green-skinned goblin with pointed ears and a wrinkled face is sprawled across a blue bedsheet. A small, active volcano erupts from his open mouth, sending flames and ash upwards. His eyes are wid..."
+    ],
+    "missing_source_beats": []
+  },
+  "qwen_encoding": {
+    "encoded": true,
+    "tensor_shape": [
+      1,
+      1718,
+      1024
+    ],
+    "dtype": "torch.float32"
+  }
+}

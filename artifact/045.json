@@ -1,0 +1,30 @@
+{
+  "index": "045",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-12T02:03:25Z",
+  "source_image": "2026-12-11 20_59_36-Shots _ ShotDeck.png",
+  "visual_prose": {
+    "title": "Untitled Scene",
+    "prose": "```json\n{\n  \"title\": \"Airport Passage\",\n  \"prose\": \"A wide, dark hallway dominates the view. A moving walkway extends across the lower half of the frame, occupied by three figures. The leftmost figure is a man wearing a gray fedora and a black jacket. He holds a briefcase in his right hand. A woman with dark hair and a light-colored coat stands beside him, looking towards the right. Further down the walkway, another woman, also wearing a coat, speaks on a phone.  A large window occupies the upper portion of the frame, revealing a cityscape viewed through a layer of haze. Tall, cylindrical pillars support the ceiling. Round, amber lamps hang spaced evenly along the hallway. A glass partition separates the walkway from the street outside. Silhouetted figures are visible in the distance on the sidewalk. The floor is gray concrete.”,\n  \"scene\": {\n    \"setting\": \"Airport terminal hallway\",\n    \"time_of_day\": \"Dusk or early evening\",\n    \"weather_atmosphere\": \"Overcast, slightly hazy”\n  },\n  \"subjects\": [\n    {\n      \"name\": \"Man\",\n      \"appearance\": \"Gray fedora, dark hair, broad shoulders\",\n      \"wardrobe\": \"Black jacket, gray suit”,\n      \"action\": “Walking on moving walkway”\n    },\n    {\n      \"name\": \"Woman (left)\",\n      \"appearance\": \"Dark hair, slender build”,\n      \"wardrobe\": \"Light-colored coat”,\n      \"action\": “Standing, looking to the right”\n    },\n    {\n      \"name\": \"Woman (center)\",\n      \"appearance\": “Average height, brown hair”,\n      \"wardrobe\": “Dark coat”,\n      \"action\": “Speaking on phone”\n    },\n    {\n      \"name\": \"Woman (right)\",\n  “appearance”: “Long dark hair, average build”,\n  “wardrobe”: “Black coat and bag”,\n  “action”: “Walking on moving walkway”\n    }\n  ],\n  \"visual_direction\": {\n    \"composition\": “Symmetrical with the walkway as a central axis; shallow depth of field\",\n    \"camera\": \"Wide angle, slightly elevated position”,\n    \"lighting\": “Soft, diffused light from the window; shadows are prominent”,\n    \"color_palette\": [“Gray”, “Black”, “Amber”, “Green”, “Brown”],\n    \"textures_materials\": [“Concrete”, “Glass”, “Metal”, “Fabric”, “Wood”]\n  },\n  \"conditioning_prompt\": {\n    \"positive\": \"Atmospheric, contemplative, slightly melancholic\",\n    \"negative\": \"Bright, cheerful, busy”\n  }\n}\n```",
+    "scene": {
+      "setting": "",
+      "time_of_day": "",
+      "weather_atmosphere": ""
+    },
+    "subjects": [],
+    "visual_direction": {
+      "composition": "",
+      "camera": "",
+      "lighting": "",
+      "color_palette": [],
+      "textures_materials": []
+    },
+    "conditioning_prompt": {
+      "positive": "```json\n{\n  \"title\": \"Airport Passage\",\n  \"prose\": \"A wide, dark hallway dominates the view. A moving walkway extends across the lower half of the frame, occupied by three figures. The leftmost figure is a man wearing a gray fedora and a black jacket. He holds a briefcase in his right hand. A woman with dark hair and a light-colored coat stands beside him, looking towards the right. Further down the walkway, another woman, also wearing a coat, speaks on a phone.  A large window occupies the upper portion of the frame, revealing a cityscape viewed through a layer of haze. Tall, cylindrical pillars support the ceiling. Round, amber lamps hang spaced evenly along the hallway. A glass partition separates the walkway from the street outside. Silhouetted figures are visible in the distance on the sidewalk. The floor is gray concrete.”,\n  \"scene\": {\n    \"setting\": \"Airport terminal hallway\",\n    \"time_of_day\": \"Dusk or early evening\",\n    \"weather_atmosphere\": \"Overcast, slightly hazy”\n  },\n  \"subjects\": [\n    {\n      \"name\": \"Man\",\n      \"appearance\": \"Gray fedora, dark hair, broad shoulders\",\n      \"wardrobe\": \"Black jacket, gray suit”,\n      \"action\": “Walking on moving walkway”\n    },\n    {\n      \"name\": \"Woman (left)\",\n      \"appearance\": \"Dark hair, slender build”,\n      \"wardrobe\": \"Light-colored coat”,\n      \"action\": “Standing, looking to the right”\n    },\n    {\n      \"name\": \"Woman (center)\",\n      \"appearance\": “Average height, brown hair”,\n      \"wardrobe\": “Dark coat”,\n      \"action\": “Speaking on phone”\n    },\n    {\n      \"name\": \"Woman (right)\",\n  “appearance”: “Long dark hair, average build”,\n  “wardrobe”: “Black coat and bag”,\n  “action”: “Walking on moving walkway”\n    }\n  ],\n  \"visual_direction\": {\n    \"composition\": “Symmetrical with the walkway as a central axis; shallow depth of field\",\n    \"camera\": \"Wide angle, slightly elevated position”,\n    \"lighting\": “Soft, diffused light from the window; shadows are prominent”,\n    \"color_palette\": [“Gray”, “Black”, “Amber”, “Green”, “Brown”],\n    \"textures_materials\": [“Concrete”, “Glass”, “Metal”, “Fabric”, “Wood”]\n  },\n  \"conditioning_prompt\": {\n    \"positive\": \"Atmospheric, contemplative, slightly melancholic\",\n    \"negative\": \"Bright, cheerful, busy”\n  }\n}\n```",
+      "negative": ""
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

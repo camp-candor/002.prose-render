@@ -1,0 +1,94 @@
+{
+  "1": {
+    "class_type": "ProseGGUFLoader",
+    "inputs": {
+      "model_name": "music-flamingo-hf.Q4_K_M.gguf",
+      "n_gpu_layers": -1,
+      "n_ctx": 2560,
+      "chat_format": "auto",
+      "lora_name": "None",
+      "lora_scale": 1.0,
+      "mmproj_name": "music-flamingo-hf.mmproj-f16.gguf",
+      "n_batch": 512,
+      "flash_attn": true
+    },
+    "_meta": {
+      "title": "GGUF Model Loader (Music Flamingo Q4_K_M + mmproj)"
+    }
+  },
+  "2": {
+    "class_type": "ProseLoadSoundDir",
+    "inputs": {
+      "sound_dir": "sound"
+    },
+    "_meta": {
+      "title": "Load Sound MP4 Directory (sound/)"
+    }
+  },
+  "3": {
+    "class_type": "ProsePromptAssembler",
+    "inputs": {
+      "system_instructions": "You are an expert musicologist, mixing engineer, and audio critic analyzing a soundtrack or audio track. You MUST answer using these exact two sections and exact labeled lines (one per line, no skipping any field):\n\n(1) Acoustic & Production Grounding\nTempo: <exact BPM and rhythmic feel>\nKey / Mode: <key and modal character>\nChords / Harmony: <chord progression and harmonic movement>\nLead Instruments: <comma-separated list of instruments/sounds heard>\nMix Space: <reverb, stereo width, depth, frequency balance>\nProduction Notes: <timbre, dynamics, compression, texture>\n\n(2) Mood & Narrative Arc\nOverall Mood: <specific emotional affect grounded in section 1>\nIntro: <how the opening establishes tone and texture>\nBody: <how the middle section develops tension, energy, or harmony>\nOutro: <how the ending resolves or fades>\nNarrative Summary: <concise critic-style summary of the track's emotional arc>",
+      "negative_constraints": "NEVER skip any labeled line (Tempo, Key / Mode, Chords / Harmony, Lead Instruments, Mix Space, Production Notes, Overall Mood, Intro, Body, Outro, Narrative Summary). Ground every mood claim in concrete acoustic details from Section 1.",
+      "character_state": "",
+      "pov_constraints": "Fill out every single labeled line in Section (1) Acoustic & Production Grounding first, then Section (2) Mood & Narrative Arc.",
+      "asset_template": "",
+      "scene_beat": "Listen carefully to this audio track and fill out every labeled line in (1) Acoustic & Production Grounding and (2) Mood & Narrative Arc."
+    },
+    "_meta": {
+      "title": "Prompt Assembler (Two-Section Audio Analysis)"
+    }
+  },
+  "4": {
+    "class_type": "ProseGGUFGenerate",
+    "inputs": {
+      "gguf_config": [
+        "1",
+        0
+      ],
+      "system_prompt": [
+        "3",
+        0
+      ],
+      "user_prompt": [
+        "3",
+        1
+      ],
+      "audio_path": [
+        "2",
+        0
+      ],
+      "seed": 42,
+      "max_tokens": 768,
+      "temperature": 0.4,
+      "top_p": 0.9,
+      "top_k": 40,
+      "repeat_penalty": 1.08,
+      "unload_llm_after_run": true,
+      "keep_model_loaded": false,
+      "stop_tokens": "",
+      "image_path": ""
+    },
+    "_meta": {
+      "title": "GGUF Audio Analyzer (Music Flamingo)"
+    }
+  },
+  "5": {
+    "class_type": "ProseAudioArtifactJsonOutput",
+    "inputs": {
+      "text": [
+        "4",
+        0
+      ],
+      "output_dir": "artifact",
+      "zero_pad": 3,
+      "source_audio": [
+        "2",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Audio Artifact JSON Output (artifact/NNN.json)"
+    }
+  }
+}

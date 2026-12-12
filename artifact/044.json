@@ -1,0 +1,30 @@
+{
+  "index": "044",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-12T02:03:25Z",
+  "source_image": "2026-12-11 20_59_23-Shots _ ShotDeck.png",
+  "visual_prose": {
+    "title": "Untitled Scene",
+    "prose": "```json\n{\n  \"title\": \"Airport Hub\",\n  \"prose\": \"A wide, elevated view shows a vast, light-colored concrete space filled with people. The floor is mostly gray, speckled with dust and small debris. Several large, pale grey pillars support the high ceiling, which extends upwards out of frame. A black wall occupies the far background on the left side, punctuated by a blue sign. People are scattered across the space; some walk purposefully, others stand waiting. Most wear casual clothing – shorts, t-shirts, sandals. A few carry small backpacks or rolling suitcases. A young man in a bright orange shirt is walking towards the center of the frame. Another person, a woman wearing a yellow dress and sunglasses, stands near a blue kiosk with white signage. A wooden bench sits on the right side of the image. The overall impression is one of bustling activity within a large, functional building.\",\n  \"scene\": {\n    \"setting\": \"Interior of an airport terminal or transit hub\",\n    \"time_of_day\": \"Daylight\",\n    \"weather_atmosphere\": \"Clear\"\n  },\n  \"subjects\": [\n    {\n      \"name\": \"Young Man\",\n      \"appearance\": \"Thin, youthful face with dark hair\",\n      \"wardrobe\": \"Bright orange t-shirt, khaki shorts, white sneakers\",\n      \"action\": \"Walking towards center\"\n    },\n    {\n      \"name\": \"Woman\",\n      \"appearance\": \"Medium build, fair skin, short brown hair\",\n      \"wardrobe\": \"Yellow dress, sunglasses\",\n      \"action\": \"Standing near kiosk\"\n    },\n    {\n      \"name\": \"Airport Travelers\",\n      \"appearance\": \"Varied ages and ethnicities, generally casual appearance\",\n      \"wardrobe\": \"Shorts, t-shirts, sandals, backpacks\",\n      \"action\": \"Walking, standing, waiting\"\nly\n    }\n  ],\n  \"visual_direction\": {\n    \"composition\": \"Symmetrical, aerial view with a central focus point\",\n    \"camera\": \"High angle, wide shot\",\n    \"lighting\": \"Bright and even, natural light from above\",\n    \"color_palette\": [\n      \"Gray\",\n      \"Brown\",\n      \"Blue\",\n      \"Yellow\",\n      \"Orange\"\n    ],\n    \"textures_materials\": [\n      \"Concrete\",\n      \"Wood\",\n      \"Fabric (clothing)\",\n      \"Plastic (suitcases)\"\n    ]\n  },\n  \"conditioning_prompt\": {\n    \"positive\": \"Functional, airy, dynamic\",\n    \"negative\": \"Cluttered, dark, muted\"\n  }\n}\n```",
+    "scene": {
+      "setting": "",
+      "time_of_day": "",
+      "weather_atmosphere": ""
+    },
+    "subjects": [],
+    "visual_direction": {
+      "composition": "",
+      "camera": "",
+      "lighting": "",
+      "color_palette": [],
+      "textures_materials": []
+    },
+    "conditioning_prompt": {
+      "positive": "```json\n{\n  \"title\": \"Airport Hub\",\n  \"prose\": \"A wide, elevated view shows a vast, light-colored concrete space filled with people. The floor is mostly gray, speckled with dust and small debris. Several large, pale grey pillars support the high ceiling, which extends upwards out of frame. A black wall occupies the far background on the left side, punctuated by a blue sign. People are scattered across the space; some walk purposefully, others stand waiting. Most wear casual clothing – shorts, t-shirts, sandals. A few carry small backpacks or rolling suitcases. A young man in a bright orange shirt is walking towards the center of the frame. Another person, a woman wearing a yellow dress and sunglasses, stands near a blue kiosk with white signage. A wooden bench sits on the right side of the image. The overall impression is one of bustling activity within a large, functional building.\",\n  \"scene\": {\n    \"setting\": \"Interior of an airport terminal or transit hub\",\n    \"time_of_day\": \"Daylight\",\n    \"weather_atmosphere\": \"Clear\"\n  },\n  \"subjects\": [\n    {\n      \"name\": \"Young Man\",\n      \"appearance\": \"Thin, youthful face with dark hair\",\n      \"wardrobe\": \"Bright orange t-shirt, khaki shorts, white sneakers\",\n      \"action\": \"Walking towards center\"\n    },\n    {\n      \"name\": \"Woman\",\n      \"appearance\": \"Medium build, fair skin, short brown hair\",\n      \"wardrobe\": \"Yellow dress, sunglasses\",\n      \"action\": \"Standing near kiosk\"\n    },\n    {\n      \"name\": \"Airport Travelers\",\n      \"appearance\": \"Varied ages and ethnicities, generally casual appearance\",\n      \"wardrobe\": \"Shorts, t-shirts, sandals, backpacks\",\n      \"action\": \"Walking, standing, waiting\"\nly\n    }\n  ],\n  \"visual_direction\": {\n    \"composition\": \"Symmetrical, aerial view with a central focus point\",\n    \"camera\": \"High angle, wide shot\",\n    \"lighting\": \"Bright and even, natural light from above\",\n    \"color_palette\": [\n      \"Gray\",\n      \"Brown\",\n      \"Blue\",\n      \"Yellow\",\n      \"Orange\"\n    ],\n    \"textures_materials\": [\n      \"Concrete\",\n      \"Wood\",\n      \"Fabric (clothing)\",\n      \"Plastic (suitcases)\"\n    ]\n  },\n  \"conditioning_prompt\": {\n    \"positive\": \"Functional, airy, dynamic\",\n    \"negative\": \"Cluttered, dark, muted\"\n  }\n}\n```",
+      "negative": ""
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

@@ -1,0 +1,549 @@
+{
+  "id": "9f1c4b72-8e35-4a19-b6d4-2e7f9c1a5b83",
+  "revision": 0,
+  "last_node_id": 11,
+  "last_link_id": 17,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "ProseGGUFLoader",
+      "pos": [60, 60],
+      "size": [400, 260],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "gguf_config",
+          "type": "PROSE_GGUF_CONFIG",
+          "links": [1],
+          "slot_index": 0
+        }
+      ],
+      "title": "GGUF Model Loader (Gemma 4 31B Ortenzya Split GPU+RAM)",
+      "properties": {
+        "Node name for S&R": "ProseGGUFLoader"
+      },
+      "widgets_values": [
+        "gemma-4-Ortenzya-The-Creative-Wordsmith-31B-it-uncensored-heretic.i1-Q3_K_S.gguf",
+        12,
+        8192,
+        "auto",
+        "None",
+        1.0,
+        "None",
+        256,
+        true
+      ]
+    },
+    {
+      "id": 11,
+      "type": "ProseGGUFLoader",
+      "pos": [960, 1020],
+      "size": [380, 260],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "gguf_config",
+          "type": "PROSE_GGUF_CONFIG",
+          "links": [13],
+          "slot_index": 0
+        }
+      ],
+      "title": "GGUF Critic Loader (Fast 4B Full-GPU)",
+      "properties": {
+        "Node name for S&R": "ProseGGUFLoader"
+      },
+      "widgets_values": [
+        "Gemma-3-4b-it-MAX-HORROR-D_AU-Q6_K-imat.gguf",
+        -1,
+        8192,
+        "auto",
+        "None",
+        1.0,
+        "None",
+        512,
+        true
+      ]
+    },
+    {
+      "id": 2,
+      "type": "ProseLoadSourceJsonDir",
+      "pos": [60, 350],
+      "size": [400, 120],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "source_context",
+          "type": "STRING",
+          "links": [2, 11, 17],
+          "slot_index": 0
+        },
+        {
+          "name": "file_count",
+          "type": "INT",
+          "links": null,
+          "slot_index": 1
+        },
+        {
+          "name": "source_files_json",
+          "type": "STRING",
+          "links": [10],
+          "slot_index": 2
+        }
+      ],
+      "title": "Load Source JSON Directory (source/)",
+      "properties": {
+        "Node name for S&R": "ProseLoadSourceJsonDir"
+      },
+      "widgets_values": [
+        "source"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "ProseLoadTextFile",
+      "pos": [60, 500],
+      "size": [400, 110],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": [3],
+          "slot_index": 0
+        },
+        {
+          "name": "resolved_path",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "title": "Load Comic Panel Skeleton (000.comic-panels.md)",
+      "properties": {
+        "Node name for S&R": "ProseLoadTextFile"
+      },
+      "widgets_values": [
+        "data/asset/000.comic-panels.md",
+        true
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ProsePromptAssembler",
+      "pos": [60, 640],
+      "size": [400, 440],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "scene_beat",
+          "type": "STRING",
+          "link": 2,
+          "widget": {
+            "name": "scene_beat"
+          }
+        },
+        {
+          "name": "asset_template",
+          "type": "STRING",
+          "link": 3,
+          "widget": {
+            "name": "asset_template"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "links": [4],
+          "slot_index": 0
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "links": [5],
+          "slot_index": 1
+        }
+      ],
+      "title": "Prompt Assembler (6-Page Graphic Novel)",
+      "properties": {
+        "Node name for S&R": "ProsePromptAssembler"
+      },
+      "widgets_values": [
+        "You are a hard-edged Pulp Thriller graphic novel scriptwriter. You MUST write a brand-new 6-page comic script (PAGE 1 through PAGE 6) following the exact Markdown skeleton in FORMAT REFERENCE ONLY, where EVERY SINGLE BEAT in MANDATORY SEQUENTIAL SOURCE BEATS appears in exact chronological order across the 6 pages (Beat 1 -> Page 1, Beat 2 -> Page 2, Beat 3 -> Page 3, Beat 4 -> Page 4, Beat 5 -> Page 5, Beat 6 -> Page 6). You MUST explicitly include the exact names, places, objects, and actions from EVERY source beat verbatim (never skip or replace a character name, place, or action from the source beats). Begin immediately with `---` on line 1.",
+        "",
+        "NEVER invent unrelated fantasy lore, cults, or characters that replace the source beats. NEVER skip any source beat or change its chronological order. NEVER review or critique the prompt. Do not output JSON or code fences. Output ONLY the finished 6-page comic script starting with `---`.",
+        "",
+        "Strict sequential adaptation: Page 1 = Beat 1, Page 2 = Beat 2, Page 3 = Beat 3, Page 4 = Beat 4, Page 5 = Beat 5, Page 6 = Beat 6. Include every exact name, place, and action from source/*.json.",
+        ""
+      ]
+    },
+    {
+      "id": 5,
+      "type": "ProseGGUFGenerate",
+      "pos": [520, 120],
+      "size": [380, 400],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "gguf_config",
+          "type": "PROSE_GGUF_CONFIG",
+          "link": 1
+        },
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "link": 4,
+          "widget": {
+            "name": "system_prompt"
+          }
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "link": 5,
+          "widget": {
+            "name": "user_prompt"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prose",
+          "type": "STRING",
+          "links": [6, 8, 12],
+          "slot_index": 0
+        }
+      ],
+      "title": "GGUF Text Generator (Gemma 4 31B Ortenzya)",
+      "properties": {
+        "Node name for S&R": "ProseGGUFGenerate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        42,
+        "increment",
+        2048,
+        0.65,
+        0.88,
+        40,
+        1.1,
+        true,
+        false,
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 9,
+      "type": "ProsePromptAssembler",
+      "pos": [520, 580],
+      "size": [380, 410],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "scene_beat",
+          "type": "STRING",
+          "link": 12,
+          "widget": {
+            "name": "scene_beat"
+          }
+        },
+        {
+          "name": "character_state",
+          "type": "STRING",
+          "link": 11,
+          "widget": {
+            "name": "character_state"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "links": [14],
+          "slot_index": 0
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "links": [15],
+          "slot_index": 1
+        }
+      ],
+      "title": "Prompt Assembler (Panel Critique)",
+      "properties": {
+        "Node name for S&R": "ProsePromptAssembler"
+      },
+      "widgets_values": [
+        "You are a ruthless, strictly factual Pulp Thriller editor auditing whether the generated 6-page comic panels (under SOURCE MATERIAL TO ADAPT) actually contain EVERY beat from MANDATORY SEQUENTIAL SOURCE BEATS (under Character State) in exact chronological order. Check each numbered beat one by one. If ANY character name, place, or action from the source beats is missing or out of order, you MUST penalize source_value_score severely (e.g. if half the beats are missing, score <= 0.40; if most are missing, score <= 0.20). Return ONLY a single valid JSON object (no markdown fences) with exact keys: {\"source_value_score\": number, \"summary\": string, \"strengths\": [string], \"suggestions\": [string], \"panel_notes\": [string]}.",
+        "",
+        "Output strictly valid JSON only. source_value_score MUST be a floating-point number between 0.00 and 1.00 strictly reflecting how many source beats actually appear in order. NEVER praise an output for faithfully adapting beats that are missing. Do not wrap in markdown code fences.",
+        "",
+        "Strict factual beat-by-beat audit of the generated 6-page graphic novel panels against the source JSON beats.",
+        ""
+      ]
+    },
+    {
+      "id": 10,
+      "type": "ProseGGUFGenerate",
+      "pos": [960, 580],
+      "size": [380, 400],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "gguf_config",
+          "type": "PROSE_GGUF_CONFIG",
+          "link": 13
+        },
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "link": 14,
+          "widget": {
+            "name": "system_prompt"
+          }
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "link": 15,
+          "widget": {
+            "name": "user_prompt"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prose",
+          "type": "STRING",
+          "links": [16],
+          "slot_index": 0
+        }
+      ],
+      "title": "GGUF Panel Critic (Fast 4B Full-GPU)",
+      "properties": {
+        "Node name for S&R": "ProseGGUFGenerate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        42,
+        "fixed",
+        1024,
+        0.35,
+        0.85,
+        40,
+        1.08,
+        true,
+        false,
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 6,
+      "type": "CLIPLoader",
+      "pos": [960, 120],
+      "size": [380, 150],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [7],
+          "slot_index": 0
+        }
+      ],
+      "title": "Load CLIP (Qwen)",
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.73"
+      },
+      "widgets_values": [
+        "qwen_3_06b_base.safetensors",
+        "lumina2",
+        "default"
+      ]
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [960, 320],
+      "size": [380, 150],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 7
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 6,
+          "widget": {
+            "name": "text"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [9],
+          "slot_index": 0
+        }
+      ],
+      "title": "CLIP Text Encode (Graphic Novel -> Qwen)",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.73"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 8,
+      "type": "ProseChapterArtifactJsonOutput",
+      "pos": [1410, 200],
+      "size": [380, 300],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 8
+        },
+        {
+          "name": "qwen_conditioning",
+          "type": "CONDITIONING",
+          "link": 9
+        },
+        {
+          "name": "source_files_json",
+          "type": "STRING",
+          "link": 10,
+          "widget": {
+            "name": "source_files_json"
+          }
+        },
+        {
+          "name": "critique_text",
+          "type": "STRING",
+          "link": 16,
+          "widget": {
+            "name": "critique_text"
+          }
+        },
+        {
+          "name": "source_context",
+          "type": "STRING",
+          "link": 17,
+          "widget": {
+            "name": "source_context"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "json_text",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "saved_path",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "title": "Chapter Artifact JSON Output (Panels + Critique)",
+      "properties": {
+        "Node name for S&R": "ProseChapterArtifactJsonOutput"
+      },
+      "widgets_values": [
+        "artifact",
+        3,
+        800,
+        3300,
+        "[]",
+        "",
+        ""
+      ]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 5, 0, "PROSE_GGUF_CONFIG"],
+    [2, 2, 0, 4, 0, "STRING"],
+    [3, 3, 0, 4, 1, "STRING"],
+    [4, 4, 0, 5, 1, "STRING"],
+    [5, 4, 1, 5, 2, "STRING"],
+    [6, 5, 0, 7, 1, "STRING"],
+    [7, 6, 0, 7, 0, "CLIP"],
+    [8, 5, 0, 8, 0, "STRING"],
+    [9, 7, 0, 8, 1, "CONDITIONING"],
+    [10, 2, 2, 8, 2, "STRING"],
+    [11, 2, 0, 9, 1, "STRING"],
+    [12, 5, 0, 9, 0, "STRING"],
+    [13, 11, 0, 10, 0, "PROSE_GGUF_CONFIG"],
+    [14, 9, 0, 10, 1, "STRING"],
+    [15, 9, 1, 10, 2, "STRING"],
+    [16, 10, 0, 8, 3, "STRING"],
+    [17, 2, 0, 8, 4, "STRING"]
+  ],
+  "groups": [
+    {
+      "title": "1. Stage 1: Gemma 4 31B Ortenzya (Split GPU+RAM) -> 6-Page Graphic Novel Panels",
+      "bounding": [30, 10, 900, 1090],
+      "color": "#5b2c6f"
+    },
+    {
+      "title": "2. Stage 2: Panel Critic (Grounded Source Value Score) + Qwen -> Artifact JSON",
+      "bounding": [940, 10, 880, 1000],
+      "color": "#3f789e"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.62,
+      "offset": [20, 20]
+    },
+    "frontendVersion": "1.48.7"
+  },
+  "version": 0.4
+}

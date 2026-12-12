@@ -1,0 +1,361 @@
+{
+  "index": "027",
+  "schema": "chapter-prose/v1",
+  "genre": "Pulp Thriller",
+  "created_at": "2026-12-09T19:49:55Z",
+  "title": "Untitled Chapter",
+  "word_count": 1138,
+  "target_word_range": [
+    800,
+    3300
+  ],
+  "within_target_range": true,
+  "line_count": 95,
+  "source_files": [
+    "024.beast.json",
+    "025.json",
+    "026.json"
+  ],
+  "prose_lines": [
+    "---",
+    "**THE SILENT ECHO - Issue #1**",
+    "**THEME:** Isolation, Madness, and a Descent into the Unnatural",
+    "**LOGLINE:** A disgraced detective investigates a series of unsettling disappearances in a remote mountain town, uncovering a horrifying secret tied to an ancient entity residing within the snowy peaks.",
+    "---",
+    "**PAGE 1 (Splash Page)**",
+    "**PANEL 1 (Full Page Splash)**",
+    "**Setting:**  A vast, snow-covered valley at dusk, dominated by two jagged gray mountains under a heavy, overcast sky. A narrow, winding river cuts through the foreground.",
+    "**Visuals:** The scene is rendered in muted blues and grays, with the stark white of the snow contrasting sharply against the dark mountains. Heavy snowfall obscures details in the distance.  A single, gnarled tree stands silhouetted on a small rise.",
+    "**CAPTION (Narrative):** “They said Black Ridge was cursed. They called it forgotten. They were wrong.”",
+    "---",
+    "**PAGE 2**",
+    "**PANEL 1**",
+    "**Setting:** Interior – Detective Harding’s cramped, dimly lit office in the town of Hollow Creek. Rain streaks down the window.",
+    "**Visuals:**  Harding (a grizzled man in a rumpled trench coat) sits at a cluttered desk littered with case files and half-empty whiskey bottles. The room is filled with shadows. A single bare bulb hangs overhead, casting harsh light.",
+    "**CAPTION (Narrative):** “Detective Miles Harding hadn’t seen a decent night's sleep since the first body vanished.”",
+    "**PANEL 2**",
+    "**Setting:** Exterior –  A desolate street in Hollow Creek. Snow covers everything. Empty storefronts line the road.",
+    "**Visuals:** A lone, flickering streetlight illuminates a snow-covered street. The buildings are weathered and decaying. A police cruiser (marked “Hollow Creek PD”) sits parked haphazardly.",
+    "**CAPTION (Narrative):** \"Hollow Creek… a place where silence screamed louder than any gunshot.”",
+    "**PANEL 3**",
+    "**Setting:** Interior – Sheriff Brody’s office.  Brody, a weary-looking man in his late fifties, sits behind a large wooden desk.",
+    "**Visuals:** Brody is pouring himself a shot of whiskey. The office is sparsely furnished and functional. A framed photograph of a smiling family hangs crookedly on the wall.",
+    "**CAPTION (Narrative):** “Sheriff Brody had seen things he wished he’d never witnessed.”",
+    "**PANEL 4**",
+    "**Setting:** Close-up – Harding's hand, gripping a cold, steel flask.",
+    "**Visuals:**  Harding takes a long swig from the flask. His face is etched with weariness and determination. A single drop of whiskey drips down his chin.",
+    "**CAPTION (Narrative):** “He needed something to dull the edges.”",
+    "**SFX:** *Glug*",
+    "---",
+    "**PAGE 3**",
+    "**PANEL 1**",
+    "**Setting:** Exterior – The edge of the snow-covered valley, looking up at the base of one of the mountains.",
+    "**Visuals:** A wide shot revealing the immense scale of the mountain range.  A thick layer of snow covers everything. Strange, unnatural formations can be seen partially buried in the snow - what appear to be smooth, grey stones arranged in a spiral pattern.",
+    "**CAPTION (Narrative):** “The locals whispered of ‘the Sleeping God’ – something that slumbered within those peaks.”",
+    "**PANEL 2**",
+    "**Setting:** Interior – Sheriff Brody’s office. Close-up on a map spread out on the desk, marked with red circles indicating the locations of the disappearances.",
+    "**Visuals:** The map is old and faded.  The red circles are clustered around the base of the mountain in the foreground.",
+    "**CAPTION (Narrative):** “Each victim… vanished without a trace.”",
+    "**PANEL 3**",
+    "**Setting:** Interior – Harding’s office. Harding examining a photograph of one of the missing persons – a young woman with hauntingly beautiful eyes.",
+    "**Visuals:** The photo is slightly blurred and damaged.  Harding stares intently at the image, a flicker of recognition in his eyes.",
+    "**CAPTION (Narrative):** “There was something… familiar about her face.”",
+    "---",
+    "**PAGE 4**",
+    "**PANEL 1**",
+    "**Setting:** Exterior – A narrow, snow-covered path leading up the mountain.",
+    "**Visuals:** Harding, bundled in a heavy coat and hat, trudges along the path, his breath visible in the frigid air. The mountains loom large above him.",
+    "**CAPTION (Narrative):** “The trail was treacherous, and the silence… oppressive.”",
+    "**PANEL 2**",
+    "**Setting:** Interior – A small, abandoned cabin nestled amongst the trees near the base of the mountain.",
+    "**Visuals:** The cabin is dilapidated and covered in snow.  A single window is boarded up. An unsettling stillness hangs in the air.",
+    "**CAPTION (Narrative):** “The last known location of Sarah Jenkins.”",
+    "**PANEL 3**",
+    "**Setting:** Interior – Close-up on a strange symbol carved into the wooden floor of the cabin - a spiral pattern similar to those seen outside.",
+    "**Visuals:** The carving is deep and unsettling. It appears ancient and vaguely menacing.  A faint, cold breeze emanates from the symbol.",
+    "**CAPTION (Narrative):** “Something had been here before.”",
+    "**PANEL 4**",
+    "**Setting:** Close-up – Harding’s hand reaching out to touch the carving.",
+    "**Visuals:** His fingers tremble slightly as he brushes against the spiral.  A faint, unsettling glow emanates from the symbol.",
+    "**SFX:** *Creak* (of the cabin door)",
+    "---",
+    "**PAGE 5**",
+    "**PANEL 1**",
+    "**Setting:** Exterior – Harding standing at the edge of a snow-covered ravine overlooking the valley below.",
+    "**Visuals:** The view is breathtaking but unsettling.  The swirling snow obscures details in the distance.  A strange, rhythmic humming sound can be faintly heard.",
+    "**CAPTION (Narrative):** “The air grew colder… and something felt profoundly wrong.”",
+    "**PANEL 2**",
+    "**Setting:** Interior – Harding’s mind - a fragmented sequence of images: distorted faces, swirling snow, the spiral symbol, and a glimpse of a colossal, shadowy figure.",
+    "**Visuals:** The panels are rendered in a surreal, dreamlike style, with shifting colors and unsettling imagery.",
+    "**CAPTION (Narrative):** “The silence… wasn't empty.”",
+    "**PANEL 3**",
+    "**Setting:** Exterior - Harding stumbling backward, clutching his head in agony.",
+    "**Visuals:** Harding is frozen in place, his eyes wide with terror. Snow swirls around him violently.",
+    "**CAPTION (Narrative):** \"It was reaching out...\"",
+    "**SFX:** *Hummmmm…* (increasingly loud)",
+    "---",
+    "**PAGE 6**",
+    "**PANEL 1**",
+    "**Setting:** Exterior –  The mountain peak, shrouded in swirling snow and mist. A colossal grey stone structure is partially visible within the snow - the ‘Sleeping God’ revealed.",
+    "**Visuals:** The scale of the structure is immense and terrifying. It radiates an unnatural coldness. Strange, pulsating lights emanate from within the stone.",
+    "**CAPTION (Narrative):** “The Sleeping God was awakening.”",
+    "**PANEL 2**",
+    "**Setting:** Close-up – Harding’s face, contorted in horror as he stares at the structure.  His eyes are filled with a chilling understanding.",
+    "**Visuals:** His expression is one of utter despair and realization. A single tear freezes on his cheek.",
+    "**CAPTION (Narrative):** “And I was about to become its next offering.”",
+    "**PANEL 3**",
+    "**Setting:** Exterior - Harding’s body, slumped against the base of the stone structure, covered in snow.  His eyes are open and vacant.",
+    "**Visuals:** The scene is bleak and desolate. The swirling snow obscures his features.",
+    "**CAPTION (Narrative):** “Some secrets… are best left buried.”",
+    "**PANEL 4 (Final Panel)**",
+    "**Setting:** Full Page - A wide shot of the stone structure, now fully revealed under a clearing in the clouds.  The spiral carvings glow with an intense, malevolent light.",
+    "**Visuals:** The structure dominates the frame, radiating an aura of ancient power and dread.",
+    "**CAPTION (Narrative):** **“Black Ridge never forgets.”**",
+    "FINAL CAPTION: **\"Its echo will follow you... forever.\"**"
+  ],
+  "panel_count": 19,
+  "panels": [
+    {
+      "page": 1,
+      "panel": 1,
+      "header": "**PANEL 1 (Full Page Splash)**",
+      "lines": [
+        "**Setting:**  A vast, snow-covered valley at dusk, dominated by two jagged gray mountains under a heavy, overcast sky. A narrow, winding river cuts through the foreground.",
+        "**Visuals:** The scene is rendered in muted blues and grays, with the stark white of the snow contrasting sharply against the dark mountains. Heavy snowfall obscures details in the distance.  A single, gnarled tree stands silhouetted on a small rise.",
+        "**CAPTION (Narrative):** “They said Black Ridge was cursed. They called it forgotten. They were wrong.”",
+        "---"
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Interior – Detective Harding’s cramped, dimly lit office in the town of Hollow Creek. Rain streaks down the window.",
+        "**Visuals:**  Harding (a grizzled man in a rumpled trench coat) sits at a cluttered desk littered with case files and half-empty whiskey bottles. The room is filled with shadows. A single bare bulb hangs overhead, casting harsh light.",
+        "**CAPTION (Narrative):** “Detective Miles Harding hadn’t seen a decent night's sleep since the first body vanished.”"
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Exterior –  A desolate street in Hollow Creek. Snow covers everything. Empty storefronts line the road.",
+        "**Visuals:** A lone, flickering streetlight illuminates a snow-covered street. The buildings are weathered and decaying. A police cruiser (marked “Hollow Creek PD”) sits parked haphazardly.",
+        "**CAPTION (Narrative):** \"Hollow Creek… a place where silence screamed louder than any gunshot.”"
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Interior – Sheriff Brody’s office.  Brody, a weary-looking man in his late fifties, sits behind a large wooden desk.",
+        "**Visuals:** Brody is pouring himself a shot of whiskey. The office is sparsely furnished and functional. A framed photograph of a smiling family hangs crookedly on the wall.",
+        "**CAPTION (Narrative):** “Sheriff Brody had seen things he wished he’d never witnessed.”"
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** Close-up – Harding's hand, gripping a cold, steel flask.",
+        "**Visuals:**  Harding takes a long swig from the flask. His face is etched with weariness and determination. A single drop of whiskey drips down his chin.",
+        "**CAPTION (Narrative):** “He needed something to dull the edges.”",
+        "**SFX:** *Glug*",
+        "---"
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Exterior – The edge of the snow-covered valley, looking up at the base of one of the mountains.",
+        "**Visuals:** A wide shot revealing the immense scale of the mountain range.  A thick layer of snow covers everything. Strange, unnatural formations can be seen partially buried in the snow - what appear to be smooth, grey stones arranged in a spiral pattern.",
+        "**CAPTION (Narrative):** “The locals whispered of ‘the Sleeping God’ – something that slumbered within those peaks.”"
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Interior – Sheriff Brody’s office. Close-up on a map spread out on the desk, marked with red circles indicating the locations of the disappearances.",
+        "**Visuals:** The map is old and faded.  The red circles are clustered around the base of the mountain in the foreground.",
+        "**CAPTION (Narrative):** “Each victim… vanished without a trace.”"
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Interior – Harding’s office. Harding examining a photograph of one of the missing persons – a young woman with hauntingly beautiful eyes.",
+        "**Visuals:** The photo is slightly blurred and damaged.  Harding stares intently at the image, a flicker of recognition in his eyes.",
+        "**CAPTION (Narrative):** “There was something… familiar about her face.”",
+        "---"
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Exterior – A narrow, snow-covered path leading up the mountain.",
+        "**Visuals:** Harding, bundled in a heavy coat and hat, trudges along the path, his breath visible in the frigid air. The mountains loom large above him.",
+        "**CAPTION (Narrative):** “The trail was treacherous, and the silence… oppressive.”"
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Interior – A small, abandoned cabin nestled amongst the trees near the base of the mountain.",
+        "**Visuals:** The cabin is dilapidated and covered in snow.  A single window is boarded up. An unsettling stillness hangs in the air.",
+        "**CAPTION (Narrative):** “The last known location of Sarah Jenkins.”"
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Interior – Close-up on a strange symbol carved into the wooden floor of the cabin - a spiral pattern similar to those seen outside.",
+        "**Visuals:** The carving is deep and unsettling. It appears ancient and vaguely menacing.  A faint, cold breeze emanates from the symbol.",
+        "**CAPTION (Narrative):** “Something had been here before.”"
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** Close-up – Harding’s hand reaching out to touch the carving.",
+        "**Visuals:** His fingers tremble slightly as he brushes against the spiral.  A faint, unsettling glow emanates from the symbol.",
+        "**SFX:** *Creak* (of the cabin door)",
+        "---"
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Exterior – Harding standing at the edge of a snow-covered ravine overlooking the valley below.",
+        "**Visuals:** The view is breathtaking but unsettling.  The swirling snow obscures details in the distance.  A strange, rhythmic humming sound can be faintly heard.",
+        "**CAPTION (Narrative):** “The air grew colder… and something felt profoundly wrong.”"
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Interior – Harding’s mind - a fragmented sequence of images: distorted faces, swirling snow, the spiral symbol, and a glimpse of a colossal, shadowy figure.",
+        "**Visuals:** The panels are rendered in a surreal, dreamlike style, with shifting colors and unsettling imagery.",
+        "**CAPTION (Narrative):** “The silence… wasn't empty.”"
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Exterior - Harding stumbling backward, clutching his head in agony.",
+        "**Visuals:** Harding is frozen in place, his eyes wide with terror. Snow swirls around him violently.",
+        "**CAPTION (Narrative):** \"It was reaching out...\"",
+        "**SFX:** *Hummmmm…* (increasingly loud)",
+        "---"
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Exterior –  The mountain peak, shrouded in swirling snow and mist. A colossal grey stone structure is partially visible within the snow - the ‘Sleeping God’ revealed.",
+        "**Visuals:** The scale of the structure is immense and terrifying. It radiates an unnatural coldness. Strange, pulsating lights emanate from within the stone.",
+        "**CAPTION (Narrative):** “The Sleeping God was awakening.”"
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Close-up – Harding’s face, contorted in horror as he stares at the structure.  His eyes are filled with a chilling understanding.",
+        "**Visuals:** His expression is one of utter despair and realization. A single tear freezes on his cheek.",
+        "**CAPTION (Narrative):** “And I was about to become its next offering.”"
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Exterior - Harding’s body, slumped against the base of the stone structure, covered in snow.  His eyes are open and vacant.",
+        "**Visuals:** The scene is bleak and desolate. The swirling snow obscures his features.",
+        "**CAPTION (Narrative):** “Some secrets… are best left buried.”"
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 4,
+      "header": "**PANEL 4 (Final Panel)**",
+      "lines": [
+        "**Setting:** Full Page - A wide shot of the stone structure, now fully revealed under a clearing in the clouds.  The spiral carvings glow with an intense, malevolent light.",
+        "**Visuals:** The structure dominates the frame, radiating an aura of ancient power and dread.",
+        "**CAPTION (Narrative):** **“Black Ridge never forgets.”**",
+        "FINAL CAPTION: **\"Its echo will follow you... forever.\"**"
+      ]
+    }
+  ],
+  "critique": {
+    "source_value_score": 0.2804,
+    "summary": "The comic adapts the first three pages of a pulp thriller, focusing on Detective Harding’s investigation into disappearances in Hollow Creek and his discovery of an ancient entity residing within Black Ridge mountain. The panels establish a bleak atmosphere, introduce key characters, and hint at a terrifying secret tied to a ‘Sleeping God.’",
+    "strengths": [
+      "Faithful adaptation of the core narrative beats from the source material.",
+      "Effective use of captions to drive the story forward and create suspense.",
+      "Detailed descriptions of visual elements (setting, characters, and action) align well with the pulp thriller genre.",
+      "Incorporation of sound effects (SFX) enhances the atmosphere."
+    ],
+    "suggestions": [
+      "Panel 4 on Page 3 could benefit from more detail regarding the specific nature of Harding’s recognition – a fleeting memory, a visual cue, or a gut feeling would strengthen the scene.",
+      "The ‘fragmented sequence of images’ in Panel 2 on Page 5 feels somewhat abrupt. Expanding this sequence with a few more brief, impactful visuals could heighten the sense of disorientation and dread.",
+      "Consider adding more specific details to the visual descriptions of the spiral carvings – their material, texture, or any subtle markings might add another layer of mystery.",
+      "The final panel’s tagline is somewhat generic. A more evocative and unsettling closing line would be more effective in solidifying the story's tone."
+    ],
+    "panel_notes": [
+      "Panel 1 (Splash) – Excellent composition, effectively establishes the setting and mood.",
+      "Panel 2 (Sheriff’s Office) – The inclusion of the crooked photograph adds a subtle layer of character depth and foreshadowing.",
+      "Panel 3 (Harding’s Office) – The close-up on Harding’s hand is well-executed, conveying his desperation and vulnerability.",
+      "Panel 4 (Cabin) -  The ‘creak’ sound effect is appropriate but could be more impactful. Consider a slightly louder or more unsettling sound.",
+      "Panel 5 (Ravine) – The description of the humming sound is effective, but consider adding a visual element to represent it – perhaps a subtle distortion in the air or a shimmering effect.",
+      "Panel 6 (Mountain Peak) – The final panel’s scale and visual impact are strong. However, the tagline could be refined for greater resonance."
+    ],
+    "llm_critic_score": 0.65,
+    "deterministic_source_score": 0.2504,
+    "term_coverage": 0.5007,
+    "beat_recall": 0.0,
+    "chronological_order_score": 0.0,
+    "matched_source_beats": [],
+    "missing_source_beats": [
+      "BEAT 1 (024.beast.json): A pale, almost white head dominates the frame. The face is obscured by swirling grey and black tones, suggesting a blurred or distorted form. A wide mouth is open in a silent scream, revealing numerous small, sharp teeth. Below the head, visible skin shows mottled patches of grey and shadow, highlighting muscle definition. The chest area displays a textured surface resembling slightly damp flesh. Dark shadows engulf the lower portion of the body, leaving the legs partially obscured. A single hand, pale and muscular, is raised, fingers spread, as if reaching or gesturing.",
+      "BEAT 2 (025.json): A woman’s face dominates the image, rendered in a stylized, almost painted style. Her skin is a muted blue-grey, marked by a stark white line bisecting her left eye and extending down toward her cheekbone. The hair is thick and dark brown, appearing voluminous and slightly chaotic. Her lips are parted slightly, revealing teeth that appear sharp. Behind her face, the background swirls with intense reds and blacks, suggesting heat or flame. There’s a suggestion of texture – rough patches like peeling paint overlaying smoother areas. A darker shadow frames the bottom portion of her face, adding depth. A single bright red smear is visible on her right cheek.",
+      "BEAT 3 (026.json): A wide expanse of snow covers the foreground, textured with small drifts and patches of darker rock. A few thin branches are visible protruding from the snow. In the middle ground, a dense band of dark green coniferous trees stretches across the width of the frame, leading towards two jagged gray mountains on either side. White snow caps the mountain peaks. A narrow river appears as a pale streak winding through the valley below. The sky is overcast and a uniform gray."
+    ]
+  },
+  "qwen_encoding": {
+    "encoded": true,
+    "tensor_shape": [
+      1,
+      1783,
+      1024
+    ],
+    "dtype": "torch.float32"
+  }
+}

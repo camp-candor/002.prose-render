@@ -1,0 +1,58 @@
+{
+  "index": "033",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-10T12:58:25Z",
+  "source_image": "2026-12-10 07_32_11-Window.png",
+  "visual_prose": {
+    "title": "White Toilet Seat",
+    "prose": "A close-up shot focuses on a white ceramic toilet seat. The seat is slightly raised, revealing the circular interior of the toilet bowl below. A small amount of clear liquid gathers in the center of the bowl. The toilet seat’s surface exhibits subtle variations in tone, with lighter patches around the edges and a slightly darker hue near the hinge.  The porcelain appears smooth to the touch. To the left is a portion of a white toilet tank with a silver-colored lever. A white tiled wall occupies the background, displaying rectangular tiles arranged in a grid pattern. The tiles are matte and reflect some light. The overall impression is one of cleanliness and simplicity.",
+    "scene": {
+      "setting": "Bathroom",
+      "time_of_day": "Daylight",
+      "weather_atmosphere": "Neutral"
+    },
+    "subjects": [
+      {
+        "name": "Toilet Seat",
+        "appearance": "White ceramic, smooth surface with subtle tonal variations.",
+        "wardrobe": "None",
+        "action": "Raised"
+      },
+      {
+        "name": "Toilet Tank",
+        "appearance": "White porcelain, rectangular shape.",
+        "wardrobe": "None",
+        "action": "Stationary"
+      },
+      {
+        "name": "Toilet Lever",
+        "appearance": "Silver colored metal.",
+        "wardrobe": "None",
+        "action": "Stationary"
+      }
+    ],
+    "visual_direction": {
+      "composition": "Centered, close-up shot.",
+      "camera": "Fixed lens, shallow depth of field.",
+      "lighting": "Diffuse daylight lighting.",
+      "color_palette": [
+        "White",
+        "Silver",
+        "Cream"
+      ],
+      "textures_materials": [
+        "Ceramic",
+        "Porcelain",
+        "Tile",
+        "Metal"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Clean, simple, detailed.",
+      "negative": "Busy, distracting, blurred."
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

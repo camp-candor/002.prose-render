@@ -93,14 +93,32 @@ if exist "%~dp0workflow\gemma3_horror_to_qwen_gui.json" (
 if exist "%~dp0workflow\gemma3_vision_gui.json" (
     copy /Y "%~dp0workflow\gemma3_vision_gui.json" "%TARGET_DEFAULT%\workflows\gemma3_vision_gui.json" >nul
 )
+if exist "%~dp0workflow\gemma3_vision_batch_gui.json" (
+    copy /Y "%~dp0workflow\gemma3_vision_batch_gui.json" "%TARGET_DEFAULT%\workflows\gemma3_vision_batch_gui.json" >nul
+)
 if exist "%~dp0workflow\gemma3_horror_chapter_gui.json" (
     copy /Y "%~dp0workflow\gemma3_horror_chapter_gui.json" "%TARGET_DEFAULT%\workflows\gemma3_horror_chapter_gui.json" >nul
 )
 if exist "%~dp0workflow\gemma3_horror_chapter_strict_gui.json" (
     copy /Y "%~dp0workflow\gemma3_horror_chapter_strict_gui.json" "%TARGET_DEFAULT%\workflows\gemma3_horror_chapter_strict_gui.json" >nul
 )
+if exist "%~dp0workflow\gemma3_horror_graphic_novel_gui.json" (
+    copy /Y "%~dp0workflow\gemma3_horror_graphic_novel_gui.json" "%TARGET_DEFAULT%\workflows\gemma3_horror_graphic_novel_gui.json" >nul
+)
+if exist "%~dp0workflow\gemma4_ortenzya_31b_graphic_novel_gui.json" (
+    copy /Y "%~dp0workflow\gemma4_ortenzya_31b_graphic_novel_gui.json" "%TARGET_DEFAULT%\workflows\gemma4_ortenzya_31b_graphic_novel_gui.json" >nul
+)
+if exist "%~dp0workflow\gemma3_horror_panels_to_chapter_gui.json" (
+    copy /Y "%~dp0workflow\gemma3_horror_panels_to_chapter_gui.json" "%TARGET_DEFAULT%\workflows\gemma3_horror_panels_to_chapter_gui.json" >nul
+)
+if exist "%~dp0workflow\music_flamingo_audio_gui.json" (
+    copy /Y "%~dp0workflow\music_flamingo_audio_gui.json" "%TARGET_DEFAULT%\workflows\music_flamingo_audio_gui.json" >nul
+)
 
-:: 6. Launch ComfyUI
+:: 6. Disable CMD QuickEdit mode so clicking the console never pauses ComfyUI
+"%PYTHON%" -c "import ctypes; k=ctypes.windll.kernel32; h=k.GetStdHandle(-10); m=ctypes.c_uint(); k.GetConsoleMode(h, ctypes.byref(m)); k.SetConsoleMode(h, (m.value & ~0x0040) | 0x0080)" >nul 2>&1
+
+:: 7. Launch ComfyUI
 echo ========================================================
 echo Launching ComfyUI on Port %COMFYUI_PORT%...
 echo LLM Model Directory: %PROSE_RENDER_LLM_DIR%

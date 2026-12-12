@@ -1,0 +1,383 @@
+{
+  "index": "022",
+  "schema": "chapter-prose/v1",
+  "genre": "Pulp Thriller",
+  "created_at": "2026-12-09T19:00:44Z",
+  "title": "Untitled Chapter",
+  "word_count": 1271,
+  "target_word_range": [
+    800,
+    3300
+  ],
+  "within_target_range": true,
+  "line_count": 99,
+  "source_files": [
+    "000.json",
+    "001.json",
+    "002.json",
+    "003.json",
+    "004.json",
+    "005.json"
+  ],
+  "prose_lines": [
+    "---",
+    "**ALLIGATOR’S ECHO - Issue #1**",
+    "**Based on the \"Alligator Alley\" IP by [Your Name/Transmedia IP Development Team]**",
+    "**Writer:** [Your Name]",
+    "**Artist:** [Artist Name]",
+    "**Letterer:** [Letterer Name]",
+    "**Colorist:** [Colorist Name]",
+    "**Editor:** [Editor Name]",
+    "**THEME:** Legacy & Deception",
+    "**LOGLINE:** A washed-up tracker, haunted by a past failure, is forced to confront his own demons and the dark secrets of Alligator Alley when a young woman claiming to be descended from a forgotten tribe seeks his help uncovering a buried truth.",
+    "---",
+    "**PAGE 1 (Splash Page)**",
+    "**PANEL 1 (Full Page Splash)**",
+    "**Setting:** EXT. BLACKWATER RIDGE - NIGHT (FB Sec 3.1, 3.4)",
+    "**Visuals:** A panoramic view of the Alligator Alley swamp at night. Giant Cypress trees draped in Spanish moss loom over a murky black water surface reflecting the faint glow of distant lights. The air is thick with humidity and the drone of unseen insects. Rain begins to fall, creating an unsettling atmosphere. In the foreground, partially submerged and decaying, lies the skeletal remains of a large, unknown creature – something reptilian but larger than any gator or alligator lizard known to exist.",
+    "**CAPTION (Narrative):** They call it Alligator Alley. A place where secrets drown in the mire. And some secrets… are better left buried.",
+    "**CAPTION (Narrative):** Silas Blackwood doesn’t believe in ghosts. He believes in bad debts.",
+    "**PANEL 2**",
+    "**Setting:** INT. SILAS BLACKWOOD'S SHACK - NIGHT",
+    "**Visuals:** The interior of a dilapidated shack – sparsely furnished, cluttered with maps, hunting tools, and faded photographs. Silas Blackwood (50s, grizzled, weary, dressed in patched-up hunting gear) sits at a table nursing a glass of amber liquid, staring into the flames of a small fire. Rain lashes against the windows.",
+    "**SILAS (Voiceover, gravelly):** Twenty years. Twenty years since I failed to find her. Twenty years of this… quiet.",
+    "**PANEL 3**",
+    "**Setting:** Close-up on one of the faded photographs – a young woman with striking features and piercing blue eyes. She’s wearing tribal markings.",
+    "**CAPTION (Silas, Internal):** Elara. The last whisper of the Sunstone Tribe. And now… she's back.",
+    "**PANEL 4**",
+    "**Setting:** A sudden, violent CRACK of lightning illuminates Silas’s face as a young woman – LYRA (20s, determined, carrying herself with an unsettling grace) bursts through the door, drenched and breathless.",
+    "**LYRA:** You’re Silas Blackwood? The tracker?",
+    "---",
+    "**PAGE 2**",
+    "**PANEL 1**",
+    "**Setting:** EXT. BLACKWATER RIDGE - DAY (FB Sec 3.2, 3.5)",
+    "**Visuals:** Lyra and Silas are wading through the swamp in a small canoe. Dense vegetation surrounds them – hanging vines, thorny bushes, and submerged logs. The rain has stopped, but the air remains heavy with moisture.",
+    "**CAPTION (Lyra):** My people… we were hunted. Erased from the record. But we remember.",
+    "**PANEL 2**",
+    "**Setting:** Close-up on Lyra’s hand – she displays a small, intricately carved stone pendant depicting a stylized sun – a Sunstone.",
+    "**LYRA:** This is all I have left of our history. And it points to something hidden deep within the Alley.",
+    "**PANEL 3**",
+    "**Setting:** Silas examines the pendant with a critical eye, his expression unreadable. He pulls out a magnifying glass and scrutinizes it closely. (FB Sec 2.1 – Observation)",
+    "**SILAS (Skeptical):** Tribal trinkets. They’ve been selling these to tourists for decades.",
+    "**PANEL 4**",
+    "**Setting:** A brief shot of a distant, crumbling stone structure partially submerged in the water – evidence of an ancient settlement. It's almost completely hidden by vegetation and the murky swamp.",
+    "**CAPTION (Lyra):** Don’t dismiss it so easily. This isn’t just a trinket. It’s a key.",
+    "---",
+    "**PAGE 3**",
+    "**PANEL 1**",
+    "**Setting:** INT. ANCIENT TEMPLE - DAY (FB Sec 5.2.2 – Shadowed Interior)",
+    "**Visuals:** The interior of the submerged temple is eerily beautiful and unsettling. Bioluminescent fungi illuminate intricate carvings depicting bizarre reptilian deities and rituals. Water drips from the ceiling, creating an echoing atmosphere. Silas and Lyra are navigating through flooded chambers.",
+    "**CAPTION (Silas, Internal):** This place... it feels wrong. Like a wound in the earth.",
+    "**PANEL 2**",
+    "**Setting:** They discover a large chamber containing a stone altar covered in strange symbols. A complex mechanism – gears and levers partially submerged in water – is built into the altar’s base. (FB GDD - Tech Detail)",
+    "**LYRA:** This is it. The Heart of the Sunstone Tribe.",
+    "**PANEL 3**",
+    "**Setting:** Silas cautiously examines the mechanism, noticing a small inscription on one of the levers – a stylized depiction of a horned serpent.",
+    "**SILAS (Muttering):** Serpent… the Horned God. A legend whispered amongst the old trackers.",
+    "**PANEL 4**",
+    "**Setting:** Suddenly, the ground begins to tremble. Water levels rise rapidly. A low RUMBLING sound fills the chamber.",
+    "**SFX (Sound Effect):** GRRRRROOOOOOOMMM...",
+    "---",
+    "**PAGE 4**",
+    "**PANEL 1**",
+    "**Setting:** EXT. BLACKWATER RIDGE - NIGHT (FB Sec 3.3, 3.6)",
+    "**Visuals:** A torrential downpour. The swamp is raging with floodwaters. Silas and Lyra are desperately trying to escape the temple as it collapses around them.",
+    "**CAPTION (Lyra):** They didn’t want us to find this.",
+    "**PANEL 2**",
+    "**Setting:** A group of heavily armed GUILD ENFORCERS (FB Sec 5.2.1 – Uniformed, menacing) emerge from the floodwaters, led by Inquisitor HESH (40s, fanatical, imposing). His armor is even more polished and intimidating than before, now shimmering with a faint, electric blue glow.",
+    "**INQUISITOR HESH:** The relic has been disturbed. You will be silenced.",
+    "**PANEL 3**",
+    "**Setting:** Silas pulls Lyra behind a fallen pillar, using his hunting knife to fend off an approaching Enforcer. (FB Sec 2.1 – Combat)",
+    "**SILAS (Grunting):** Get to the canoe! I’ll hold them off.",
+    "**PANEL 4**",
+    "**Setting:** Close-up on Silas’s face as he fights, his eyes filled with a grim determination and a hint of regret. The rain washes away blood from his cheek.",
+    "**CAPTION (Silas, Internal):** Twenty years ago, I failed to save her. This time… I won't fail again.",
+    "---",
+    "**PAGE 5**",
+    "**PANEL 1**",
+    "**Setting:** EXT. BLACKWATER RIDGE - NIGHT (FB Sec 3.4, 3.7)",
+    "**Visuals:** Silas, wounded and exhausted, manages to drag Lyra to the canoe just as the last of the Enforcers arrive. The floodwaters are rising rapidly, threatening to engulf them.",
+    "**PANEL 2**",
+    "**Setting:** As they push off from the shore, a massive creature – an ancient, colossal Swamp Tyrant (FB GDD - Bestiary) rises from the depths, drawn by the disturbance. Its eyes glow with malevolent intelligence.",
+    "**LYRA (Fearful):** What is that thing?",
+    "**PANEL 3**",
+    "**Setting:** Silas stares at the Tyrant, recognizing something familiar in its gaze – a reflection of his own past failure.",
+    "**SILAS (Voiceover):** The Horned God isn't just a legend… it’s a guardian. And it doesn't take kindly to those who disturb its slumber.",
+    "**PANEL 4**",
+    "**Setting:** Silas pushes the canoe forward, expertly navigating through the turbulent waters, narrowly avoiding the Tyrant’s snapping jaws.",
+    "**CAPTION (Silas, Internal):** Some secrets… are best left undisturbed. But some truths... demand to be unearthed.",
+    "---",
+    "**PAGE 6**",
+    "**PANEL 1**",
+    "**Setting:** EXT. BLACKWATER RIDGE - DAWN (FB Sec 3.5)",
+    "**Visuals:** The floodwaters have begun to recede, revealing a devastated landscape. Silas and Lyra are huddled on the shore, watching as Inquisitor Hesh and his remaining Enforcers patrol the area, searching for survivors.",
+    "**PANEL 2**",
+    "**Setting:** Close-up on Lyra's hand – she clutches the Sunstone pendant tightly. A faint golden glow emanates from it. (FB THEME_Legacy – Cycle of Truth)",
+    "**PANEL 3**",
+    "**Setting:** Silas turns to Lyra, a flicker of hope in his eyes.",
+    "**SILAS:** The truth… it's out there. And now, you carry the key.",
+    "**PANEL 4 (Final Panel)**",
+    "**Setting:** A wide shot looking down into the flooded temple chamber – the altar is completely submerged. As the last rays of sunlight penetrate the water, a single, perfectly preserved horn from the Sunstone Skull rises to the surface, gleaming with an ethereal light.",
+    "**FINAL CAPTION:** **The echo of Alligator’s Alley will resonate through generations... and the Horned God watches.**"
+  ],
+  "panel_count": 24,
+  "panels": [
+    {
+      "page": 1,
+      "panel": 1,
+      "header": "**PANEL 1 (Full Page Splash)**",
+      "lines": [
+        "**Setting:** EXT. BLACKWATER RIDGE - NIGHT (FB Sec 3.1, 3.4)",
+        "**Visuals:** A panoramic view of the Alligator Alley swamp at night. Giant Cypress trees draped in Spanish moss loom over a murky black water surface reflecting the faint glow of distant lights. The air is thick with humidity and the drone of unseen insects. Rain begins to fall, creating an unsettling atmosphere. In the foreground, partially submerged and decaying, lies the skeletal remains of a large, unknown creature – something reptilian but larger than any gator or alligator lizard known to exist.",
+        "**CAPTION (Narrative):** They call it Alligator Alley. A place where secrets drown in the mire. And some secrets… are better left buried.",
+        "**CAPTION (Narrative):** Silas Blackwood doesn’t believe in ghosts. He believes in bad debts."
+      ]
+    },
+    {
+      "page": 1,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** INT. SILAS BLACKWOOD'S SHACK - NIGHT",
+        "**Visuals:** The interior of a dilapidated shack – sparsely furnished, cluttered with maps, hunting tools, and faded photographs. Silas Blackwood (50s, grizzled, weary, dressed in patched-up hunting gear) sits at a table nursing a glass of amber liquid, staring into the flames of a small fire. Rain lashes against the windows.",
+        "**SILAS (Voiceover, gravelly):** Twenty years. Twenty years since I failed to find her. Twenty years of this… quiet."
+      ]
+    },
+    {
+      "page": 1,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Close-up on one of the faded photographs – a young woman with striking features and piercing blue eyes. She’s wearing tribal markings.",
+        "**CAPTION (Silas, Internal):** Elara. The last whisper of the Sunstone Tribe. And now… she's back."
+      ]
+    },
+    {
+      "page": 1,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** A sudden, violent CRACK of lightning illuminates Silas’s face as a young woman – LYRA (20s, determined, carrying herself with an unsettling grace) bursts through the door, drenched and breathless.",
+        "**LYRA:** You’re Silas Blackwood? The tracker?",
+        "---"
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** EXT. BLACKWATER RIDGE - DAY (FB Sec 3.2, 3.5)",
+        "**Visuals:** Lyra and Silas are wading through the swamp in a small canoe. Dense vegetation surrounds them – hanging vines, thorny bushes, and submerged logs. The rain has stopped, but the air remains heavy with moisture.",
+        "**CAPTION (Lyra):** My people… we were hunted. Erased from the record. But we remember."
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Close-up on Lyra’s hand – she displays a small, intricately carved stone pendant depicting a stylized sun – a Sunstone.",
+        "**LYRA:** This is all I have left of our history. And it points to something hidden deep within the Alley."
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Silas examines the pendant with a critical eye, his expression unreadable. He pulls out a magnifying glass and scrutinizes it closely. (FB Sec 2.1 – Observation)",
+        "**SILAS (Skeptical):** Tribal trinkets. They’ve been selling these to tourists for decades."
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** A brief shot of a distant, crumbling stone structure partially submerged in the water – evidence of an ancient settlement. It's almost completely hidden by vegetation and the murky swamp.",
+        "**CAPTION (Lyra):** Don’t dismiss it so easily. This isn’t just a trinket. It’s a key.",
+        "---"
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** INT. ANCIENT TEMPLE - DAY (FB Sec 5.2.2 – Shadowed Interior)",
+        "**Visuals:** The interior of the submerged temple is eerily beautiful and unsettling. Bioluminescent fungi illuminate intricate carvings depicting bizarre reptilian deities and rituals. Water drips from the ceiling, creating an echoing atmosphere. Silas and Lyra are navigating through flooded chambers.",
+        "**CAPTION (Silas, Internal):** This place... it feels wrong. Like a wound in the earth."
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** They discover a large chamber containing a stone altar covered in strange symbols. A complex mechanism – gears and levers partially submerged in water – is built into the altar’s base. (FB GDD - Tech Detail)",
+        "**LYRA:** This is it. The Heart of the Sunstone Tribe."
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Silas cautiously examines the mechanism, noticing a small inscription on one of the levers – a stylized depiction of a horned serpent.",
+        "**SILAS (Muttering):** Serpent… the Horned God. A legend whispered amongst the old trackers."
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** Suddenly, the ground begins to tremble. Water levels rise rapidly. A low RUMBLING sound fills the chamber.",
+        "**SFX (Sound Effect):** GRRRRROOOOOOOMMM...",
+        "---"
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** EXT. BLACKWATER RIDGE - NIGHT (FB Sec 3.3, 3.6)",
+        "**Visuals:** A torrential downpour. The swamp is raging with floodwaters. Silas and Lyra are desperately trying to escape the temple as it collapses around them.",
+        "**CAPTION (Lyra):** They didn’t want us to find this."
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** A group of heavily armed GUILD ENFORCERS (FB Sec 5.2.1 – Uniformed, menacing) emerge from the floodwaters, led by Inquisitor HESH (40s, fanatical, imposing). His armor is even more polished and intimidating than before, now shimmering with a faint, electric blue glow.",
+        "**INQUISITOR HESH:** The relic has been disturbed. You will be silenced."
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Silas pulls Lyra behind a fallen pillar, using his hunting knife to fend off an approaching Enforcer. (FB Sec 2.1 – Combat)",
+        "**SILAS (Grunting):** Get to the canoe! I’ll hold them off."
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** Close-up on Silas’s face as he fights, his eyes filled with a grim determination and a hint of regret. The rain washes away blood from his cheek.",
+        "**CAPTION (Silas, Internal):** Twenty years ago, I failed to save her. This time… I won't fail again.",
+        "---"
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** EXT. BLACKWATER RIDGE - NIGHT (FB Sec 3.4, 3.7)",
+        "**Visuals:** Silas, wounded and exhausted, manages to drag Lyra to the canoe just as the last of the Enforcers arrive. The floodwaters are rising rapidly, threatening to engulf them."
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** As they push off from the shore, a massive creature – an ancient, colossal Swamp Tyrant (FB GDD - Bestiary) rises from the depths, drawn by the disturbance. Its eyes glow with malevolent intelligence.",
+        "**LYRA (Fearful):** What is that thing?"
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Silas stares at the Tyrant, recognizing something familiar in its gaze – a reflection of his own past failure.",
+        "**SILAS (Voiceover):** The Horned God isn't just a legend… it’s a guardian. And it doesn't take kindly to those who disturb its slumber."
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** Silas pushes the canoe forward, expertly navigating through the turbulent waters, narrowly avoiding the Tyrant’s snapping jaws.",
+        "**CAPTION (Silas, Internal):** Some secrets… are best left undisturbed. But some truths... demand to be unearthed.",
+        "---"
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** EXT. BLACKWATER RIDGE - DAWN (FB Sec 3.5)",
+        "**Visuals:** The floodwaters have begun to recede, revealing a devastated landscape. Silas and Lyra are huddled on the shore, watching as Inquisitor Hesh and his remaining Enforcers patrol the area, searching for survivors."
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Close-up on Lyra's hand – she clutches the Sunstone pendant tightly. A faint golden glow emanates from it. (FB THEME_Legacy – Cycle of Truth)"
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Silas turns to Lyra, a flicker of hope in his eyes.",
+        "**SILAS:** The truth… it's out there. And now, you carry the key."
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 4,
+      "header": "**PANEL 4 (Final Panel)**",
+      "lines": [
+        "**Setting:** A wide shot looking down into the flooded temple chamber – the altar is completely submerged. As the last rays of sunlight penetrate the water, a single, perfectly preserved horn from the Sunstone Skull rises to the surface, gleaming with an ethereal light.",
+        "**FINAL CAPTION:** **The echo of Alligator’s Alley will resonate through generations... and the Horned God watches.**"
+      ]
+    }
+  ],
+  "critique": {
+    "source_value_score": 0.78,
+    "summary": "The generated panels effectively capture the dark and atmospheric tone of the source material, establishing Silas’s haunted past and Lyra’s desperate quest for truth within Alligator Alley. The visuals are suitably evocative, utilizing strong composition and lighting to create a sense of dread and mystery. However, some pacing feels rushed, particularly in the final pages, and the inclusion of the Swamp Tyrant felt somewhat abrupt and potentially unnecessary given the established narrative focus on human conflict.",
+    "strengths": [
+      "Strong visual storytelling – effectively utilizes panel layout and composition to convey atmosphere and action.",
+      "Faithful adaptation of key plot points and character motivations from the source material.",
+      "Evocative descriptions and captions that establish a dark and mysterious tone.",
+      "Good use of visual details (e.g., Sunstone pendant, temple carvings) to hint at deeper lore."
+    ],
+    "suggestions": [
+      "Expand on Silas’s internal monologue – delve deeper into his regret and the weight of his past failure.",
+      "Slow down the pacing in the final pages; provide more breathing room for the confrontation with the Enforcers and the reveal of the Sunstone Skull.",
+      "Consider streamlining the Swamp Tyrant encounter – its introduction felt somewhat jarring and could be integrated more organically into the narrative.",
+      "Refine the Inquisitor Hesh character – his motivations and backstory could benefit from further development to elevate the conflict."
+    ],
+    "panel_notes": [
+      "Panel 1 (Splash) - Excellent use of panoramic view to establish the setting. The creature remains slightly ambiguous, allowing for interpretation.",
+      "Panel 4 (Page 2) – Close-up on Silas’s face is effective in conveying his skepticism. The inscription detail adds a layer of intrigue.",
+      "Panel 3 (Page 4) – The tremor and rising water create a palpable sense of urgency. Consider emphasizing the scale of the destruction.",
+      "Panel 2 (Page 6) – The final panel’s composition is strong, but the reveal of the horn feels slightly abrupt. A wider shot showing the entire chamber would provide greater impact."
+    ]
+  },
+  "qwen_encoding": {
+    "encoded": true,
+    "tensor_shape": [
+      1,
+      2067,
+      1024
+    ],
+    "dtype": "torch.float32"
+  }
+}

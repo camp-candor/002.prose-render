@@ -1,0 +1,30 @@
+{
+  "index": "034",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-10T12:58:25Z",
+  "source_image": "2026-12-10 07_32_22-Window.png",
+  "visual_prose": {
+    "title": "Untitled Scene",
+    "prose": "```json\n{\n  \"title\": \"Fridge Goblin\",\n  \"prose\": \"A squat, green-skinned goblin stares directly at the viewer. Its skin is mottled with darker patches and streaks of lighter green. Large, pointed ears sprout from its head, angled upwards. A prominent, hooked nose dominates its face, flanked by a wide, yellowed mustache and a thin, upturned mouth revealing sharp teeth. Its eyes are small, dark, and intensely focused. The goblin’s right hand grips the handle of an open refrigerator, while its left hand gestures emphatically with two fingers pointed outwards. The interior of the fridge is illuminated, showing shelves lined with various food items – a carton of milk, some orange juice, and what appears to be a partially eaten sandwich. A wooden wall with dark brown trim forms the background.”,\n  \"scene\": {\n    \"setting\": \"Interior of a kitchen, specifically near a refrigerator.\",\n    \"time_of_day\": \"Evening\",\n    \"weather_atmosphere\": \"Indoors; no specific weather is apparent.\"\n  },\n  \"subjects\": [\n    {\n      \"name\": \"Goblin\",\n      \"appearance\": \"Green-skinned, squat, with large pointed ears, a hooked nose, and sharp teeth.\",\n      \"wardrobe\": \"None – it’s just skin.\",\n      \"action\": \"Gesturing with its hands towards the open refrigerator.\"\n    }\n  ],\n  \"visual_direction\": {\n    \"composition\": \"Centered; the goblin is positioned slightly to the left of the frame, with the refrigerator dominating the right side.\",\n    \"camera\": \"Eye-level; a medium shot focusing on the goblin’s face and hands.\",\n    \"lighting\": \"Warm, focused light emanating from within the refrigerator, highlighting its interior. The goblin itself is lit from above and slightly in front.\",\n    \"color_palette\": [\n      \"Green\",\n      \"Brown\",\n      \"Yellow\",\n      \"Orange\",\n      \"White\"\n    ],\n    \"textures_materials\": [\n      \"Skin (rough)\",\n      \"Wood (grainy)\",\n      \"Metal (refrigerator door and shelves)\",\n      \"Plastic (food containers)\"\n    ]\n  },\n  \"conditioning_prompt\": {\n    \"positive\": \"Detailed, expressive, humorous, slightly grotesque.\",\n    \"negative\": \"Blurry, dull, flat, realistic.\"\n  }\n}\n```",
+    "scene": {
+      "setting": "",
+      "time_of_day": "",
+      "weather_atmosphere": ""
+    },
+    "subjects": [],
+    "visual_direction": {
+      "composition": "",
+      "camera": "",
+      "lighting": "",
+      "color_palette": [],
+      "textures_materials": []
+    },
+    "conditioning_prompt": {
+      "positive": "```json\n{\n  \"title\": \"Fridge Goblin\",\n  \"prose\": \"A squat, green-skinned goblin stares directly at the viewer. Its skin is mottled with darker patches and streaks of lighter green. Large, pointed ears sprout from its head, angled upwards. A prominent, hooked nose dominates its face, flanked by a wide, yellowed mustache and a thin, upturned mouth revealing sharp teeth. Its eyes are small, dark, and intensely focused. The goblin’s right hand grips the handle of an open refrigerator, while its left hand gestures emphatically with two fingers pointed outwards. The interior of the fridge is illuminated, showing shelves lined with various food items – a carton of milk, some orange juice, and what appears to be a partially eaten sandwich. A wooden wall with dark brown trim forms the background.”,\n  \"scene\": {\n    \"setting\": \"Interior of a kitchen, specifically near a refrigerator.\",\n    \"time_of_day\": \"Evening\",\n    \"weather_atmosphere\": \"Indoors; no specific weather is apparent.\"\n  },\n  \"subjects\": [\n    {\n      \"name\": \"Goblin\",\n      \"appearance\": \"Green-skinned, squat, with large pointed ears, a hooked nose, and sharp teeth.\",\n      \"wardrobe\": \"None – it’s just skin.\",\n      \"action\": \"Gesturing with its hands towards the open refrigerator.\"\n    }\n  ],\n  \"visual_direction\": {\n    \"composition\": \"Centered; the goblin is positioned slightly to the left of the frame, with the refrigerator dominating the right side.\",\n    \"camera\": \"Eye-level; a medium shot focusing on the goblin’s face and hands.\",\n    \"lighting\": \"Warm, focused light emanating from within the refrigerator, highlighting its interior. The goblin itself is lit from above and slightly in front.\",\n    \"color_palette\": [\n      \"Green\",\n      \"Brown\",\n      \"Yellow\",\n      \"Orange\",\n      \"White\"\n    ],\n    \"textures_materials\": [\n      \"Skin (rough)\",\n      \"Wood (grainy)\",\n      \"Metal (refrigerator door and shelves)\",\n      \"Plastic (food containers)\"\n    ]\n  },\n  \"conditioning_prompt\": {\n    \"positive\": \"Detailed, expressive, humorous, slightly grotesque.\",\n    \"negative\": \"Blurry, dull, flat, realistic.\"\n  }\n}\n```",
+      "negative": ""
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

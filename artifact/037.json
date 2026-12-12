@@ -1,0 +1,362 @@
+{
+  "index": "037",
+  "schema": "chapter-prose/v1",
+  "genre": "Pulp Thriller",
+  "created_at": "2026-12-10T15:05:12Z",
+  "title": "Untitled Chapter",
+  "word_count": 1150,
+  "target_word_range": [
+    800,
+    3300
+  ],
+  "within_target_range": true,
+  "line_count": 93,
+  "source_files": [
+    "031.json",
+    "032.json",
+    "033.json",
+    "034.json",
+    "035.json",
+    "036.json"
+  ],
+  "prose_lines": [
+    "---",
+    "**THE GOBLIN'S REVENGE - Issue #1**",
+    "**THEME:** Culinary Chaos and Supernatural Hunger",
+    "**LOGLINE:** A hungry goblin terrorizes a kitchen, transforms into a demon of snacks, and eventually erupts in a bedtime volcanic rage.",
+    "---",
+    "**PAGE 1 (Splash Page)**",
+    "**PANEL 1 (Full Page Splash)**",
+    "**Setting:** Interior - Kitchen, Evening",
+    "**Visuals:** A green-skinned goblin stands with one arm outstretched, pointing directly at an open refrigerator. His face is contorted in a wide, manic grin revealing sharp teeth and prominent wrinkles around his eyes and nose. He possesses large, pointed ears that curve upwards. A small, brown mustache sits above his mouth. The refrigerator door is slightly ajar, exposing a glimpse of white shelves filled with various food items. Above the fridge hangs a dark wooden cabinet with pale beige doors and handles. The countertop in front of the goblin is speckled with light brown stains. To the left, a portion of a tiled backsplash is visible, bearing traces of what appears to be spilled liquid. A black background dominates the scene.",
+    "**CAPTION (Narrative):** He pointed at the fridge like a prophet pointing to the promised land. But he wasn't looking for salvation. He was looking for snacks.",
+    "---",
+    "**PAGE 2**",
+    "**PANEL 1**",
+    "**Setting:** Abstract Studio Backdrop, Daylight",
+    "**Visuals:** A malevolent demon, rendered in a stylized, almost pixelated fashion, dominates the frame. His skin is a mottled green, textured with wrinkles and prominent veins. He possesses large, pointed ears that jut outward. A wide, toothy grin reveals yellowed teeth. A thick, dark mustache stretches across his upper lip. His eyes are narrow, squinting, and a deep brown color.",
+    "**CAPTION (Narrative):** The hunger shifted. It became something more... calculated.",
+    "**PANEL 2**",
+    "**Setting:** Abstract Studio Backdrop, Daylight",
+    "**Visuals:** Close-up on the demon's right hand. He holds up a bright orange bag of Doritos, the logo clearly visible. His fingers are slightly curled around the bag.",
+    "**CAPTION (Narrative):** A tribute to the gods of processed corn.",
+    "**PANEL 3**",
+    "**Setting:** Abstract Studio Backdrop, Daylight",
+    "**Visuals:** The demon's face in a tight shot, his squinting eyes locked onto the camera lens. The orange glow from the bag reflects in his pupils.",
+    "**CAPTION (Narrative):** He didn't want to share.",
+    "**PANEL 4**",
+    "**Setting:** Abstract Studio Backdrop, Daylight",
+    "**Visuals:** Wide shot showing the demon standing centered against a solid, vibrant green background. A black outline frames the entire image. He holds the bag high like a trophy.",
+    "**CAPTION (Narrative):** The feast had begun.",
+    "---",
+    "**PAGE 3**",
+    "**PANEL 1**",
+    "**Setting:** Bathroom, Daylight",
+    "**Visuals:** A close-up shot focuses on a white ceramic toilet seat. The seat is slightly raised, revealing the circular interior of the toilet bowl below. A small amount of clear liquid gathers in the center of the bowl.",
+    "**CAPTION (Narrative):** Silence. Then a drip.",
+    "**PANEL 2**",
+    "**Setting:** Bathroom, Daylight",
+    "**Visuals:** The view shifts to show the white toilet tank and a silver-colored lever. The porcelain surface is smooth, reflecting soft light.",
+    "**CAPTION (Narrative):** The plumbing in this house had always been temperamental.",
+    "**PANEL 3**",
+    "**Setting:** Bathroom, Daylight",
+    "**Visuals:** A wide shot of the bathroom. White tiled walls in a grid pattern. The toilet sits alone in the center of the frame. No one is present.",
+    "**CAPTION (Narrative):** But tonight, it felt like an invitation.",
+    "---",
+    "**PAGE 4**",
+    "**PANEL 1**",
+    "**Setting:** Kitchen, Evening",
+    "**Visuals:** A squat, green-skinned goblin stares directly at the viewer. Its skin is mottled with darker patches and streaks of lighter green. Large, pointed ears sprout from its head, angled upwards. A prominent, hooked nose dominates its face, flanked by a wide, yellowed mustache and a thin, upturned mouth revealing sharp teeth.",
+    "**CAPTION (Narrative):** He returned to the scene of the crime.",
+    "**PANEL 2**",
+    "**Setting:** Kitchen, Evening",
+    "**Visuals:** The goblin's right hand grips the handle of an open refrigerator. Its left hand gestures emphatically with two fingers pointed outwards toward the viewer. The interior of the fridge is illuminated, showing shelves lined with various food items—a carton of milk, orange juice, and a partially eaten sandwich.",
+    "**CAPTION (Narrative):** \"You're not getting any!\" he shrieked at the empty room.",
+    "**PANEL 3**",
+    "**Setting:** Kitchen, Evening",
+    "**Visuals:** Close-up on the goblin's face. His eyes are small, dark, and intensely focused. The light from the refrigerator casts long shadows across his features.",
+    "**CAPTION (Narrative):** He guarded the leftovers like a dragon guards gold.",
+    "**PANEL 4**",
+    "**Setting:** Kitchen, Evening",
+    "**Visuals:** Medium shot showing the goblin leaning against the open fridge, the wooden wall with dark brown trim visible behind him. He looks smug and territorial.",
+    "**CAPTION (Narrative):** The feast was over. Now came the fallout.",
+    "**SFX:** *SQUELCH*",
+    "**SFX:** *GULP*",
+    "---",
+    "**PAGE 5**",
+    "**PANEL 1**",
+    "**Setting:** Dining Room, Evening",
+    "**Visuals:** A large, green orc dominates the center of a long dining table. He has mottled skin, prominent pointed ears, and a wide, toothy grin. His hands are raised in a thumbs-up gesture. Around him sit several humans: a young woman with blonde hair wearing a red Santa hat and a cream-colored sweater; an older man in a dark suit and spectacles; a younger man with black hair in a grey sweater; a woman with brown hair in a fair isle Christmas sweater.",
+    "**CAPTION (Narrative):** The aftermath was a different kind of chaos.",
+    "**PANEL 2**",
+    "**Setting:** Dining Room, Evening",
+    "**Visuals:** Close-up on the roasted turkey sitting prominently on the table, surrounded by gravy and stuffing. Empty beer glasses are scattered about. A wreath of green foliage hangs on the wall behind the table.",
+    "**CAPTION (Narrative):** The feast had been a success. Too successful.",
+    "**PANEL 3**",
+    "**Setting:** Dining Room, Evening",
+    "**Visuals:** Medium shot showing the guests laughing and eating. A decorated Christmas tree stands to the left, adorned with gold ornaments. String lights illuminate the scene. Crackers wrapped in brown paper sit next to each plate. The tablecloth is a dark red.",
+    "**CAPTION (Narrative):** Everyone was smiling. No one noticed the guest of honor's appetite.",
+    "**PANEL 4**",
+    "**Setting:** Dining Room, Evening",
+    "**Visualed:** Low angle shot looking up at the orc as he leans back in his chair, belly full, a look of absolute satisfaction on his face. The other guests are blurred in the background.",
+    "**CAPTION (Narrative):** He had eaten enough for ten men. And he wasn't done.",
+    "---",
+    "**PAGE 6**",
+    "**PANEL 1**",
+    "**Setting:** Bedroom, Night",
+    "**Visuals:** A green-skinned goblin with pointed ears and a wrinkled face is sprawled across a blue bedsheet. A small, active volcano erupts from his open mouth, sending flames and ash upwards. His eyes are wide and angry. He wears a simple white pillowcase.",
+    "**CAPTION (Narrative):** The feast had settled poorly.",
+    "**PANEL 2**",
+    "**Setting:** Bedroom, Night",
+    "**Visuals:** Close-up on the goblin's face as he grimaces. Smoke drifts from his nostrils. The bedsheet is rumpled and slightly stained.",
+    "**CAPTION (Narrative):** His stomach churned with a fire of its own.",
+    "**PANEL 3**",
+    "**Setting:** Bedroom, Night",
+    "**Visuals:** A wider shot showing the goblin on the bed, the patterned wall in shades of blue and grey featuring a repeating floral design behind him. Outside"
+  ],
+  "panel_count": 19,
+  "panels": [
+    {
+      "page": 1,
+      "panel": 1,
+      "header": "**PANEL 1 (Full Page Splash)**",
+      "lines": [
+        "**Setting:** Interior - Kitchen, Evening",
+        "**Visuals:** A green-skinned goblin stands with one arm outstretched, pointing directly at an open refrigerator. His face is contorted in a wide, manic grin revealing sharp teeth and prominent wrinkles around his eyes and nose. He possesses large, pointed ears that curve upwards. A small, brown mustache sits above his mouth. The refrigerator door is slightly ajar, exposing a glimpse of white shelves filled with various food items. Above the fridge hangs a dark wooden cabinet with pale beige doors and handles. The countertop in front of the goblin is speckled with light brown stains. To the left, a portion of a tiled backsplash is visible, bearing traces of what appears to be spilled liquid. A black background dominates the scene.",
+        "**CAPTION (Narrative):** He pointed at the fridge like a prophet pointing to the promised land. But he wasn't looking for salvation. He was looking for snacks.",
+        "---"
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Abstract Studio Backdrop, Daylight",
+        "**Visuals:** A malevolent demon, rendered in a stylized, almost pixelated fashion, dominates the frame. His skin is a mottled green, textured with wrinkles and prominent veins. He possesses large, pointed ears that jut outward. A wide, toothy grin reveals yellowed teeth. A thick, dark mustache stretches across his upper lip. His eyes are narrow, squinting, and a deep brown color.",
+        "**CAPTION (Narrative):** The hunger shifted. It became something more... calculated."
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Abstract Studio Backdrop, Daylight",
+        "**Visuals:** Close-up on the demon's right hand. He holds up a bright orange bag of Doritos, the logo clearly visible. His fingers are slightly curled around the bag.",
+        "**CAPTION (Narrative):** A tribute to the gods of processed corn."
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Abstract Studio Backdrop, Daylight",
+        "**Visuals:** The demon's face in a tight shot, his squinting eyes locked onto the camera lens. The orange glow from the bag reflects in his pupils.",
+        "**CAPTION (Narrative):** He didn't want to share."
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** Abstract Studio Backdrop, Daylight",
+        "**Visuals:** Wide shot showing the demon standing centered against a solid, vibrant green background. A black outline frames the entire image. He holds the bag high like a trophy.",
+        "**CAPTION (Narrative):** The feast had begun.",
+        "---"
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Bathroom, Daylight",
+        "**Visuals:** A close-up shot focuses on a white ceramic toilet seat. The seat is slightly raised, revealing the circular interior of the toilet bowl below. A small amount of clear liquid gathers in the center of the bowl.",
+        "**CAPTION (Narrative):** Silence. Then a drip."
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Bathroom, Daylight",
+        "**Visuals:** The view shifts to show the white toilet tank and a silver-colored lever. The porcelain surface is smooth, reflecting soft light.",
+        "**CAPTION (Narrative):** The plumbing in this house had always been temperamental."
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Bathroom, Daylight",
+        "**Visuals:** A wide shot of the bathroom. White tiled walls in a grid pattern. The toilet sits alone in the center of the frame. No one is present.",
+        "**CAPTION (Narrative):** But tonight, it felt like an invitation.",
+        "---"
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Kitchen, Evening",
+        "**Visuals:** A squat, green-skinned goblin stares directly at the viewer. Its skin is mottled with darker patches and streaks of lighter green. Large, pointed ears sprout from its head, angled upwards. A prominent, hooked nose dominates its face, flanked by a wide, yellowed mustache and a thin, upturned mouth revealing sharp teeth.",
+        "**CAPTION (Narrative):** He returned to the scene of the crime."
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Kitchen, Evening",
+        "**Visuals:** The goblin's right hand grips the handle of an open refrigerator. Its left hand gestures emphatically with two fingers pointed outwards toward the viewer. The interior of the fridge is illuminated, showing shelves lined with various food items—a carton of milk, orange juice, and a partially eaten sandwich.",
+        "**CAPTION (Narrative):** \"You're not getting any!\" he shrieked at the empty room."
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Kitchen, Evening",
+        "**Visuals:** Close-up on the goblin's face. His eyes are small, dark, and intensely focused. The light from the refrigerator casts long shadows across his features.",
+        "**CAPTION (Narrative):** He guarded the leftovers like a dragon guards gold."
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** Kitchen, Evening",
+        "**Visuals:** Medium shot showing the goblin leaning against the open fridge, the wooden wall with dark brown trim visible behind him. He looks smug and territorial.",
+        "**CAPTION (Narrative):** The feast was over. Now came the fallout.",
+        "**SFX:** *SQUELCH*",
+        "**SFX:** *GULP*",
+        "---"
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Dining Room, Evening",
+        "**Visuals:** A large, green orc dominates the center of a long dining table. He has mottled skin, prominent pointed ears, and a wide, toothy grin. His hands are raised in a thumbs-up gesture. Around him sit several humans: a young woman with blonde hair wearing a red Santa hat and a cream-colored sweater; an older man in a dark suit and spectacles; a younger man with black hair in a grey sweater; a woman with brown hair in a fair isle Christmas sweater.",
+        "**CAPTION (Narrative):** The aftermath was a different kind of chaos."
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Dining Room, Evening",
+        "**Visuals:** Close-up on the roasted turkey sitting prominently on the table, surrounded by gravy and stuffing. Empty beer glasses are scattered about. A wreath of green foliage hangs on the wall behind the table.",
+        "**CAPTION (Narrative):** The feast had been a success. Too successful."
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Dining Room, Evening",
+        "**Visuals:** Medium shot showing the guests laughing and eating. A decorated Christmas tree stands to the left, adorned with gold ornaments. String lights illuminate the scene. Crackers wrapped in brown paper sit next to each plate. The tablecloth is a dark red.",
+        "**CAPTION (Narrative):** Everyone was smiling. No one noticed the guest of honor's appetite."
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** Dining Room, Evening",
+        "**Visualed:** Low angle shot looking up at the orc as he leans back in his chair, belly full, a look of absolute satisfaction on his face. The other guests are blurred in the background.",
+        "**CAPTION (Narrative):** He had eaten enough for ten men. And he wasn't done.",
+        "---"
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Bedroom, Night",
+        "**Visuals:** A green-skinned goblin with pointed ears and a wrinkled face is sprawled across a blue bedsheet. A small, active volcano erupts from his open mouth, sending flames and ash upwards. His eyes are wide and angry. He wears a simple white pillowcase.",
+        "**CAPTION (Narrative):** The feast had settled poorly."
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Bedroom, Night",
+        "**Visuals:** Close-up on the goblin's face as he grimaces. Smoke drifts from his nostrils. The bedsheet is rumpled and slightly stained.",
+        "**CAPTION (Narrative):** His stomach churned with a fire of its own."
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Bedroom, Night",
+        "**Visuals:** A wider shot showing the goblin on the bed, the patterned wall in shades of blue and grey featuring a repeating floral design behind him. Outside"
+      ]
+    }
+  ],
+  "critique": {
+    "source_value_score": 0.6967,
+    "summary": "The comic accurately adapts all six source beats in chronological order, depicting a goblin's escalating hunger and eventual volcanic eruption as a result of a disastrous Christmas feast. The panels effectively convey the narrative progression from initial frustration to chaotic aftermath and finally, explosive rage.",
+    "strengths": [
+      "Faithful adherence to the source beat sequence.",
+      "Detailed visual descriptions aligning with the prose in each beat.",
+      "Effective use of panel composition and camera angles to enhance storytelling."
+    ],
+    "suggestions": [
+      "Consider adding more dynamic action sequences, particularly during the transition from goblin to demon.",
+      "Explore opportunities for visual metaphors to represent the goblin's internal turmoil (e.g., the volcano could symbolize his rage).",
+      "Refine panel layouts to maximize impact and create a more visually engaging flow."
+    ],
+    "panel_notes": [
+      "Panel 1: Excellent splash page establishing the initial scene effectively.",
+      "Panel 2: The pixelated demon is well-executed, but could benefit from slightly more detail in the Doritos bag.",
+      "Panel 3: The toilet seat shot feels somewhat out of place and could be integrated more seamlessly into the narrative.",
+      "Panel 4: The 'SQUELCH' and 'GULP' sound effects are a good touch, but could be used sparingly to avoid becoming distracting.",
+      "Panel 5: The group shot is well-composed, but the focus should be on the goblin’s reaction.",
+      "Panel 6: The final panel is visually striking, but could benefit from a slightly wider angle to capture the full scope of the eruption."
+    ],
+    "llm_critic_score": 0.85,
+    "deterministic_source_score": 0.6667,
+    "term_coverage": 0.6667,
+    "beat_recall": 0.6667,
+    "chronological_order_score": 0.6667,
+    "matched_source_beats": [
+      "BEAT 1 (031.json): A green-skinned goblin stands with one arm outstretched, pointing directly at an open refrigerator. His face is contorted in a wide, manic grin revealing sharp teeth and prominent wrinkles around h...",
+      "BEAT 2 (032.json): A malevolent demon, rendered in a stylized, almost pixelated fashion, dominates the frame. His skin is a mottled green, textured with wrinkles and prominent veins. He possesses large, pointed ears...",
+      "BEAT 3 (033.json): A close-up shot focuses on a white ceramic toilet seat. The seat is slightly raised, revealing the circular interior of the toilet bowl below. A small amount of clear liquid gathers in the center o...",
+      "BEAT 6 (036.json): A green-skinned goblin with pointed ears and a wrinkled face is sprawled across a blue bedsheet. A small, active volcano erupts from his open mouth, sending flames and ash upwards. His eyes are wid..."
+    ],
+    "missing_source_beats": [
+      "BEAT 4 (034.json): ```json",
+      "BEAT 5 (035.json): ```json"
+    ]
+  },
+  "qwen_encoding": {
+    "encoded": true,
+    "tensor_shape": [
+      1,
+      1757,
+      1024
+    ],
+    "dtype": "torch.float32"
+  }
+}

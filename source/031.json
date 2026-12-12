@@ -1,0 +1,47 @@
+{
+  "index": "031",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-10T12:58:25Z",
+  "source_image": "000.png",
+  "visual_prose": {
+    "title": "Frustrated Goblin",
+    "prose": "A green-skinned goblin stands with one arm outstretched, pointing directly at an open refrigerator. His face is contorted in a wide, manic grin revealing sharp teeth and prominent wrinkles around his eyes and nose. He possesses large, pointed ears that curve upwards. A small, brown mustache sits above his mouth. The refrigerator door is slightly ajar, exposing a glimpse of white shelves filled with various food items. Above the fridge hangs a dark wooden cabinet with pale beige doors and handles. The countertop in front of the goblin is speckled with light brown stains. To the left, a portion of a tiled backsplash is visible, bearing traces of what appears to be spilled liquid. A black background dominates the scene.",
+    "scene": {
+      "setting": "Interior - Kitchen",
+      "time_of_day": "Evening",
+      "weather_atmosphere": "Indoors; dark"
+    },
+    "subjects": [
+      {
+        "name": "Goblin",
+        "appearance": "Green skin, pointed ears, wrinkled face, prominent nose, sharp teeth, small mustache.",
+        "wardrobe": "None (bare-chested)",
+        "action": "Pointing with one arm, grinning widely."
+      }
+    ],
+    "visual_direction": {
+      "composition": "Centered; close-up on the goblin and fridge.",
+      "camera": "Slightly low angle, as if observing from eye level.",
+      "lighting": "Warm, focused light illuminates the goblin and the refrigerator, creating contrast with the darker background.",
+      "color_palette": [
+        "Green",
+        "Brown",
+        "White",
+        "Dark Gray"
+      ],
+      "textures_materials": [
+        "Skin (rough)",
+        "Wood (smooth)",
+        "Tile (textured)",
+        "Metal (fridge handle)"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Detailed, expressive, humorous",
+      "negative": "Blurry, indistinct, flat"
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

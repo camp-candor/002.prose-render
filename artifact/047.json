@@ -1,0 +1,48 @@
+{
+  "index": "047",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-12T02:03:25Z",
+  "source_image": "2026-12-11 20_59_56-Shots _ ShotDeck.png",
+  "visual_prose": {
+    "title": "Airport Terminal Interior",
+    "prose": "A vast, white interior space of an airport terminal dominates the image. Large, curved ceilings rise to a point, supported by numerous white, rectangular beams arranged in parallel rows. These beams form a lattice-like structure above a wide expanse of polished concrete floor. Several directional signs with yellow arrows and black text are mounted on the walls, indicating flight routes. A group of people, mostly adults, stands near a row of dark blue airplane seats. Some wear jackets, others casual clothing. In the foreground, to the right, is a circular pillar with several potted plants. The terminal extends into the distance, appearing long and linear. Light streams in from large windows high above, illuminating dust motes suspended in the air.",
+    "scene": {
+      "setting": "Airport Terminal",
+      "time_of_day": "Midday",
+      "weather_atmosphere": "Indoor, Bright"
+    },
+    "subjects": [
+      {
+        "name": "People",
+        "appearance": "Adults, various ages and hairstyles",
+        "wardrobe": "Jackets, t-shirts, jeans, casual clothing",
+        "action": "Standing, observing"
+      }
+    ],
+    "visual_direction": {
+      "composition": "Linear perspective, wide shot",
+      "camera": "Slightly elevated angle, centered subject",
+      "lighting": "Natural light, directional (from windows), soft shadows",
+      "color_palette": [
+        "White",
+        "Gray",
+        "Blue",
+        "Yellow"
+      ],
+      "textures_materials": [
+        "Concrete",
+        "Metal",
+        "Glass",
+        "Plastic",
+        "Fabric"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Minimalist, spacious, modern, clean",
+      "negative": "Cluttered, busy, dark"
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

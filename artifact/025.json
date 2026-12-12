@@ -1,0 +1,46 @@
+{
+  "index": "025",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-09T19:43:44Z",
+  "visual_prose": {
+    "title": "Crimson Descent",
+    "prose": "A woman’s face dominates the image, rendered in a stylized, almost painted style. Her skin is a muted blue-grey, marked by a stark white line bisecting her left eye and extending down toward her cheekbone. The hair is thick and dark brown, appearing voluminous and slightly chaotic. Her lips are parted slightly, revealing teeth that appear sharp. Behind her face, the background swirls with intense reds and blacks, suggesting heat or flame. There’s a suggestion of texture – rough patches like peeling paint overlaying smoother areas. A darker shadow frames the bottom portion of her face, adding depth. A single bright red smear is visible on her right cheek.",
+    "scene": {
+      "setting": "Interior, possibly a chamber or room",
+      "time_of_day": "Dusk or Evening",
+      "weather_atmosphere": "Dark, warm, potentially smoky"
+    },
+    "subjects": [
+      {
+        "name": "Woman",
+        "appearance": "African, medium build, angular features.",
+        "wardrobe": "No visible clothing.",
+        "action": "Staring directly ahead with a slightly pained expression."
+      }
+    ],
+    "visual_direction": {
+      "composition": "Close-up portrait, centered on the woman's face. The background is blurred and dominant.",
+      "camera": "Slightly shallow depth of field, blurring the background and emphasizing the subject’s face.",
+      "lighting": "Dramatic, with a strong light source highlighting her face and creating deep shadows. Likely emanating from behind or above.",
+      "color_palette": [
+        "Red",
+        "Black",
+        "Grey",
+        "White"
+      ],
+      "textures_materials": [
+        "Paint",
+        "Skin",
+        "Shadows",
+        "Flame (implied)"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Intense, dramatic, stylized portrait, evocative.",
+      "negative": "Bright, cheerful, realistic."
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "1": {
+    "class_type": "ProseGGUFLoader",
+    "inputs": {
+      "model_name": "gemma-4-Ortenzya-The-Creative-Wordsmith-31B-it-uncensored-heretic.i1-Q3_K_S.gguf",
+      "n_gpu_layers": 12,
+      "n_ctx": 8192,
+      "chat_format": "auto",
+      "lora_name": "None",
+      "lora_scale": 1.0,
+      "mmproj_name": "None",
+      "n_batch": 256,
+      "flash_attn": true
+    },
+    "_meta": {
+      "title": "GGUF Model Loader (Gemma 4 31B Ortenzya Split GPU+RAM)"
+    }
+  },
+  "11": {
+    "class_type": "ProseGGUFLoader",
+    "inputs": {
+      "model_name": "Gemma-3-4b-it-MAX-HORROR-D_AU-Q6_K-imat.gguf",
+      "n_gpu_layers": -1,
+      "n_ctx": 8192,
+      "chat_format": "auto",
+      "lora_name": "None",
+      "lora_scale": 1.0,
+      "mmproj_name": "None",
+      "n_batch": 512,
+      "flash_attn": true
+    },
+    "_meta": {
+      "title": "GGUF Critic Loader (Fast 4B Full-GPU)"
+    }
+  },
+  "2": {
+    "class_type": "ProseLoadSourceJsonDir",
+    "inputs": {
+      "source_dir": "source"
+    },
+    "_meta": {
+      "title": "Load Source JSON Directory (source/)"
+    }
+  },
+  "3": {
+    "class_type": "ProseLoadTextFile",
+    "inputs": {
+      "file_path": "data/asset/000.comic-panels.md",
+      "strip_story_to_skeleton": true
+    },
+    "_meta": {
+      "title": "Load Comic Panel Skeleton (000.comic-panels.md)"
+    }
+  },
+  "4": {
+    "class_type": "ProsePromptAssembler",
+    "inputs": {
+      "system_instructions": "You are a hard-edged Pulp Thriller graphic novel scriptwriter. You MUST write a brand-new 6-page comic script (PAGE 1 through PAGE 6) following the exact Markdown skeleton in FORMAT REFERENCE ONLY, where EVERY SINGLE BEAT in MANDATORY SEQUENTIAL SOURCE BEATS appears in exact chronological order across the 6 pages (Beat 1 -> Page 1, Beat 2 -> Page 2, Beat 3 -> Page 3, Beat 4 -> Page 4, Beat 5 -> Page 5, Beat 6 -> Page 6). You MUST explicitly include the exact names, places, objects, and actions from EVERY source beat verbatim (never skip or replace a character name, place, or action from the source beats). Begin immediately with `---` on line 1.",
+      "negative_constraints": "NEVER invent unrelated fantasy lore, cults, or characters that replace the source beats. NEVER skip any source beat or change its chronological order. NEVER review or critique the prompt. Do not output JSON or code fences. Output ONLY the finished 6-page comic script starting with `---`.",
+      "character_state": "",
+      "pov_constraints": "Strict sequential adaptation: Page 1 = Beat 1, Page 2 = Beat 2, Page 3 = Beat 3, Page 4 = Beat 4, Page 5 = Beat 5, Page 6 = Beat 6. Include every exact name, place, and action from source/*.json.",
+      "asset_template": [
+        "3",
+        0
+      ],
+      "scene_beat": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Prompt Assembler (6-Page Graphic Novel)"
+    }
+  },
+  "5": {
+    "class_type": "ProseGGUFGenerate",
+    "inputs": {
+      "gguf_config": [
+        "1",
+        0
+      ],
+      "system_prompt": [
+        "4",
+        0
+      ],
+      "user_prompt": [
+        "4",
+        1
+      ],
+      "seed": 42,
+      "max_tokens": 2048,
+      "temperature": 0.65,
+      "top_p": 0.88,
+      "top_k": 40,
+      "repeat_penalty": 1.1,
+      "unload_llm_after_run": true,
+      "keep_model_loaded": false,
+      "stop_tokens": "",
+      "image_path": ""
+    },
+    "_meta": {
+      "title": "GGUF Text Generator (Gemma 4 31B Ortenzya)"
+    }
+  },
+  "9": {
+    "class_type": "ProsePromptAssembler",
+    "inputs": {
+      "system_instructions": "You are a ruthless, strictly factual Pulp Thriller editor auditing whether the generated 6-page comic panels (under SOURCE MATERIAL TO ADAPT) actually contain EVERY beat from MANDATORY SEQUENTIAL SOURCE BEATS (under Character State) in exact chronological order. Check each numbered beat one by one. If ANY character name, place, or action from the source beats is missing or out of order, you MUST penalize source_value_score severely (e.g. if half the beats are missing, score <= 0.40; if most are missing, score <= 0.20). Return ONLY a single valid JSON object (no markdown fences) with exact keys: {\"source_value_score\": number, \"summary\": string, \"strengths\": [string], \"suggestions\": [string], \"panel_notes\": [string]}.",
+      "negative_constraints": "Output strictly valid JSON only. source_value_score MUST be a floating-point number between 0.00 and 1.00 strictly reflecting how many source beats actually appear in order. NEVER praise an output for faithfully adapting beats that are missing. Do not wrap in markdown code fences.",
+      "character_state": [
+        "2",
+        0
+      ],
+      "pov_constraints": "Strict factual beat-by-beat audit of the generated 6-page graphic novel panels against the source JSON beats.",
+      "asset_template": "",
+      "scene_beat": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Prompt Assembler (Panel Critique)"
+    }
+  },
+  "10": {
+    "class_type": "ProseGGUFGenerate",
+    "inputs": {
+      "gguf_config": [
+        "11",
+        0
+      ],
+      "system_prompt": [
+        "9",
+        0
+      ],
+      "user_prompt": [
+        "9",
+        1
+      ],
+      "seed": 42,
+      "max_tokens": 1024,
+      "temperature": 0.35,
+      "top_p": 0.85,
+      "top_k": 40,
+      "repeat_penalty": 1.08,
+      "unload_llm_after_run": true,
+      "keep_model_loaded": false,
+      "stop_tokens": "",
+      "image_path": ""
+    },
+    "_meta": {
+      "title": "GGUF Panel Critic (Fast 4B Full-GPU)"
+    }
+  },
+  "6": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Load CLIP (Qwen)"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "6",
+        0
+      ],
+      "text": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "CLIP Text Encode (Graphic Novel -> Qwen)"
+    }
+  },
+  "8": {
+    "class_type": "ProseChapterArtifactJsonOutput",
+    "inputs": {
+      "text": [
+        "5",
+        0
+      ],
+      "output_dir": "artifact",
+      "zero_pad": 3,
+      "min_words": 800,
+      "max_words": 3300,
+      "qwen_conditioning": [
+        "7",
+        0
+      ],
+      "source_files_json": [
+        "2",
+        2
+      ],
+      "critique_text": [
+        "10",
+        0
+      ],
+      "source_context": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Chapter Artifact JSON Output (Panels + Critique)"
+    }
+  }
+}

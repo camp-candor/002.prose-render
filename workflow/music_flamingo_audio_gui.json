@@ -1,0 +1,247 @@
+{
+  "id": "a3c7e914-5b28-4d60-8f12-7e4b9c2a6d51",
+  "revision": 0,
+  "last_node_id": 5,
+  "last_link_id": 6,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "ProseGGUFLoader",
+      "pos": [60, 60],
+      "size": [380, 260],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "gguf_config",
+          "type": "PROSE_GGUF_CONFIG",
+          "links": [1],
+          "slot_index": 0
+        }
+      ],
+      "title": "GGUF Model Loader (Music Flamingo Q4_K_M + mmproj)",
+      "properties": {
+        "Node name for S&R": "ProseGGUFLoader"
+      },
+      "widgets_values": [
+        "music-flamingo-hf.Q4_K_M.gguf",
+        -1,
+        2560,
+        "auto",
+        "None",
+        1.0,
+        "music-flamingo-hf.mmproj-f16.gguf",
+        512,
+        true
+      ]
+    },
+    {
+      "id": 2,
+      "type": "ProseLoadSoundDir",
+      "pos": [60, 360],
+      "size": [380, 110],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "audio_path",
+          "type": "STRING",
+          "links": [4],
+          "slot_index": 0
+        },
+        {
+          "name": "filename",
+          "type": "STRING",
+          "links": [6],
+          "slot_index": 1
+        }
+      ],
+      "title": "Load Sound MP4 Directory (sound/)",
+      "properties": {
+        "Node name for S&R": "ProseLoadSoundDir"
+      },
+      "widgets_values": [
+        "sound"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "ProsePromptAssembler",
+      "pos": [60, 510],
+      "size": [380, 420],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "links": [2],
+          "slot_index": 0
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "links": [3],
+          "slot_index": 1
+        }
+      ],
+      "title": "Prompt Assembler (Two-Section Audio Analysis)",
+      "properties": {
+        "Node name for S&R": "ProsePromptAssembler"
+      },
+      "widgets_values": [
+        "You are an expert musicologist, mixing engineer, and audio critic analyzing a soundtrack or audio track. You MUST answer using these exact two sections and exact labeled lines (one per line, no skipping any field):\n\n(1) Acoustic & Production Grounding\nTempo: <exact BPM and rhythmic feel>\nKey / Mode: <key and modal character>\nChords / Harmony: <chord progression and harmonic movement>\nLead Instruments: <comma-separated list of instruments/sounds heard>\nMix Space: <reverb, stereo width, depth, frequency balance>\nProduction Notes: <timbre, dynamics, compression, texture>\n\n(2) Mood & Narrative Arc\nOverall Mood: <specific emotional affect grounded in section 1>\nIntro: <how the opening establishes tone and texture>\nBody: <how the middle section develops tension, energy, or harmony>\nOutro: <how the ending resolves or fades>\nNarrative Summary: <concise critic-style summary of the track's emotional arc>",
+        "Listen carefully to this audio track and fill out every labeled line in (1) Acoustic & Production Grounding and (2) Mood & Narrative Arc.",
+        "NEVER skip any labeled line (Tempo, Key / Mode, Chords / Harmony, Lead Instruments, Mix Space, Production Notes, Overall Mood, Intro, Body, Outro, Narrative Summary). Ground every mood claim in concrete acoustic details from Section 1.",
+        "",
+        "Fill out every single labeled line in Section (1) Acoustic & Production Grounding first, then Section (2) Mood & Narrative Arc.",
+        ""
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ProseGGUFGenerate",
+      "pos": [520, 180],
+      "size": [380, 440],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "gguf_config",
+          "type": "PROSE_GGUF_CONFIG",
+          "link": 1
+        },
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "link": 2,
+          "widget": {
+            "name": "system_prompt"
+          }
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "link": 3,
+          "widget": {
+            "name": "user_prompt"
+          }
+        },
+        {
+          "name": "audio_path",
+          "type": "STRING",
+          "link": 4,
+          "widget": {
+            "name": "audio_path"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prose",
+          "type": "STRING",
+          "links": [5],
+          "slot_index": 0
+        }
+      ],
+      "title": "GGUF Audio Analyzer (Music Flamingo)",
+      "properties": {
+        "Node name for S&R": "ProseGGUFGenerate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        42,
+        "increment",
+        768,
+        0.4,
+        0.9,
+        40,
+        1.08,
+        true,
+        false,
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 5,
+      "type": "ProseAudioArtifactJsonOutput",
+      "pos": [970, 220],
+      "size": [370, 200],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 5
+        },
+        {
+          "name": "source_audio",
+          "type": "STRING",
+          "link": 6,
+          "widget": {
+            "name": "source_audio"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "json_text",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "saved_path",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "title": "Audio Artifact JSON Output (artifact/NNN.json)",
+      "properties": {
+        "Node name for S&R": "ProseAudioArtifactJsonOutput"
+      },
+      "widgets_values": [
+        "artifact",
+        3,
+        ""
+      ]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 4, 0, "PROSE_GGUF_CONFIG"],
+    [2, 3, 0, 4, 1, "STRING"],
+    [3, 3, 1, 4, 2, "STRING"],
+    [4, 2, 0, 4, 3, "STRING"],
+    [5, 4, 0, 5, 0, "STRING"],
+    [6, 2, 1, 5, 1, "STRING"]
+  ],
+  "groups": [
+    {
+      "title": "Music Flamingo Audio Analysis (sound/*.mp4 -> Grounding + Mood Arc -> artifact/NNN.json)",
+      "bounding": [30, 10, 1340, 950],
+      "color": "#b85c1b"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.78,
+      "offset": [20, 20]
+    },
+    "frontendVersion": "1.48.7"
+  },
+  "version": 0.4
+}

@@ -1,0 +1,29 @@
+{
+  "index": "041",
+  "schema": "audio-analysis/v1",
+  "model_family": "music-flamingo",
+  "created_at": "2026-12-11T01:55:04Z",
+  "source_audio": "000.mp4",
+  "analysis": {
+    "acoustic_and_production_grounding": {
+      "tempo_bpm": "",
+      "mode_key_feel": "",
+      "lead_instruments": [],
+      "mix_space": "",
+      "details": "The track moves at a steady 120 BPM and is rooted in A minor.  Its harmonic palette cycles through a rich sequence of chords—starting with an open “N” (no chord) before moving into Bb/D, Dm6, E7/G#, Am7♭5, Fmaj7, C/E, G/A, Dm7, and returning to variations of these colors. The progression frequently returns to the tonic Am and its extensions (Am7♭5), while occasional chromatic shifts such as Bb/D and E7/G# add tension before resolving back to the minor center.\nThe duration of the piece is 103.62 seconds.\nBased on this harmonic flow, the track likely unfolds with a moody, introspective atmosphere typical of A‑minor compositions. The use of extended chords (Dm6, Fmaj7) suggests moments of lyrical warmth within an otherwise somber framework, while the repeated return to Am and its altered forms provides a sense of unresolved yearning that could drive the piece toward a reflective or melancholic narrative arc.\nThe overall mood is therefore one of subdued tension and lingering longing, anchored by a steady mid‑tempo pulse."
+    },
+    "mood_and_narrative_arc": {
+      "overall_mood": "",
+      "intro": "",
+      "body": "",
+      "outro": "",
+      "narrative_summary": "The track moves at a steady 120 BPM and is rooted in A minor.  Its harmonic palette cycles through a rich sequence of chords—starting with an open “N” (no chord) before moving into Bb/D, Dm6, E7/G#, Am7♭5, Fmaj7, C/E, G/A, Dm7, and returning to variations of these colors. The progression frequently returns to the tonic Am and its extensions (Am7♭5), while occasional chromatic shifts such as Bb/D and E7/G# add tension before resolving back to the minor center.\nThe duration of the piece is 103.62 seconds.\nBased on this harmonic flow, the track likely unfolds with a moody, introspective atmosphere typical of A‑minor compositions. The use of extended chords (Dm6, Fmaj7) suggests moments of lyrical warmth within an otherwise somber framework, while the repeated return to Am and its altered forms provides a sense of unresolved yearning that could drive the piece toward a reflective or melancholic narrative arc.\nThe overall mood is therefore one of subdued tension and lingering longing, anchored by a steady mid‑tempo pulse."
+    }
+  },
+  "raw_lines": [
+    "The track moves at a steady 120 BPM and is rooted in A minor.  Its harmonic palette cycles through a rich sequence of chords—starting with an open “N” (no chord) before moving into Bb/D, Dm6, E7/G#, Am7♭5, Fmaj7, C/E, G/A, Dm7, and returning to variations of these colors. The progression frequently returns to the tonic Am and its extensions (Am7♭5), while occasional chromatic shifts such as Bb/D and E7/G# add tension before resolving back to the minor center.",
+    "The duration of the piece is 103.62 seconds.",
+    "Based on this harmonic flow, the track likely unfolds with a moody, introspective atmosphere typical of A‑minor compositions. The use of extended chords (Dm6, Fmaj7) suggests moments of lyrical warmth within an otherwise somber framework, while the repeated return to Am and its altered forms provides a sense of unresolved yearning that could drive the piece toward a reflective or melancholic narrative arc.",
+    "The overall mood is therefore one of subdued tension and lingering longing, anchored by a steady mid‑tempo pulse."
+  ]
+}

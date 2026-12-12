@@ -1,0 +1,46 @@
+{
+  "index": "032",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-10T12:58:25Z",
+  "source_image": "2026-12-10 07_32_03-Window.png",
+  "visual_prose": {
+    "title": "Doritos Demon",
+    "prose": "A malevolent demon, rendered in a stylized, almost pixelated fashion, dominates the frame. His skin is a mottled green, textured with wrinkles and prominent veins. He possesses large, pointed ears that jut outward. A wide, toothy grin reveals yellowed teeth. A thick, dark mustache stretches across his upper lip. His eyes are narrow, squinting, and a deep brown color. He holds up a bright orange bag of Doritos in his right hand, the logo clearly visible. The fingers of his left hand are slightly curled around the bag. The background is a solid, vibrant green. A black outline frames the entire image.",
+    "scene": {
+      "setting": "Abstract; feels like a stage or studio backdrop",
+      "time_of_day": "Daylight",
+      "weather_atmosphere": "Clear"
+    },
+    "subjects": [
+      {
+        "name": "Demon",
+        "appearance": "Green skin, large ears, wrinkled, prominent veins, squinting eyes, sharp teeth, thick mustache.",
+        "wardrobe": "None; his skin is the primary garment.",
+        "action": "Holding up a bag of Doritos with a wide grin."
+      }
+    ],
+    "visual_direction": {
+      "composition": "Centered; symmetrical within the frame",
+      "camera": "Eye-level, slightly angled to show his face fully",
+      "lighting": "Bright and even; highlights the green of his skin and the orange of the Doritos.",
+      "color_palette": [
+        "Green",
+        "Orange",
+        "Black",
+        "Brown"
+      ],
+      "textures_materials": [
+        "Skin (textured, wrinkled)",
+        "Plastic (Doritos bag)",
+        "Pixelated/Digital"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Stylized demon, vibrant colors, detailed textures",
+      "negative": "Realistic, blurry, muted tones"
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

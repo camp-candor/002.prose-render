@@ -1,0 +1,59 @@
+{
+  "index": "046",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-12T02:03:25Z",
+  "source_image": "2026-12-11 20_59_47-Shots _ ShotDeck.png",
+  "visual_prose": {
+    "title": "Airport Vista",
+    "prose": "A wide-angle view dominates, establishing a sprawling airport complex. Asphalt runways stretch into the distance, marked by painted white lines and scattered aircraft – one silver jet with its tail prominently displayed, another a smaller passenger plane angled on the tarmac. Buildings of varying heights and shapes are clustered together: a taller, gray tower with a peaked roof and multiple levels of windows; shorter, boxier structures with flat roofs and rows of parked cars below.  A network of roadways snakes between the buildings, filled with dark-colored vehicles. The overall impression is one of organized chaos, a busy hub of transportation. A thin layer of haze softens the horizon.",
+    "scene": {
+      "setting": "Airport complex",
+      "time_of_day": "Mid-morning",
+      "weather_atmosphere": "Clear, slightly hazy"
+    },
+    "subjects": [
+      {
+        "name": "Aircraft",
+        "appearance": "Silver jet, smaller passenger plane",
+        "wardrobe": null,
+        "action": "Parked on tarmac"
+      },
+      {
+        "name": "Vehicles",
+        "appearance": "Dark-colored cars",
+        "wardrobe": null,
+        "action": "Parked and moving on roadways"
+      },
+      {
+        "name": "Airport Buildings",
+        "appearance": "Gray tower, shorter boxy buildings",
+        "wardrobe": null,
+        "action": "Stationary"
+      }
+    ],
+    "visual_direction": {
+      "composition": "Wide-angle, establishing shot",
+      "camera": "High angle, distant perspective",
+      "lighting": "Warm, diffused sunlight",
+      "color_palette": [
+        "Gray",
+        "Silver",
+        "Dark Brown",
+        "White"
+      ],
+      "textures_materials": [
+        "Asphalt",
+        "Concrete",
+        "Metal (aircraft)",
+        "Glass (building windows)"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Organized, expansive, detailed",
+      "negative": "Blurry, cluttered, indistinct"
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

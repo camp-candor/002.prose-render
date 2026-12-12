@@ -14,11 +14,15 @@ if _REPO_ROOT not in sys.path:
 from custom_nodes.prose_render_gguf.nodes import (
     NODE_CLASS_MAPPINGS,
     ProseArtifactJsonOutput,
+    ProseAudioArtifactJsonOutput,
     ProseChapterArtifactJsonOutput,
     ProseGGUFGenerate,
     ProseGGUFModelSwitch,
     ProseLoadImagePath,
+    ProseLoadImagesDir,
+    ProseLoadSoundDir,
     ProseLoadSourceJsonDir,
+    ProseLoadTextFile,
     ProsePromptAssembler,
     ProseTextOutput,
     _format_manual_prompt,
@@ -311,6 +315,290 @@ class TestCustomNodes(unittest.TestCase):
         )
         self.assertIn("REFUSE TO INTRODUCE ANYTHING", strict_api["3"]["inputs"]["system_instructions"])
         self.assertIn("CHRONOLOGICAL ORDER", strict_api["3"]["inputs"]["system_instructions"])
+
+    def test_graphic_novel_asset_loader_and_workflows(self):
+        root = Path(__file__).resolve().parent.parent
+        api_wf = json.loads((root / "workflow" / "gemma3_horror_graphic_novel_api.json").read_text(encoding="utf-8"))
+        gui_wf = json.loads((root / "workflow" / "gemma3_horror_graphic_novel_gui.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(api_wf["1"]["inputs"]["model_name"], "Gemma-3-4b-it-MAX-HORROR-D_AU-Q6_K-imat.gguf")
+        self.assertEqual(api_wf["3"]["inputs"]["file_path"], "data/asset/000.comic-panels.md")
+        self.assertEqual(api_wf["4"]["inputs"]["asset_template"], ["3", 0])
+        self.assertEqual(api_wf["4"]["inputs"]["scene_beat"], ["2", 0])
+
+        api_types = {node["class_type"] for node in api_wf.values()}
+        gui_types = {node["type"] for node in gui_wf["nodes"]}
+        self.assertEqual(api_types, gui_types)
+
+        text_loader = ProseLoadTextFile()
+        asset_text, resolved = text_loader.load_text("data/asset/000.comic-panels.md", strip_story_to_skeleton=True)
+        self.assertIn("PAGE 1", asset_text)
+        self.assertIn("PAGE 6", asset_text)
+        self.assertNotIn("Inquisitor Hesh", asset_text)
+        self.assertNotIn("Aris Thorne", asset_text)
+        self.assertNotIn("Alligator Alley", asset_text)
+        self.assertTrue(Path(resolved).is_file())
+
+        asm = ProsePromptAssembler()
+        _, usr = asm.assemble("sys", "beat", asset_template=asset_text)
+        self.assertIn("FORMAT REFERENCE ONLY", usr)
+        self.assertIn("EXECUTION DIRECTIVE:", usr)
+        self.assertIn("PAGE 6", usr)
+
+        # Verify panel extraction and floating-point critique score in ProseChapterArtifactJsonOutput
+        sample_panels = (
+            "---\n**DARK HARBOR**\n"
+            "**PAGE 1 (Splash Page)**\n"
+            "**PANEL 1 (Full Page Splash)**\n"
+            "**Setting:** EXT. DOCK - NIGHT\n"
+            "**Visuals:** Fog coils around rusted pilings.\n"
+            "**PAGE 2**\n"
+            "**PANEL 1**\n"
+            "**Setting:** INT. WAREHOUSE - NIGHT\n"
+            "**Visuals:** A lantern swings overhead.\n"
+        )
+        sample_critique = json.dumps(
+            {
+                "source_value_score": 0.87,
+                "summary": "Strong adaptation of the dark harbor beats.",
+                "strengths": ["Tight pacing"],
+                "suggestions": ["Add more dialogue"],
+                "panel_notes": ["Page 1 splash sets tone well"],
+            }
+        )
+        out_node = ProseChapterArtifactJsonOutput()
+        with tempfile.TemporaryDirectory() as tmp:
+            res = out_node.save_chapter_artifact(
+                sample_panels,
+                output_dir=tmp,
+                zero_pad=3,
+                min_words=10,
+                max_words=3300,
+                critique_text=sample_critique,
+            )
+            doc = json.loads(Path(res["result"][1]).read_text(encoding="utf-8"))
+            self.assertEqual(doc["panel_count"], 2)
+            self.assertEqual(len(doc["panels"]), 2)
+            self.assertEqual(doc["panels"][0]["page"], 1)
+            self.assertEqual(doc["panels"][1]["page"], 2)
+            self.assertIsInstance(doc["critique"]["source_value_score"], float)
+            self.assertAlmostEqual(doc["critique"]["source_value_score"], 0.87)
+
+            # Verify deterministic source-fidelity grounds an inflated LLM score when beats are missing
+            source_ctx = (
+                "=== MANDATORY SEQUENTIAL SOURCE BEATS (MUST APPEAR IN THIS EXACT ORDER) ===\n"
+                "BEAT 1 (000.json): dark\n"
+                "BEAT 2 (001.json): silence.\n"
+                "BEAT 3 (002.json): alligator house\n"
+                "BEAT 4 (003.json): Detective Brad Henderson does a dance\n"
+                "BEAT 5 (004.json): sleep\n"
+                "BEAT 6 (005.json): dark\n"
+            )
+            off_topic_res = out_node.save_chapter_artifact(
+                sample_panels,
+                output_dir=tmp,
+                zero_pad=3,
+                min_words=10,
+                max_words=3300,
+                critique_text=json.dumps({"source_value_score": 0.78, "summary": "Inflated"}),
+                source_context=source_ctx,
+            )
+            off_doc = json.loads(Path(off_topic_res["result"][1]).read_text(encoding="utf-8"))
+            self.assertLess(off_doc["critique"]["source_value_score"], 0.45)
+            self.assertGreaterEqual(len(off_doc["critique"]["missing_source_beats"]), 4)
+
+            faithful_panels = (
+                "**PAGE 1**\n**PANEL 1**\nPitch dark alley.\n"
+                "**PAGE 2**\n**PANEL 1**\nTotal silence hangs over the street.\n"
+                "**PAGE 3**\n**PANEL 1**\nOutside the rotting alligator house.\n"
+                "**PAGE 4**\n**PANEL 1**\nDetective Brad Henderson does a slow, eerie dance in the doorway.\n"
+                "**PAGE 5**\n**PANEL 1**\nHe collapses into a dead sleep.\n"
+                "**PAGE 6**\n**PANEL 1**\nEverything fades back into dark.\n"
+            )
+            faithful_res = out_node.save_chapter_artifact(
+                faithful_panels,
+                output_dir=tmp,
+                zero_pad=3,
+                min_words=10,
+                max_words=3300,
+                critique_text=json.dumps({"source_value_score": 0.92, "summary": "Faithful"}),
+                source_context=source_ctx,
+            )
+            faithful_doc = json.loads(Path(faithful_res["result"][1]).read_text(encoding="utf-8"))
+            self.assertGreater(faithful_doc["critique"]["source_value_score"], 0.90)
+            self.assertEqual(faithful_doc["critique"]["missing_source_beats"], [])
+
+    def test_gemma4_ortenzya_31b_graphic_novel_workflows(self):
+        root = Path(__file__).resolve().parent.parent
+        api_wf = json.loads((root / "workflow" / "gemma4_ortenzya_31b_graphic_novel_api.json").read_text(encoding="utf-8"))
+        gui_wf = json.loads((root / "workflow" / "gemma4_ortenzya_31b_graphic_novel_gui.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(
+            api_wf["1"]["inputs"]["model_name"],
+            "gemma-4-Ortenzya-The-Creative-Wordsmith-31B-it-uncensored-heretic.i1-Q3_K_S.gguf",
+        )
+        self.assertGreater(api_wf["1"]["inputs"]["n_gpu_layers"], 0)
+        self.assertEqual(api_wf["1"]["inputs"]["n_ctx"], 8192)
+        self.assertEqual(api_wf["11"]["inputs"]["model_name"], "Gemma-3-4b-it-MAX-HORROR-D_AU-Q6_K-imat.gguf")
+        self.assertTrue(api_wf["3"]["inputs"]["strip_story_to_skeleton"])
+        self.assertEqual(
+            {node["class_type"] for node in api_wf.values()},
+            {node["type"] for node in gui_wf["nodes"]},
+        )
+
+    def test_gemma3_vision_batch_dir_node_and_workflows(self):
+        root = Path(__file__).resolve().parent.parent
+        api_wf = json.loads((root / "workflow" / "gemma3_vision_batch_api.json").read_text(encoding="utf-8"))
+        gui_wf = json.loads((root / "workflow" / "gemma3_vision_batch_gui.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(api_wf["2"]["class_type"], "ProseLoadImagesDir")
+        self.assertEqual(api_wf["2"]["inputs"]["images_dir"], "images")
+        self.assertEqual(api_wf["4"]["inputs"]["image_path"], ["2", 0])
+        self.assertEqual(api_wf["5"]["inputs"]["source_image"], ["2", 1])
+        self.assertEqual(
+            {node["class_type"] for node in api_wf.values()},
+            {node["type"] for node in gui_wf["nodes"]},
+        )
+
+        from PIL import Image
+
+        dir_loader = ProseLoadImagesDir()
+        self.assertEqual(ProseLoadImagesDir.OUTPUT_IS_LIST, (True, True))
+        with tempfile.TemporaryDirectory() as tmp:
+            img_dir = Path(tmp) / "imgs"
+            out_dir = Path(tmp) / "out"
+            img_dir.mkdir()
+            for fname in ("a.png", "b.jpg"):
+                Image.new("RGB", (32, 32), color=(10, 20, 30)).save(img_dir / fname)
+
+            paths, names = dir_loader.list_images(str(img_dir))
+            self.assertEqual(names, ["a.png", "b.jpg"])
+            self.assertEqual(len(paths), 2)
+
+            out_node = ProseArtifactJsonOutput()
+            for name in names:
+                res = out_node.save_artifact('{"title": "T", "prose": "P"}', output_dir=str(out_dir), zero_pad=3, source_image=name)
+                doc = json.loads(Path(res["result"][1]).read_text(encoding="utf-8"))
+                self.assertEqual(doc["source_image"], name)
+            self.assertTrue((out_dir / "000.json").is_file())
+            self.assertTrue((out_dir / "001.json").is_file())
+
+    def test_panels_to_chapter_api_and_gui_workflows(self):
+        root = Path(__file__).resolve().parent.parent
+        api_wf = json.loads((root / "workflow" / "gemma3_horror_panels_to_chapter_api.json").read_text(encoding="utf-8"))
+        gui_wf = json.loads((root / "workflow" / "gemma3_horror_panels_to_chapter_gui.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(api_wf["1"]["inputs"]["model_name"], "Gemma-3-4b-it-MAX-HORROR-D_AU-Q6_K-imat.gguf")
+        self.assertEqual(api_wf["2"]["inputs"]["file_path"], "panels/000.json")
+        self.assertEqual(api_wf["3"]["inputs"]["scene_beat"], ["2", 0])
+        self.assertEqual(api_wf["7"]["inputs"]["min_words"], 2200)
+        self.assertEqual(api_wf["7"]["inputs"]["max_words"], 3300)
+        self.assertEqual(
+            {node["class_type"] for node in api_wf.values()},
+            {node["type"] for node in gui_wf["nodes"]},
+        )
+
+        # Verify ProseLoadTextFile.IS_CHANGED detects changes on a file
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "000.json"
+            p.write_text('{"a": 1}', encoding="utf-8")
+            sig1 = ProseLoadTextFile.IS_CHANGED(str(p))
+            p.write_text('{"a": 12345}', encoding="utf-8")
+            sig2 = ProseLoadTextFile.IS_CHANGED(str(p))
+            self.assertNotEqual(sig1, sig2)
+
+    def test_music_flamingo_audio_nodes_and_workflows(self):
+        root = Path(__file__).resolve().parent.parent
+        api_wf = json.loads((root / "workflow" / "music_flamingo_audio_api.json").read_text(encoding="utf-8"))
+        gui_wf = json.loads((root / "workflow" / "music_flamingo_audio_gui.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(api_wf["1"]["inputs"]["model_name"], "music-flamingo-hf.Q4_K_M.gguf")
+        self.assertEqual(api_wf["1"]["inputs"]["mmproj_name"], "music-flamingo-hf.mmproj-f16.gguf")
+        self.assertEqual(api_wf["2"]["inputs"]["sound_dir"], "sound")
+        self.assertEqual(api_wf["4"]["inputs"]["audio_path"], ["2", 0])
+        self.assertEqual(api_wf["5"]["inputs"]["source_audio"], ["2", 1])
+        self.assertEqual(
+            {node["class_type"] for node in api_wf.values()},
+            {node["type"] for node in gui_wf["nodes"]},
+        )
+
+        # Test ProseLoadSoundDir + ProseAudioArtifactJsonOutput
+        sound_loader = ProseLoadSoundDir()
+        self.assertEqual(ProseLoadSoundDir.OUTPUT_IS_LIST, (True, True))
+        with tempfile.TemporaryDirectory() as tmp:
+            sdir = Path(tmp) / "sound"
+            odir = Path(tmp) / "artifact"
+            sdir.mkdir()
+            (sdir / "000.mp4").write_bytes(b"fake")
+            paths, names = sound_loader.list_sounds(str(sdir))
+            self.assertEqual(names, ["000.mp4"])
+            self.assertEqual(len(paths), 1)
+
+            sample_out = json.dumps(
+                {
+                    "acoustic_and_production_grounding": {
+                        "tempo_bpm": "92 BPM",
+                        "mode_key_feel": "D minor",
+                        "lead_instruments": ["muted upright bass", "brush snare", "detuned upright piano"],
+                        "mix_space": "Dark, close-mic room reverb",
+                        "production_notes": "Analog tape warmth with subtle sub-bass swell",
+                    },
+                    "mood_and_narrative_arc": {
+                        "overall_mood": "Brooding noir suspense",
+                        "intro": "Sparse bass pulses establish quiet dread",
+                        "body": "Brush drums and dissonant piano chords build relentless tension",
+                        "outro": "Drums cut out, leaving a single decaying minor chord",
+                        "narrative_summary": "A slow-burn descent into nocturnal paranoia.",
+                    },
+                }
+            )
+            out_node = ProseAudioArtifactJsonOutput()
+            res = out_node.save_audio_artifact(sample_out, output_dir=str(odir), zero_pad=3, source_audio="000.mp4")
+            saved = Path(res["result"][1])
+            self.assertEqual(saved.name, "000.json")
+            doc = json.loads(saved.read_text(encoding="utf-8"))
+            self.assertEqual(doc["schema"], "audio-analysis/v1")
+            self.assertEqual(doc["source_audio"], "000.mp4")
+            self.assertNotIn("raw_lines", doc)
+            self.assertIn("acoustic_and_production_grounding", doc["analysis"])
+            self.assertIn("mood_and_narrative_arc", doc["analysis"])
+
+            # Test natural musicological prose extraction (like artifact/041.json)
+            prose_out = (
+                "The track moves at a steady\u202f120\u202fBPM and is rooted in A\u202fminor. "
+                "Its harmonic palette cycles through chords Bb/D, Dm6, E7/G#.\n"
+                "The duration of the piece is 103.62 seconds.\n"
+                "The overall mood is therefore one of subdued tension and lingering longing."
+            )
+            res2 = out_node.save_audio_artifact(prose_out, output_dir=str(odir), zero_pad=3, source_audio="000.mp4")
+            doc2 = json.loads(Path(res2["result"][1]).read_text(encoding="utf-8"))
+            self.assertEqual(doc2["analysis"]["acoustic_and_production_grounding"]["tempo_bpm"], "120 BPM")
+            self.assertEqual(doc2["analysis"]["acoustic_and_production_grounding"]["mode_key_feel"], "A minor")
+            self.assertEqual(doc2["analysis"]["acoustic_and_production_grounding"]["duration_seconds"], 103.62)
+            self.assertIn("subdued tension", doc2["analysis"]["mood_and_narrative_arc"]["overall_mood"])
+
+            # Test labeled two-section extraction
+            labeled_out = (
+                "(1) Acoustic & Production Grounding\n"
+                "Tempo: 96 BPM steady pulse\n"
+                "Key / Mode: D minor\n"
+                "Chords / Harmony: Dm - Bb - Gm - A7\n"
+                "Lead Instruments: upright bass, piano, brush snare\n"
+                "Mix Space: dark intimate room reverb\n"
+                "Production Notes: warm tape saturation\n\n"
+                "(2) Mood & Narrative Arc\n"
+                "Overall Mood: tense noir dread\n"
+                "Intro: solo bass enters quietly\n"
+                "Body: piano and snare escalate pressure\n"
+                "Outro: fades to a lone minor chord\n"
+                "Narrative Summary: relentless nocturnal suspense."
+            )
+            res3 = out_node.save_audio_artifact(labeled_out, output_dir=str(odir), zero_pad=3, source_audio="000.mp4")
+            doc3 = json.loads(Path(res3["result"][1]).read_text(encoding="utf-8"))
+            self.assertEqual(doc3["analysis"]["acoustic_and_production_grounding"]["tempo_bpm"], "96 BPM steady pulse")
+            self.assertEqual(doc3["analysis"]["acoustic_and_production_grounding"]["lead_instruments"], ["upright bass", "piano", "brush snare"])
+            self.assertEqual(doc3["analysis"]["mood_and_narrative_arc"]["intro"], "solo bass enters quietly")
+            self.assertEqual(doc3["analysis"]["mood_and_narrative_arc"]["outro"], "fades to a lone minor chord")
 
 
 class TestWorkflowTemplates(unittest.TestCase):

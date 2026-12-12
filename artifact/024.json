@@ -1,0 +1,44 @@
+{
+  "index": "024",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-09T19:41:18Z",
+  "visual_prose": {
+    "title": "Silent Scream",
+    "prose": "A pale, almost white face dominates the image. The skin is rendered with visible brushstrokes and a slightly grainy texture. The eyes are dark pools, deeply set and conveying intense emotion. The mouth is wide open in a silent scream, revealing teeth that appear pointed and somewhat elongated. Beneath the face, glimpses of muscular arms and chest can be discerned, suggesting a strong build. The skin has folds and wrinkles, particularly around the eyes and mouth, hinting at age or perhaps an unnatural state. A single hand, pale and with visible veins, is partially visible near the center of the image, fingers slightly curled as if grasping.",
+    "scene": {
+      "setting": "Interior - likely a room",
+      "time_of_day": "Night",
+      "weather_atmosphere": "Dark, still"
+    },
+    "subjects": [
+      {
+        "name": "Figure",
+        "appearance": "Pale skin, muscular build, wrinkled face",
+        "wardrobe": "None",
+        "action": "Screaming silently"
+      }
+    ],
+    "visual_direction": {
+      "composition": "Centered subject; shallow depth of field",
+      "camera": "Close-up, medium shot",
+      "lighting": "Dramatic spotlighting; strong contrast",
+      "color_palette": [
+        "White",
+        "Gray",
+        "Black"
+      ],
+      "textures_materials": [
+        "Skin (textured)",
+        "Muscles (smooth)",
+        "Darkness (opaque)"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Eerie, unsettling, detailed",
+      "negative": "Bright, cheerful, vibrant"
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

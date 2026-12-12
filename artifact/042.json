@@ -1,0 +1,43 @@
+{
+  "index": "042",
+  "schema": "audio-analysis/v1",
+  "model_family": "music-flamingo",
+  "created_at": "2026-12-11T02:42:53Z",
+  "source_audio": "000.mp4",
+  "analysis": {
+    "acoustic_and_production_grounding": {
+      "tempo_bpm": "120 BPM, steady 4/4 pulse",
+      "mode_key_feel": "A minor, with a predominantly minor tonal center and occasional modal shifts hinted at by the chord choices.",
+      "chords": "The progression moves through a series of extended and altered chords—starting on Am7♭5/G, moving to Fmaj7, then to E major (a V of A minor), followed by C/E, Bm7♭5/A, Emaj7, Dm6, returning to Am. Later sections introduce Gm6, an unexpected Abaug, and a final resolution through E → Am → E/F# → Am → Fmaj7 → E → Am → E → N (silence). These shifts create tension by juxtaposing diatonic minor chords with chromatic color tones such as the augmented Ab and the suspended 6th chords, giving the piece an exploratory, slightly unsettled harmonic texture.",
+      "lead_instruments": [
+        "The lead voice is a warm",
+        "expressive saxophone that carries the main melodic line. It is supported by lush orchestral strings (violins",
+        "cellos) providing harmonic depth",
+        "subtle ambient synth pads for atmospheric fill",
+        "a gentle piano that outlines chordal movement. A soft brushed drum kit supplies a light rhythmic pulse without overpowering the intimate feel"
+      ],
+      "mix_space": "The mix is high-fidelity with generous reverb on all elements, creating an expansive stereo field—strings are panned wide, synths sit centrally but slightly recessed, and the saxophone occupies the focal center. Compression is modest, preserving dynamic nuance while ensuring a cohesive blend.",
+      "production_notes": "The production emphasizes clarity and depth; EQ highlights the midrange warmth of the sax and strings, while high frequencies are softened by plate reverb to maintain an intimate ambience. Stereo imaging is wide, giving the impression of a live chamber setting within a polished studio environment."
+    },
+    "mood_and_narrative_arc": {
+      "overall_mood": "The track exudes a melancholic, reflective atmosphere with an ethereal quality. Its minor tonal center and lingering reverberation evoke introspection and wistfulness.",
+      "intro": "Begins with a sparse piano chord progression accompanied by a faint synth pad, establishing the A-minor mood before the saxophone enters.",
+      "body": "The saxophone introduces the main melodic theme over the Am7♭5/G → Fmaj7 → E cycle, while strings swell in response. As the progression moves through G",
+      "outro": "",
+      "narrative_summary": "(2) Mood & Narrative Arc\nOverall Mood: The track exudes a melancholic, reflective atmosphere with an ethereal quality. Its minor tonal center and lingering reverberation evoke introspection and wistfulness.\nIntro: Begins with a sparse piano chord progression accompanied by a faint synth pad, establishing the A-minor mood before the saxophone enters.\nBody: The saxophone introduces the main melodic theme over the Am7♭5/G → Fmaj7 → E cycle, while strings swell in response. As the progression moves through G"
+    }
+  },
+  "raw_lines": [
+    "(1) Acoustic & Production Grounding",
+    "Tempo: 120 BPM, steady 4/4 pulse",
+    "Key / Mode: A minor, with a predominantly minor tonal center and occasional modal shifts hinted at by the chord choices.",
+    "Chords / Harmony: The progression moves through a series of extended and altered chords—starting on Am7♭5/G, moving to Fmaj7, then to E major (a V of A minor), followed by C/E, Bm7♭5/A, Emaj7, Dm6, returning to Am. Later sections introduce Gm6, an unexpected Abaug, and a final resolution through E → Am → E/F# → Am → Fmaj7 → E → Am → E → N (silence). These shifts create tension by juxtaposing diatonic minor chords with chromatic color tones such as the augmented Ab and the suspended 6th chords, giving the piece an exploratory, slightly unsettled harmonic texture.",
+    "Lead Instruments: The lead voice is a warm, expressive saxophone that carries the main melodic line. It is supported by lush orchestral strings (violins and cellos) providing harmonic depth, subtle ambient synth pads for atmospheric fill, and a gentle piano that outlines chordal movement. A soft brushed drum kit supplies a light rhythmic pulse without overpowering the intimate feel.",
+    "Mix Space: The mix is high-fidelity with generous reverb on all elements, creating an expansive stereo field—strings are panned wide, synths sit centrally but slightly recessed, and the saxophone occupies the focal center. Compression is modest, preserving dynamic nuance while ensuring a cohesive blend.",
+    "Production Notes: The production emphasizes clarity and depth; EQ highlights the midrange warmth of the sax and strings, while high frequencies are softened by plate reverb to maintain an intimate ambience. Stereo imaging is wide, giving the impression of a live chamber setting within a polished studio environment.",
+    "(2) Mood & Narrative Arc",
+    "Overall Mood: The track exudes a melancholic, reflective atmosphere with an ethereal quality. Its minor tonal center and lingering reverberation evoke introspection and wistfulness.",
+    "Intro: Begins with a sparse piano chord progression accompanied by a faint synth pad, establishing the A‑minor mood before the saxophone enters.",
+    "Body: The saxophone introduces the main melodic theme over the Am7♭5/G → Fmaj7 → E cycle, while strings swell in response. As the progression moves through G"
+  ]
+}

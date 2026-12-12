@@ -1,0 +1,46 @@
+{
+  "index": "028",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-09T20:17:33Z",
+  "visual_prose": {
+    "title": "Stern Gentleman",
+    "prose": "A man stands centrally framed, facing the viewer. His face is creased with a frown, revealing a prominent nose and thick, dark eyebrows. A well-defined mustache dominates his upper lip, colored a reddish-brown. His eyes are dark and intense. He holds both hands up to his chest in a defensive posture, fingers slightly curled. The background is a soft gradient of white to pale pink.  A red double-breasted coat covers him, with buttons visible on the front. Beneath the coat is a white shirt with a black bow tie. Dark trousers are partially visible. The skin tone is fair, and he appears to be middle-aged.",
+    "scene": {
+      "setting": "Studio portrait",
+      "time_of_day": "Midday",
+      "weather_atmosphere": "Indoor - neutral"
+    },
+    "subjects": [
+      {
+        "name": "Man",
+        "appearance": "Middle-aged, fair skin, creased frown, prominent nose, dark eyebrows, dark eyes.",
+        "wardrobe": "Red double-breasted coat, white shirt, black bow tie, dark trousers.",
+        "action": "Holding hands up to chest in a defensive pose."
+      }
+    ],
+    "visual_direction": {
+      "composition": "Centered subject, symmetrical",
+      "camera": "Eye-level shot",
+      "lighting": "Direct light source from the upper right, creating highlights on the left side of his face and coat.",
+      "color_palette": [
+        "Red",
+        "White",
+        "Pink",
+        "Black",
+        "Brown"
+      ],
+      "textures_materials": [
+        "Fabric (wool)",
+        "Skin",
+        "Metal (buttons)"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Dramatic, confident, detailed illustration.",
+      "negative": "Blurry, indistinct, dull colors."
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

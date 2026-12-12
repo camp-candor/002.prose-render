@@ -1,0 +1,365 @@
+{
+  "index": "023",
+  "schema": "chapter-prose/v1",
+  "genre": "Pulp Thriller",
+  "created_at": "2026-12-09T19:16:42Z",
+  "title": "Untitled Chapter",
+  "word_count": 1074,
+  "target_word_range": [
+    800,
+    3300
+  ],
+  "within_target_range": true,
+  "line_count": 93,
+  "source_files": [
+    "000.json",
+    "001.json",
+    "002.json",
+    "003.json",
+    "004.json",
+    "005.json"
+  ],
+  "prose_lines": [
+    "---",
+    "**THE BLACKWATER ECHO - Issue #1**",
+    "**THEME:** Despair, Corruption, Isolation",
+    "**LOGLINE:** A disgraced detective investigates a series of disappearances linked to an abandoned alligator farm and a chilling, recurring dream, ultimately confronting a legacy of darkness.",
+    "---",
+    "**PAGE 1 (Splash Page)**",
+    "**PANEL 1 (Full Page Splash)**",
+    "**Setting:** Nighttime, Louisiana bayou – oppressive humidity, Spanish moss dripping from ancient cypress trees, murky water reflecting the sliver of moon. A dilapidated alligator farm dominates the scene, windows broken, fences collapsed.",
+    "**Visuals:** Wide shot establishing the unsettling atmosphere. Rain streaks across the panel, blurring the already indistinct details. The air is thick with a palpable sense of decay and dread. Focus on the rusted sign reading “Bartholomew’s Alligator Farm.”",
+    "**CAPTION (Narrative):** \"The rain tasted like regret. And something else...something ancient.\"",
+    "---",
+    "**PAGE 2**",
+    "**PANEL 1**",
+    "**Setting:** Interior – Detective Brad Henderson's cramped, dimly lit office in a crumbling precinct building - New Iberia Police Department. Rain drums against the windows.",
+    "**Visuals:** Close-up on Brad Henderson (40s, weathered face, tired eyes) slumped over his desk, nursing a glass of whiskey. Scattered files and crime scene photos litter the surface. He’s wearing a rumpled suit.",
+    "**CAPTION (Narrative):** “They called me a drunk. A loose cannon. Now they just wanted me quiet.”",
+    "**PANEL 2**",
+    "**Setting:** Interior – Same as Panel 1, slightly wider shot showing Henderson staring intensely at a photograph of a young woman, Lila Moreau.",
+    "**Visuals:** The photo shows Lila, smiling brightly, taken years ago. A dark circle surrounds her image in Henderson’s notes.",
+    "**CAPTION (Narrative):** “Lila vanished three weeks ago. No trace.”",
+    "**PANEL 3**",
+    "**Setting:** Interior – Close up on Henderson’s hand, holding a small, tarnished silver locket containing a miniature portrait of a man with piercing eyes.",
+    "**Visuals:** The locket is partially open, revealing the image. Raindrops collect on the metal.",
+    "**CAPTION (Narrative):** “Her father sent this. Said it was…a warning.”",
+    "**PANEL 4**",
+    "**Setting:** Exterior – A muddy road leading to Bartholomew’s Alligator Farm.",
+    "**Visuals:** Low angle shot emphasizing the isolation and foreboding nature of the farm. The rain continues relentlessly.",
+    "**CAPTION (Narrative):** “Bartholomew’s. It had been silent for twenty years.”",
+    "---",
+    "**PAGE 3**",
+    "**PANEL 1**",
+    "**Setting:** Interior – Bartholomew’s Alligator Farm - Main building, now a cavernous shell filled with debris and shadows.",
+    "**Visuals:** Henderson cautiously enters the farm, flashlight beam cutting through the darkness. Cobwebs hang thick, rats scurry in the corners. The air is heavy with the smell of decay and stagnant water.",
+    "**CAPTION (Narrative):** “The silence was worse than the rain.”",
+    "**PANEL 2**",
+    "**Setting:** Interior – A flooded enclosure filled with skeletal alligator remains.",
+    "**Visuals:** Henderson shines his flashlight on the gruesome scene. Water reflects the beam, creating an unsettling shimmer. One particularly large skull is prominently displayed.",
+    "**SFX:** *Drip…drip…* (sound of water)",
+    "**PANEL 3**",
+    "**Setting:** Interior – Close up on a faded newspaper clipping pinned to a wall - “Bartholomew’s Farm Shuts Down After Mysterious Deaths.”",
+    "**Visuals:** The clipping depicts an old photo of Bartholomew himself, a sinister-looking man with cold eyes.",
+    "**CAPTION (Narrative):** \"Rumors of rituals...of something darker than alligators.\"",
+    "---",
+    "**PAGE 4**",
+    "**Setting:** Interior – Henderson’s mind - A surreal, dreamlike sequence. He's standing in the flooded enclosure, but it's transformed into a vast, dark swamp filled with whispering voices and shadowy figures.",
+    "**Visuals:** Distorted perspective, vibrant blues and greens contrasted with deep blacks. The alligator skulls are animated, their eyes glowing red. Lila’s face appears briefly among the shadows.",
+    "**CAPTION (Narrative):** “The dream always started here…always.”",
+    "**PANEL 2**",
+    "**Setting:** Interior – Dream sequence - Henderson reaches out to touch a shadowy figure, but his hand passes through it.",
+    "**Visuals:** Close-up on Henderson’s hand phasing through the darkness. A chilling whisper: \"He remembers.\"",
+    "**CAPTION (Narrative):** “It wasn't just a dream…it was a memory.”",
+    "**PANEL 3**",
+    "**Setting:** Interior – Dream sequence - A fleeting image of Bartholomew performing a bizarre ritual involving alligators and chanting in an unknown language.",
+    "**Visuals:** Quick, fragmented images designed to evoke unease and disorientation.",
+    "**SFX:** *Chanting…rasping…*",
+    "**PANEL 4**",
+    "**Setting:** Interior – Back in the real world - Henderson stumbles back, clutching his head, disoriented.",
+    "**Visuals:** Close-up on Henderson's face, a look of profound terror and recognition.",
+    "---",
+    "**PAGE 5**",
+    "**PANEL 1**",
+    "**Setting:** Interior – The flooded enclosure – Henderson discovers a hidden chamber beneath the main building.",
+    "**Visuals:** A narrow staircase leading down into darkness.  Water drips from the ceiling.",
+    "**CAPTION (Narrative):** “Beneath the mud…a secret.”",
+    "**PANEL 2**",
+    "**Setting:** Interior – The chamber - It’s a small, circular room with stone walls covered in strange symbols and animal bones. A single altar dominates the center of the room.",
+    "**Visuals:** Moody lighting emphasizes the claustrophobic atmosphere. Henderson examines the altar.",
+    "**CAPTION (Narrative):** “A place of sacrifice…and obsession.”",
+    "**PANEL 3**",
+    "**Setting:** Interior – Close up on a partially buried journal lying on the altar. The pages are yellowed and brittle.",
+    "**Visuals:** Henderson carefully opens the journal, revealing handwritten entries in faded ink.",
+    "**CAPTION (Narrative):** “Bartholomew’s confessions.”",
+    "**PANEL 4**",
+    "**Setting:** Interior - Close up of a page from the journal – A frantic entry detailing Bartholomew’s belief that he could achieve immortality by sacrificing young women to the “Old Gods” and using the alligators as conduits.",
+    "---",
+    "**PAGE 6**",
+    "**PANEL 1**",
+    "**Setting:** Exterior – The rain has stopped. Dawn breaks over Bartholomew's Alligator Farm, casting long shadows across the landscape.",
+    "**Visuals:** A panoramic view of the farm, now bathed in an eerie golden light.  The air is still and silent.",
+    "**CAPTION (Narrative):** “The truth was buried deep…but it wasn’t dead.”",
+    "**PANEL 2**",
+    "**Setting:** Interior – Henderson stands before the altar, a single silver locket identical to the one he found in his office lying on the stone floor.",
+    "**Visuals:**  Henderson's face is grim and determined. He picks up the locket.",
+    "**CAPTION (Narrative):** “He knew what had to be done.”",
+    "**PANEL 3**",
+    "**Setting:** Interior – Henderson, holding a small alligator skull, prepares to perform a ritual - mimicking Bartholomew’s actions from the journal entry.",
+    "**Visuals:** Close-up on Henderson's hand as he places the skull on the altar. A faint green glow emanates from the symbols carved into the stone.",
+    "**SFX:** *Crack…* (sound of the skull breaking)",
+    "**PANEL 4 (Final Panel)**",
+    "**Setting:** Exterior –  The bayou, shrouded in mist. A single, piercing eye opens within the largest alligator skull on the altar - reflecting Henderson’s own face.",
+    "**Visuals:** Extreme close-up of the eye. The rain begins to fall again.",
+    "**CAPTION (Narrative):** “And the Blackwater Echo began.”",
+    "**FINAL CAPTION:** \"He wasn't just solving a case...he was becoming part of it.\""
+  ],
+  "panel_count": 19,
+  "panels": [
+    {
+      "page": 1,
+      "panel": 1,
+      "header": "**PANEL 1 (Full Page Splash)**",
+      "lines": [
+        "**Setting:** Nighttime, Louisiana bayou – oppressive humidity, Spanish moss dripping from ancient cypress trees, murky water reflecting the sliver of moon. A dilapidated alligator farm dominates the scene, windows broken, fences collapsed.",
+        "**Visuals:** Wide shot establishing the unsettling atmosphere. Rain streaks across the panel, blurring the already indistinct details. The air is thick with a palpable sense of decay and dread. Focus on the rusted sign reading “Bartholomew’s Alligator Farm.”",
+        "**CAPTION (Narrative):** \"The rain tasted like regret. And something else...something ancient.\"",
+        "---"
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Interior – Detective Brad Henderson's cramped, dimly lit office in a crumbling precinct building - New Iberia Police Department. Rain drums against the windows.",
+        "**Visuals:** Close-up on Brad Henderson (40s, weathered face, tired eyes) slumped over his desk, nursing a glass of whiskey. Scattered files and crime scene photos litter the surface. He’s wearing a rumpled suit.",
+        "**CAPTION (Narrative):** “They called me a drunk. A loose cannon. Now they just wanted me quiet.”"
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Interior – Same as Panel 1, slightly wider shot showing Henderson staring intensely at a photograph of a young woman, Lila Moreau.",
+        "**Visuals:** The photo shows Lila, smiling brightly, taken years ago. A dark circle surrounds her image in Henderson’s notes.",
+        "**CAPTION (Narrative):** “Lila vanished three weeks ago. No trace.”"
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Interior – Close up on Henderson’s hand, holding a small, tarnished silver locket containing a miniature portrait of a man with piercing eyes.",
+        "**Visuals:** The locket is partially open, revealing the image. Raindrops collect on the metal.",
+        "**CAPTION (Narrative):** “Her father sent this. Said it was…a warning.”"
+      ]
+    },
+    {
+      "page": 2,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** Exterior – A muddy road leading to Bartholomew’s Alligator Farm.",
+        "**Visuals:** Low angle shot emphasizing the isolation and foreboding nature of the farm. The rain continues relentlessly.",
+        "**CAPTION (Narrative):** “Bartholomew’s. It had been silent for twenty years.”",
+        "---"
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Interior – Bartholomew’s Alligator Farm - Main building, now a cavernous shell filled with debris and shadows.",
+        "**Visuals:** Henderson cautiously enters the farm, flashlight beam cutting through the darkness. Cobwebs hang thick, rats scurry in the corners. The air is heavy with the smell of decay and stagnant water.",
+        "**CAPTION (Narrative):** “The silence was worse than the rain.”"
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Interior – A flooded enclosure filled with skeletal alligator remains.",
+        "**Visuals:** Henderson shines his flashlight on the gruesome scene. Water reflects the beam, creating an unsettling shimmer. One particularly large skull is prominently displayed.",
+        "**SFX:** *Drip…drip…* (sound of water)"
+      ]
+    },
+    {
+      "page": 3,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Interior – Close up on a faded newspaper clipping pinned to a wall - “Bartholomew’s Farm Shuts Down After Mysterious Deaths.”",
+        "**Visuals:** The clipping depicts an old photo of Bartholomew himself, a sinister-looking man with cold eyes.",
+        "**CAPTION (Narrative):** \"Rumors of rituals...of something darker than alligators.\"",
+        "---",
+        "**Setting:** Interior – Henderson’s mind - A surreal, dreamlike sequence. He's standing in the flooded enclosure, but it's transformed into a vast, dark swamp filled with whispering voices and shadowy figures.",
+        "**Visuals:** Distorted perspective, vibrant blues and greens contrasted with deep blacks. The alligator skulls are animated, their eyes glowing red. Lila’s face appears briefly among the shadows.",
+        "**CAPTION (Narrative):** “The dream always started here…always.”"
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Interior – Dream sequence - Henderson reaches out to touch a shadowy figure, but his hand passes through it.",
+        "**Visuals:** Close-up on Henderson’s hand phasing through the darkness. A chilling whisper: \"He remembers.\"",
+        "**CAPTION (Narrative):** “It wasn't just a dream…it was a memory.”"
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Interior – Dream sequence - A fleeting image of Bartholomew performing a bizarre ritual involving alligators and chanting in an unknown language.",
+        "**Visuals:** Quick, fragmented images designed to evoke unease and disorientation.",
+        "**SFX:** *Chanting…rasping…*"
+      ]
+    },
+    {
+      "page": 4,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** Interior – Back in the real world - Henderson stumbles back, clutching his head, disoriented.",
+        "**Visuals:** Close-up on Henderson's face, a look of profound terror and recognition.",
+        "---"
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Interior – The flooded enclosure – Henderson discovers a hidden chamber beneath the main building.",
+        "**Visuals:** A narrow staircase leading down into darkness.  Water drips from the ceiling.",
+        "**CAPTION (Narrative):** “Beneath the mud…a secret.”"
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Interior – The chamber - It’s a small, circular room with stone walls covered in strange symbols and animal bones. A single altar dominates the center of the room.",
+        "**Visuals:** Moody lighting emphasizes the claustrophobic atmosphere. Henderson examines the altar.",
+        "**CAPTION (Narrative):** “A place of sacrifice…and obsession.”"
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Interior – Close up on a partially buried journal lying on the altar. The pages are yellowed and brittle.",
+        "**Visuals:** Henderson carefully opens the journal, revealing handwritten entries in faded ink.",
+        "**CAPTION (Narrative):** “Bartholomew’s confessions.”"
+      ]
+    },
+    {
+      "page": 5,
+      "panel": 4,
+      "header": "**PANEL 4**",
+      "lines": [
+        "**Setting:** Interior - Close up of a page from the journal – A frantic entry detailing Bartholomew’s belief that he could achieve immortality by sacrificing young women to the “Old Gods” and using the alligators as conduits.",
+        "---"
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 1,
+      "header": "**PANEL 1**",
+      "lines": [
+        "**Setting:** Exterior – The rain has stopped. Dawn breaks over Bartholomew's Alligator Farm, casting long shadows across the landscape.",
+        "**Visuals:** A panoramic view of the farm, now bathed in an eerie golden light.  The air is still and silent.",
+        "**CAPTION (Narrative):** “The truth was buried deep…but it wasn’t dead.”"
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 2,
+      "header": "**PANEL 2**",
+      "lines": [
+        "**Setting:** Interior – Henderson stands before the altar, a single silver locket identical to the one he found in his office lying on the stone floor.",
+        "**Visuals:**  Henderson's face is grim and determined. He picks up the locket.",
+        "**CAPTION (Narrative):** “He knew what had to be done.”"
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 3,
+      "header": "**PANEL 3**",
+      "lines": [
+        "**Setting:** Interior – Henderson, holding a small alligator skull, prepares to perform a ritual - mimicking Bartholomew’s actions from the journal entry.",
+        "**Visuals:** Close-up on Henderson's hand as he places the skull on the altar. A faint green glow emanates from the symbols carved into the stone.",
+        "**SFX:** *Crack…* (sound of the skull breaking)"
+      ]
+    },
+    {
+      "page": 6,
+      "panel": 4,
+      "header": "**PANEL 4 (Final Panel)**",
+      "lines": [
+        "**Setting:** Exterior –  The bayou, shrouded in mist. A single, piercing eye opens within the largest alligator skull on the altar - reflecting Henderson’s own face.",
+        "**Visuals:** Extreme close-up of the eye. The rain begins to fall again.",
+        "**CAPTION (Narrative):** “And the Blackwater Echo began.”",
+        "**FINAL CAPTION:** \"He wasn't just solving a case...he was becoming part of it.\""
+      ]
+    }
+  ],
+  "critique": {
+    "source_value_score": 0.6842,
+    "summary": "The comic panel sequence faithfully adapts all six mandatory source beats in chronological order, though with some minor stylistic variations and expanded visual descriptions. The narrative progression aligns closely with the original text, establishing the setting, introducing the detective’s backstory, exploring a disturbing dream sequence, uncovering a dark secret, and culminating in a chilling final image.",
+    "strengths": [
+      "Complete adherence to the chronological order of the source beats.",
+      "Faithful adaptation of character names (Brad Henderson, Lila Moreau, Bartholomew).",
+      "Accurate representation of key locations (alligator farm, precinct office, dream sequence chamber).",
+      "Preservation of core plot points and narrative elements."
+    ],
+    "suggestions": [
+      "While the visual descriptions are detailed, consider slightly varying panel layouts to enhance the pacing and create a more dynamic reading experience.",
+      "The final panel’s reveal could benefit from a more subtle approach; the direct mirroring of Henderson's face within the alligator skull feels somewhat heavy-handed.",
+      "Expand on the dream sequence visuals with more evocative imagery beyond simply distorted perspectives – consider incorporating symbolic elements related to the ‘Old Gods’ mentioned in the journal."
+    ],
+    "panel_notes": [
+      "Panel 1 (Splash Page) effectively establishes the setting and mood, but could benefit from a slightly tighter composition.",
+      "Panel 4 (Exterior - Road) – The caption is functional but lacks evocative language. Consider describing the oppressive atmosphere more vividly.",
+      "Panel 2 (Interior – Flooded Enclosure) – The description of the skeletal alligators is good, but adding a detail about their size or condition would heighten the sense of horror.",
+      "Panel 3 (Interior – Newspaper Clipping) –  The inclusion of the photo of Bartholomew adds to the character’s menacing presence. This is a strong visual element.",
+      "Panel 4 (Interior - Dream Sequence) – The pacing within the dream sequence could be improved by varying panel sizes and orientations.",
+      "Panel 5 (Interior – Hidden Chamber) –  The description of the symbols and animal bones provides a good sense of atmosphere. Consider adding a detail about their arrangement or significance.",
+      "Panel 6 (Exterior - Dawn) – The panoramic view is effective, but could benefit from a slightly wider angle to emphasize the scale of the farm.",
+      "Panel 7 (Interior - Henderson before altar) – The description of Henderson’s actions and expression is well-written. Consider adding a subtle visual cue to indicate his internal conflict."
+    ],
+    "llm_critic_score": 0.8,
+    "deterministic_source_score": 0.6542,
+    "term_coverage": 0.7083,
+    "beat_recall": 0.6667,
+    "chronological_order_score": 0.5,
+    "matched_source_beats": [
+      "BEAT 1 (000.json): dark",
+      "BEAT 2 (001.json): silence.",
+      "BEAT 4 (003.json): Detective Brad Henderson  does a dance",
+      "BEAT 6 (005.json): dark"
+    ],
+    "missing_source_beats": [
+      "BEAT 3 (002.json): alligator house",
+      "BEAT 5 (004.json): sleep"
+    ]
+  },
+  "qwen_encoding": {
+    "encoded": true,
+    "tensor_shape": [
+      1,
+      1726,
+      1024
+    ],
+    "dtype": "torch.float32"
+  }
+}

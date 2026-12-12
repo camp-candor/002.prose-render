@@ -1,0 +1,64 @@
+{
+  "index": "026",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-09T19:45:33Z",
+  "visual_prose": {
+    "title": "Snowy Mountain Vista",
+    "prose": "A wide expanse of snow covers the foreground, textured with small drifts and patches of darker rock. A few thin branches are visible protruding from the snow. In the middle ground, a dense band of dark green coniferous trees stretches across the width of the frame, leading towards two jagged gray mountains on either side. White snow caps the mountain peaks. A narrow river appears as a pale streak winding through the valley below. The sky is overcast and a uniform gray.",
+    "scene": {
+      "setting": "Mountainous Valley",
+      "time_of_day": "Dusk or Dawn",
+      "weather_atmosphere": "Cloudy, Overcast"
+    },
+    "subjects": [
+      {
+        "name": "Mountains",
+        "appearance": "Gray, jagged peaks, snow-covered",
+        "wardrobe": null,
+        "action": "Static"
+      },
+      {
+        "name": "Trees",
+        "appearance": "Dark green coniferous",
+        "wardrobe": null,
+        "action": "Static"
+      },
+      {
+        "name": "River",
+        "appearance": "Pale streak",
+        "wardrobe": null,
+        "action": "Flowing"
+      },
+      {
+        "name": "Branches",
+        "appearance": "Thin and brown",
+        "wardrobe": null,
+        "action": "Static"
+      }
+    ],
+    "visual_direction": {
+      "composition": "Horizontal, panoramic view",
+      "camera": "Mid-level, slightly elevated",
+      "lighting": "Soft, diffused light",
+      "color_palette": [
+        "Gray",
+        "White",
+        "Green",
+        "Brown"
+      ],
+      "textures_materials": [
+        "Snow",
+        "Rock",
+        "Wood (branches)",
+        "Pine needles"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Serene, expansive, natural beauty",
+      "negative": "Busy, cluttered, vibrant"
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

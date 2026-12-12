@@ -1,0 +1,48 @@
+{
+  "index": "029",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-10T11:50:52Z",
+  "visual_prose": {
+    "title": "Stern Gentleman",
+    "prose": "A man stands prominently against a gradient white to light beige background. His face is furrowed, his eyebrows arched in a disapproving expression. The skin around his eyes and forehead exhibits subtle wrinkles. He has a prominent, reddish-brown mustache with slightly curled tips. Dark hair frames his face, receding slightly at the temples. His hands are clenched into fists, positioned just below his chest. A red double-breasted coat covers him, fastened with dark buttons. Beneath the coat is a white shirt with a dark bow tie. The shirt cuffs peek out at the sleeves. Dark trousers complete his attire. The background is uniformly smooth and matte.",
+    "scene": {
+      "setting": "Interior, likely a studio or office",
+      "time_of_day": "Midday",
+      "weather_atmosphere": "Indoors, neutral"
+    },
+    "subjects": [
+      {
+        "name": "Man",
+        "appearance": "Middle-aged, slightly stout build, wrinkled skin around eyes and forehead.",
+        "wardrobe": "Red double-breasted coat, white shirt, dark bow tie, dark trousers.",
+        "action": "Clenched fists, stern expression."
+      }
+    ],
+    "visual_direction": {
+      "composition": "Centered subject, balanced frame",
+      "camera": "Slightly low angle, capturing the upper body and face",
+      "lighting": "Direct light source from above and slightly to the side, creating highlights on the coat and face.",
+      "color_palette": [
+        "Red",
+        "White",
+        "Beige",
+        "Brown",
+        "Dark Gray"
+      ],
+      "textures_materials": [
+        "Fabric (coat)",
+        "Skin",
+        "Hair",
+        "Buttons",
+        "Matte (background)"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Detailed, expressive character portrait, confident stance, strong lighting.",
+      "negative": "Blurry, indistinct, soft focus."
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

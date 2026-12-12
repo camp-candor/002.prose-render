@@ -1,0 +1,30 @@
+{
+  "index": "035",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-10T12:58:25Z",
+  "source_image": "2026-12-10 07_32_33-Window.png",
+  "visual_prose": {
+    "title": "Untitled Scene",
+    "prose": "```json\n{\n  \"title\": \"Christmas Feast\",\n  \"prose\": \"A large, green orc dominates the center of a long dining table. He has mottled skin, prominent pointed ears, and a wide, toothy grin. His hands are raised in a thumbs-up gesture. Around him sit several humans: a young woman with blonde hair wearing a red Santa hat and a cream-colored sweater; an older man in a dark suit and spectacles; a younger man with black hair in a grey sweater; a woman with brown hair in a fair isle Christmas sweater. Further back are more people, including a child. A roasted turkey sits prominently on the table, surrounded by gravy and stuffing. Several empty beer glasses are scattered about. A wreath of green foliage hangs on the wall behind the table. A decorated Christmas tree stands to the left, adorned with gold ornaments. A string of lights illuminates the table. Crackers wrapped in brown paper sit next to each plate. The tablecloth is a dark red.”,\n  \"scene\": {\n    \"setting\": \"Indoor dining room\",\n    \"time_of_day\": \"Evening\",\n    \"weather_atmosphere\": \"Indoors, warm\"\n  },\n  \"subjects\": [\n    {\n      \"name\": \"Orc\",\n      \"appearance\": \"Large, green skin, pointed ears, prominent teeth, large eyes.\",\n      \"wardrobe\": \"None specified - appears to be wearing only skin.\",\n      \"action\": \"Giving a thumbs-up\"\n    },\n    {\n      \"name\": \"Young Woman\",\n      \"appearance\": \"Blonde hair, fair skin.\",\n      \"wardrobe\": \"Red Santa hat, cream-colored sweater.\",\n      \"action\": \"Smiling and eating.\"\n    },\n    {\n      \"name\": \"Older Man\",\n      \"appearance\": \"Graying hair, wrinkles, spectacles.\",\n      \"wardrobe\": \"Dark suit, white shirt.\",\n      \"action\": \"Eating.\"\n     },\n    {\n       \"name\":\"Younger Man\",\n       \"appearance\": \"Black Hair\",\n       \"wardrobe\": \"Grey Sweater\",\n       \"action\": \"Smiling and eating.\"\n    }\n  ],\n  \"visual_direction\": {\n    \"composition\": \"Medium shot, wide angle. Subjects arranged along a long table.\",\n    \"camera\": \"Slightly elevated position, looking down at the table.\",\n    \"lighting\": \"Warm, even lighting from overhead lights and candles.\",\n    \"color_palette\": [\"Red\", \"Green\", \"Brown\", \"Gold\", \"Cream\"],\n    \"textures_materials\": [\"Wood\", \"Fabric\", \"Metal\", \"Turkey skin\", \"Glass\"]\n  },\n  \"conditioning_prompt\": {\n    \"positive\": \"Festive, celebratory, detailed illustration.\",\n    \"negative\": \"Blurry, dark, muted colors.\"\n  }\n}\n```",
+    "scene": {
+      "setting": "",
+      "time_of_day": "",
+      "weather_atmosphere": ""
+    },
+    "subjects": [],
+    "visual_direction": {
+      "composition": "",
+      "camera": "",
+      "lighting": "",
+      "color_palette": [],
+      "textures_materials": []
+    },
+    "conditioning_prompt": {
+      "positive": "```json\n{\n  \"title\": \"Christmas Feast\",\n  \"prose\": \"A large, green orc dominates the center of a long dining table. He has mottled skin, prominent pointed ears, and a wide, toothy grin. His hands are raised in a thumbs-up gesture. Around him sit several humans: a young woman with blonde hair wearing a red Santa hat and a cream-colored sweater; an older man in a dark suit and spectacles; a younger man with black hair in a grey sweater; a woman with brown hair in a fair isle Christmas sweater. Further back are more people, including a child. A roasted turkey sits prominently on the table, surrounded by gravy and stuffing. Several empty beer glasses are scattered about. A wreath of green foliage hangs on the wall behind the table. A decorated Christmas tree stands to the left, adorned with gold ornaments. A string of lights illuminates the table. Crackers wrapped in brown paper sit next to each plate. The tablecloth is a dark red.”,\n  \"scene\": {\n    \"setting\": \"Indoor dining room\",\n    \"time_of_day\": \"Evening\",\n    \"weather_atmosphere\": \"Indoors, warm\"\n  },\n  \"subjects\": [\n    {\n      \"name\": \"Orc\",\n      \"appearance\": \"Large, green skin, pointed ears, prominent teeth, large eyes.\",\n      \"wardrobe\": \"None specified - appears to be wearing only skin.\",\n      \"action\": \"Giving a thumbs-up\"\n    },\n    {\n      \"name\": \"Young Woman\",\n      \"appearance\": \"Blonde hair, fair skin.\",\n      \"wardrobe\": \"Red Santa hat, cream-colored sweater.\",\n      \"action\": \"Smiling and eating.\"\n    },\n    {\n      \"name\": \"Older Man\",\n      \"appearance\": \"Graying hair, wrinkles, spectacles.\",\n      \"wardrobe\": \"Dark suit, white shirt.\",\n      \"action\": \"Eating.\"\n     },\n    {\n       \"name\":\"Younger Man\",\n       \"appearance\": \"Black Hair\",\n       \"wardrobe\": \"Grey Sweater\",\n       \"action\": \"Smiling and eating.\"\n    }\n  ],\n  \"visual_direction\": {\n    \"composition\": \"Medium shot, wide angle. Subjects arranged along a long table.\",\n    \"camera\": \"Slightly elevated position, looking down at the table.\",\n    \"lighting\": \"Warm, even lighting from overhead lights and candles.\",\n    \"color_palette\": [\"Red\", \"Green\", \"Brown\", \"Gold\", \"Cream\"],\n    \"textures_materials\": [\"Wood\", \"Fabric\", \"Metal\", \"Turkey skin\", \"Glass\"]\n  },\n  \"conditioning_prompt\": {\n    \"positive\": \"Festive, celebratory, detailed illustration.\",\n    \"negative\": \"Blurry, dark, muted colors.\"\n  }\n}\n```",
+      "negative": ""
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

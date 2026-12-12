@@ -1,0 +1,48 @@
+{
+  "index": "036",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-10T12:58:26Z",
+  "source_image": "2026-12-10 07_32_46-Window.png",
+  "visual_prose": {
+    "title": "Volcanic Bedtime",
+    "prose": "A green-skinned goblin with pointed ears and a wrinkled face is sprawled across a blue bedsheet. A small, active volcano erupts from his open mouth, sending flames and ash upwards. His eyes are wide and angry. He wears a simple white pillowcase. The sheet is rumpled and slightly stained. Behind him, a patterned wall in shades of blue and grey features a repeating floral design. Outside the window, a night sky with faint stars is visible. A wisp of smoke drifts from the volcano. ",
+    "scene": {
+      "setting": "Interior bedroom",
+      "time_of_day": "Night",
+      "weather_atmosphere": "Indoors; slightly smoky"
+    },
+    "subjects": [
+      {
+        "name": "Goblin",
+        "appearance": "Green skin, pointed ears, wrinkled face, large eyes.",
+        "wardrobe": "White pillowcase",
+        "action": "Sprawled, erupting with a volcano from his mouth."
+      }
+    ],
+    "visual_direction": {
+      "composition": "Centered; close-up on the goblin.",
+      "camera": "Slightly low angle, looking up at the subject.",
+      "lighting": "Warm, focused light illuminating the goblin and volcano. Soft ambient light from outside.",
+      "color_palette": [
+        "Green",
+        "Blue",
+        "Orange",
+        "Grey"
+      ],
+      "textures_materials": [
+        "Skin (rough)",
+        "Sheet (smooth, slightly wrinkled)",
+        "Volcano (rocky, hot)",
+        "Pillowcase (soft)",
+        "Wall (textured)"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Surreal; detailed; expressive",
+      "negative": "Cartoonish; blurry"
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}

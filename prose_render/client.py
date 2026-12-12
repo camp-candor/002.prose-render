@@ -171,7 +171,8 @@ class ComfyUIProseClient:
         assembler_id = self._find_node_id(workflow, "ProsePromptAssembler")
         gen_id = self._find_node_id(workflow, "ProseGGUFGenerate")
         out_id = (
-            self._find_node_id(workflow, "ProseChapterArtifactJsonOutput")
+            self._find_node_id(workflow, "ProseAudioArtifactJsonOutput")
+            or self._find_node_id(workflow, "ProseChapterArtifactJsonOutput")
             or self._find_node_id(workflow, "ProseArtifactJsonOutput")
             or self._find_node_id(workflow, "ProseTextOutput")
         )

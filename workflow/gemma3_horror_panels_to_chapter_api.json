@@ -1,0 +1,124 @@
+{
+  "1": {
+    "class_type": "ProseGGUFLoader",
+    "inputs": {
+      "model_name": "Gemma-3-4b-it-MAX-HORROR-D_AU-Q6_K-imat.gguf",
+      "n_gpu_layers": -1,
+      "n_ctx": 24576,
+      "chat_format": "auto",
+      "lora_name": "None",
+      "lora_scale": 1.0,
+      "mmproj_name": "None",
+      "n_batch": 512,
+      "flash_attn": true
+    },
+    "_meta": {
+      "title": "GGUF Model Loader (Gemma 3 4B Horror)"
+    }
+  },
+  "2": {
+    "class_type": "ProseLoadTextFile",
+    "inputs": {
+      "file_path": "panels/000.json",
+      "strip_story_to_skeleton": false
+    },
+    "_meta": {
+      "title": "Load Panel Blueprint JSON (panels/000.json)"
+    }
+  },
+  "3": {
+    "class_type": "ProsePromptAssembler",
+    "inputs": {
+      "system_instructions": "You are a hard-edged Pulp Thriller novelist. Adapt the provided panel-by-panel comic script JSON (panels/000.json) into ONE complete, continuous, high-velocity Pulp Thriller novel chapter between 2200 and 3300 words long. Follow every page and panel beat from Page 1 Panel 1 through the Final Panel in exact chronological order, transforming every setting, visual detail, action, caption, SFX, and character moment into vivid, immersive third-person limited novel prose. Anchor every paragraph in concrete physical action, sensory texture, lighting, atmosphere, and escalating tension. Begin directly in the scene and put each paragraph or dialogue beat on its own line.",
+      "negative_constraints": "Do NOT include comic script labels or panel headers (no PAGE 1, no PANEL 1, no Setting:, no Visuals:, no CAPTION:, no SFX:). Do NOT output JSON, markdown code fences, outlines, or meta-commentary. Do NOT summarize or cut the chapter short (must be between 2200 and 3300 words). Write pure, uninterrupted Pulp Thriller novel prose only.",
+      "character_state": "",
+      "pov_constraints": "Third-person limited Pulp Thriller novel chapter (2200 to 3300 words) faithfully adapting every sequential beat from panels/000.json into full literary prose.",
+      "asset_template": "",
+      "scene_beat": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Prompt Assembler (Panels -> Pulp Thriller Chapter)"
+    }
+  },
+  "4": {
+    "class_type": "ProseGGUFGenerate",
+    "inputs": {
+      "gguf_config": [
+        "1",
+        0
+      ],
+      "system_prompt": [
+        "3",
+        0
+      ],
+      "user_prompt": [
+        "3",
+        1
+      ],
+      "seed": 42,
+      "max_tokens": 6144,
+      "temperature": 0.8,
+      "top_p": 0.92,
+      "top_k": 40,
+      "repeat_penalty": 1.1,
+      "unload_llm_after_run": true,
+      "keep_model_loaded": false,
+      "stop_tokens": "",
+      "image_path": ""
+    },
+    "_meta": {
+      "title": "GGUF Text Generator (Gemma 3 Horror)"
+    }
+  },
+  "5": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Load CLIP (Qwen)"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "5",
+        0
+      ],
+      "text": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "CLIP Text Encode (Chapter -> Qwen)"
+    }
+  },
+  "7": {
+    "class_type": "ProseChapterArtifactJsonOutput",
+    "inputs": {
+      "text": [
+        "4",
+        0
+      ],
+      "output_dir": "artifact",
+      "zero_pad": 3,
+      "min_words": 2200,
+      "max_words": 3300,
+      "qwen_conditioning": [
+        "6",
+        0
+      ],
+      "source_files_json": "[\"panels/000.json\"]"
+    },
+    "_meta": {
+      "title": "Chapter Artifact JSON Output (000.json)"
+    }
+  }
+}

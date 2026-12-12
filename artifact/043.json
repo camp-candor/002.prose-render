@@ -1,0 +1,48 @@
+{
+  "index": "043",
+  "schema": "visual-prose/v1",
+  "created_at": "2026-12-12T02:03:25Z",
+  "source_image": "000.png",
+  "visual_prose": {
+    "title": "Jet at Night",
+    "prose": "A single private jet dominates the foreground, its silver fuselage reflecting scattered blue light. The tail fin is white with a red stripe. Its wings are swept back and dark. A large window panel constitutes the aircraft’s nose, revealing a glimpse of the interior cabin. Behind the plane, a massive glass-paneled building stretches into the distance, bisected by bright orange floodlights. The pavement beneath the jet is wet, reflecting the lights in elongated blue streaks. Several small, warm-toned spotlights illuminate the tarmac to the left. A dark, overcast sky fills the upper portion of the frame. The overall impression is one of quiet stillness.",
+    "scene": {
+      "setting": "Airport tarmac",
+      "time_of_day": "Night",
+      "weather_atmosphere": "Overcast"
+    },
+    "subjects": [
+      {
+        "name": "Jet Aircraft",
+        "appearance": "Modern private jet, silver fuselage, white tail fin with red stripe.",
+        "wardrobe": "N/A",
+        "action": "Stationary, reflecting light."
+      }
+    ],
+    "visual_direction": {
+      "composition": "Centered plane, building in the background creates a strong vertical element.",
+      "camera": "Slightly low angle, looking up at the jet and building.",
+      "lighting": "Predominantly blue light from overhead lamps and reflections; warmer orange lights highlight the building and tarmac.",
+      "color_palette": [
+        "Blue",
+        "Silver",
+        "White",
+        "Red",
+        "Orange"
+      ],
+      "textures_materials": [
+        "Glass",
+        "Metal (jet)",
+        "Concrete (pavement)",
+        "Reflective surfaces"
+      ]
+    },
+    "conditioning_prompt": {
+      "positive": "Serene, elegant, reflective, dramatic",
+      "negative": "Busy, chaotic, bright"
+    }
+  },
+  "qwen_encoding": {
+    "encoded": false
+  }
+}
